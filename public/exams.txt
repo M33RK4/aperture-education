@@ -1,0 +1,540 @@
+# TRACK T1
+name.bs: Test 1
+name.en: Test 1
+
+# LESSON T1Z1
+title.bs: Brojevi sa cifrom 4
+title.en: The numbers with a 4
+--- task.bs
+**Zadatak 1 (15 bodova).** Napišite program koji generiše nasumične brojeve od 10 do 300 (i 10 i 300 se mogu pojaviti). **Za generisanje brojeva obavezno koristiti rand() funkciju.**
+
+- Ako broj sadrži cifru 4, ispišite ga, ali ga ne računajte u prosjek.
+- Ako ne sadrži cifru 4, nemojte ga ispisati, nego ga uračunajte u prosjek i provjerite da li je najveći do sada.
+- Program završava kada se pojavi broj veći od 280. Taj broj se ne ispisuje i ne uračunava.
+
+Na kraju ispišite prosjek (decimalni broj) i najveći od uračunatih brojeva. Ako nijedan broj nije uračunat, i prosjek i najveći broj su 0.
+
+Output aplikacije:
+
+```out
+Broj sa cifrom 4: 140
+Broj sa cifrom 4: 43
+
+KRAJ PROGRAMA
+Prosjek brojeva bez cifre 4: 118.75
+Najveci broj bez cifre 4: 250
+```
+--- task.en
+**Task 1 (15 points).** Write a program that makes random numbers from 10 to 300 (both 10 and 300 can come up). **The numbers must be made with the rand() function.**
+
+- If a number contains the digit 4, print it, but don't count it in the average.
+- If it doesn't contain a 4, don't print it. Count it in the average and check whether it's the biggest one so far.
+- The program ends when a number over 280 shows up. That number doesn't get printed or counted.
+
+At the end print the average (a decimal number) and the biggest of the counted numbers. If no number was counted, the average and the biggest number are both 0.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Broj sa cifrom 4: 140
+Broj sa cifrom 4: 43
+
+KRAJ PROGRAMA
+Prosjek brojeva bez cifre 4: 118.75
+Najveci broj bez cifre 4: 250
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+bool imaCifru4(int broj)
+{
+    while (broj > 0) {
+        if (broj % 10 == 4)
+            return true;
+        broj /= 10;
+    }
+    return false;
+}
+
+int main()
+{
+    srand(time(NULL));
+
+    int suma = 0, koliko = 0, najveci = 0;
+    while (true) {
+        int broj = rand() % (300 - 10 + 1) + 10;
+        if (broj > 280)
+            break;
+        if (imaCifru4(broj)) {
+            cout << "Broj sa cifrom 4: " << broj << endl;
+            continue;
+        }
+        suma += broj;
+        koliko++;
+        if (broj > najveci)
+            najveci = broj;
+    }
+
+    float prosjek = 0;
+    if (koliko > 0) // bez ovoga bi bilo dijeljenje nulom
+        prosjek = (float)suma / koliko;
+
+    cout << endl << "KRAJ PROGRAMA" << endl;
+    cout << "Prosjek brojeva bez cifre 4: " << prosjek << endl;
+    cout << "Najveci broj bez cifre 4: " << najveci << endl;
+    return 0;
+}
+
+# LESSON T1Z2
+title.bs: Igra kockica
+title.en: The dice game
+--- task.bs
+**Zadatak 2 (20 bodova).** Napišite program koji simulira igru s kockicom. Pravila igre su:
+
+- Igrač počinje sa 4 boda.
+- U svakoj rundi igrač bira šta će pasti: paran broj (P), neparan broj (N) ili šestica (S). Mala i velika slova vrijede isto.
+- Nakon toga računar pomoću rand funkcije baca kockicu (od 1 do 6) i ispisuje šta je palo.
+- Za pogođen paran ili neparan broj igrač dobije 1 bod.
+- Za pogođenu šesticu (S) igrač dobije 3 boda.
+- Za svaki promašaj igraču se oduzima 1 bod.
+- Za bilo koji drugi znak ispisuje se "Pogresan unos!". Kockica se tada ne baca, a bodovi ostaju isti.
+- Igra se završava ako igrač dosegne 7 ili više bodova → Pobjeda!
+- Igra se završava ako igrač dosegne 0 bodova → Poraz!
+- Igra se završava ako igrač pritisne "Q" tipku → Poraz!
+
+Poslije svake runde ispišite trenutne bodove.
+
+Output aplikacije:
+
+```out
+=== Igra kockica ===
+Unesi P (paran), N (neparan), S (sestica), Q (prekid igre)
+Pocetni bodovi: 4
+
+Unesi izbor: p
+Palo je: 2
+Pogodak! (+1)
+Trenutni bodovi: 5
+
+Unesi izbor: S
+Palo je: 3
+Promasaj! (-1)
+Trenutni bodovi: 4
+```
+--- task.en
+**Task 2 (20 points).** Write a program that simulates a dice game. The rules:
+
+- The player starts with 4 points.
+- In every round the player picks what will come up: an even number (P), an odd number (N) or a six (S). Small and capital letters count the same.
+- After that the computer rolls the dice with the rand function (1 to 6) and prints what came up.
+- A right guess for even or odd gives the player 1 point.
+- A right guess for the six (S) gives the player 3 points.
+- Every miss takes 1 point away.
+- For any other letter "Pogresan unos!" (wrong input) is printed. The dice isn't rolled then, and the points stay the same.
+- The game ends when the player reaches 7 points or more → Pobjeda! (win)
+- The game ends when the player reaches 0 points → Poraz! (loss)
+- The game ends when the player presses "Q" → Poraz!
+
+Print the current points after every round.
+
+The output (keep it in Bosnian):
+
+```out
+=== Igra kockica ===
+Unesi P (paran), N (neparan), S (sestica), Q (prekid igre)
+Pocetni bodovi: 4
+
+Unesi izbor: p
+Palo je: 2
+Pogodak! (+1)
+Trenutni bodovi: 5
+
+Unesi izbor: S
+Palo je: 3
+Promasaj! (-1)
+Trenutni bodovi: 4
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    int bodovi = 4;
+    cout << "=== Igra kockica ===" << endl;
+    cout << "Unesi P (paran), N (neparan), S (sestica), Q (prekid igre)" << endl;
+    cout << "Pocetni bodovi: " << bodovi << endl;
+
+    while (true) {
+        char izbor;
+        cout << endl << "Unesi izbor: ";
+        cin >> izbor;
+        izbor = toupper(izbor);
+
+        if (izbor == 'Q') {
+            cout << "Prekid igre. Poraz!" << endl;
+            break;
+        }
+        if (izbor != 'P' && izbor != 'N' && izbor != 'S') {
+            cout << "Pogresan unos!" << endl;
+            continue;
+        }
+
+        int kockica = rand() % 6 + 1;
+        cout << "Palo je: " << kockica << endl;
+
+        if (izbor == 'S' && kockica == 6) {
+            bodovi += 3;
+            cout << "Pogodak! (+3)" << endl;
+        }
+        else if ((izbor == 'P' && kockica % 2 == 0) || (izbor == 'N' && kockica % 2 != 0)) {
+            bodovi++;
+            cout << "Pogodak! (+1)" << endl;
+        }
+        else {
+            bodovi--;
+            cout << "Promasaj! (-1)" << endl;
+        }
+        cout << "Trenutni bodovi: " << bodovi << endl;
+
+        if (bodovi >= 7) {
+            cout << "Pobjeda!" << endl;
+            break;
+        }
+        if (bodovi == 0) {
+            cout << "Poraz!" << endl;
+            break;
+        }
+    }
+    return 0;
+}
+
+# LESSON T1Z3
+title.bs: Parne cifre i oktalni broj rekurzijom
+title.en: Even digits and an octal number with recursion
+--- task.bs
+**Zadatak 3 (25 bodova).** Napišite program koji za jedan dekadski broj radi sljedeće:
+
+- rekurzivna funkcija računa zbir njegovih parnih cifara, npr. za 1883 to je 8 + 8 = 16
+- druga rekurzivna funkcija pretvara broj u oktalni (baza 8), npr. broj 1883 postaje 3533
+
+**Unos od korisnika se simulira korištenjem rand() funkcije.** Broj treba biti između 100 i 5000 (i 100 i 5000 se mogu pojaviti).
+
+OBAVEZNO KORISTITI REKURZIVNE FUNKCIJE. PETLJE NISU DOZVOLJENE.
+
+Output aplikacije:
+
+```out
+Generisani broj: 608
+Zbir parnih cifara: 14
+Oktalna reprezentacija: 1140
+```
+--- task.en
+**Task 3 (25 points).** Write a program that does this with one decimal number:
+
+- a recursive function adds up its even digits, e.g. for 1883 that's 8 + 8 = 16
+- another recursive function turns the number into an octal one (base 8), e.g. 1883 becomes 3533
+
+**The user's input is simulated with the rand() function.** The number has to be between 100 and 5000 (both 100 and 5000 can come up).
+
+RECURSIVE FUNCTIONS ARE A MUST. LOOPS ARE NOT ALLOWED.
+
+The output (keep it in Bosnian):
+
+```out
+Generisani broj: 608
+Zbir parnih cifara: 14
+Oktalna reprezentacija: 1140
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int zbirParnih(int n)
+{
+    if (n == 0)
+        return 0;
+    int cifra = n % 10;
+    if (cifra % 2 == 0)
+        return cifra + zbirParnih(n / 10);
+    return zbirParnih(n / 10);
+}
+
+void oktalno(int n)
+{
+    if (n == 0)
+        return;
+    oktalno(n / 8);
+    cout << n % 8;
+}
+
+int main()
+{
+    srand(time(NULL));
+
+    int broj = rand() % (5000 - 100 + 1) + 100;
+    cout << "Generisani broj: " << broj << endl;
+    cout << "Zbir parnih cifara: " << zbirParnih(broj) << endl;
+    cout << "Oktalna reprezentacija: ";
+    oktalno(broj);
+    cout << endl;
+    return 0;
+}
+
+# LESSON T1Z4
+title.bs: Struktura Igrac
+title.en: The struct Igrac
+--- task.bs
+**Zadatak 4 (40 bodova).** Neka je dat sljedeći prototip strukture Igrac:
+
+```cpp
+struct Igrac {
+    char* imeIgraca = nullptr;
+    char* pozicija = nullptr; //dozvoliti unos samo "Napad", "Sredina", "Odbrana"
+    char nazivKluba[30] = "";
+    int brojSezona = 0;
+    int brojUtakmica = 0;
+    int** golovi = nullptr; // matrica brojSezona * brojUtakmica
+};
+
+int* getGoloviPoPoziciji(Igrac* niz, int velNiza);
+Igrac* getNajboljiIgrac(Igrac* niz, int velNiza);
+```
+
+Strukturi dodati i implementirati funkcije članice unos, ispis i dealokacija, implementirati obje globalne funkcije i po potrebi definirati i implementirati pomoćne globalne funkcije.
+
+- "getGoloviPoPoziciji" vraća novi dinamički niz od 3 elementa: ukupan broj golova svih igrača za pozicije Napad, Sredina i Odbrana (tim redom). Za poziciju bez igrača to je 0.
+- "getNajboljiIgrac" vraća pokazivač na igrača sa najviše golova ukupno (ako ih je više sa istim brojem, prvog).
+
+Zatim, u main funkciji dodati sljedeće stavke:
+
+- Kreiranje dinamičkog niza objekata tipa Igrac, veličine koju korisnik unese
+- Poziv funkcije članice unos za sve elemente niza. Unosi se ovim redom: ime igrača, pozicija, naziv kluba, broj sezona, broj utakmica. Ime i klub mogu imati razmak. Pogrešna pozicija se unosi ponovo dok ne bude ispravna. **GOLOVI MORAJU BITI RANDOM U VRIJEDNOSTIMA 0 DO 5**
+- Poziv funkcije članice ispis za sve elemente niza (svi podaci i cijela matrica golova)
+- Dohvaćanje i ispis niza ukupnih golova po pozicijama, pa dealokacija tog niza
+- Ispis imena najboljeg igrača i njegovog broja golova
+- Poziv funkcije za dealokaciju i dealokacija dinamičkog niza
+
+**ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u deklaraciji, u new i u delete[].)
+
+Kraj outputa aplikacije:
+
+```out
+Golovi po pozicijama:
+Napad: 15
+Sredina: 0
+Odbrana: 4
+Najbolji igrac: Amar Hodzic (15)
+```
+--- task.en
+**Task 4 (40 points).** You're given this prototype of the struct Igrac (player):
+
+```cpp
+struct Igrac {
+    char* imeIgraca = nullptr;
+    char* pozicija = nullptr; //only allow "Napad", "Sredina", "Odbrana"
+    char nazivKluba[30] = "";
+    int brojSezona = 0;
+    int brojUtakmica = 0;
+    int** golovi = nullptr; // a brojSezona * brojUtakmica matrix
+};
+
+int* getGoloviPoPoziciji(Igrac* niz, int velNiza);
+Igrac* getNajboljiIgrac(Igrac* niz, int velNiza);
+```
+
+Add the member functions unos, ispis and dealokacija to the struct and implement them, implement both global functions, and define and implement helper global functions if needed.
+
+- "getGoloviPoPoziciji" returns a new dynamic array of 3 elements: the goals of all players added up for the positions Napad, Sredina and Odbrana (attack, midfield, defence, in that order). For a position without players it's 0.
+- "getNajboljiIgrac" returns a pointer to the player with the most goals in total (the first one if several have the same number).
+
+Then, in the main function, add:
+
+- Making a dynamic array of Igrac objects, of a size the user enters
+- Calling the member function unos for every element. The data gets entered in this order: the player's name, position, club, number of seasons, number of matches. The name and the club can have a space. A wrong position gets entered again until it's right. **THE GOALS MUST BE RANDOM, FROM 0 TO 5**
+- Calling the member function ispis for every element (all the data and the whole goal matrix)
+- Getting and printing the array of goals per position, then deleting that array
+- Printing the best player's name and number of goals
+- Calling the deallocation function and deleting the dynamic array
+
+**SQUARE BRACKETS ARE FORBIDDEN. POINTER ARITHMETIC IS A MUST.** (Square brackets are only allowed in a declaration, in new and in delete[].)
+
+The end of the output (keep it in Bosnian):
+
+```out
+Golovi po pozicijama:
+Napad: 15
+Sredina: 0
+Odbrana: 4
+Najbolji igrac: Amar Hodzic (15)
+```
+--- solution
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+const char* POZICIJE[3] = { "Napad", "Sredina", "Odbrana" };
+
+struct Igrac {
+    char* imeIgraca = nullptr;
+    char* pozicija = nullptr; //dozvoliti unos samo "Napad", "Sredina", "Odbrana"
+    char nazivKluba[30] = "";
+    int brojSezona = 0;
+    int brojUtakmica = 0;
+    int** golovi = nullptr; // matrica brojSezona * brojUtakmica
+
+    void unos();
+    void ispis();
+    void dealokacija();
+};
+
+int* getGoloviPoPoziciji(Igrac* niz, int velNiza);
+Igrac* getNajboljiIgrac(Igrac* niz, int velNiza);
+
+// pomoćne globalne funkcije
+char* kopiraj(const char* tekst)
+{
+    int vel = strlen(tekst) + 1;
+    char* novi = new char[vel];
+    strcpy_s(novi, vel, tekst);
+    return novi;
+}
+
+bool dozvoljenaPozicija(const char* p)
+{
+    for (int i = 0; i < 3; i++)
+        if (strcmp(p, *(POZICIJE + i)) == 0)
+            return true;
+    return false;
+}
+
+int ukupnoGolova(Igrac* igrac)
+{
+    int suma = 0;
+    for (int i = 0; i < igrac->brojSezona; i++)
+        for (int j = 0; j < igrac->brojUtakmica; j++)
+            suma += *(*(igrac->golovi + i) + j);
+    return suma;
+}
+
+void Igrac::unos()
+{
+    char temp[100];
+    cout << "Ime igraca: ";
+    cin.getline(temp, 100);
+    imeIgraca = kopiraj(temp);
+
+    cout << "Pozicija (Napad, Sredina, Odbrana): ";
+    cin.getline(temp, 100);
+    while (!dozvoljenaPozicija(temp)) {
+        cout << "Pogresna pozicija! Unesite ponovo: ";
+        cin.getline(temp, 100);
+    }
+    pozicija = kopiraj(temp);
+
+    cout << "Naziv kluba: ";
+    cin.getline(nazivKluba, 30);
+    cout << "Broj sezona: ";
+    cin >> brojSezona;
+    cout << "Broj utakmica: ";
+    cin >> brojUtakmica;
+    cin.ignore();
+
+    golovi = new int*[brojSezona];
+    for (int i = 0; i < brojSezona; i++) {
+        *(golovi + i) = new int[brojUtakmica];
+        for (int j = 0; j < brojUtakmica; j++)
+            *(*(golovi + i) + j) = rand() % 6;
+    }
+}
+
+void Igrac::ispis()
+{
+    cout << imeIgraca << " (" << pozicija << "), klub: " << nazivKluba << endl;
+    for (int i = 0; i < brojSezona; i++) {
+        cout << "  Sezona " << i + 1 << ":";
+        for (int j = 0; j < brojUtakmica; j++)
+            cout << " " << *(*(golovi + i) + j);
+        cout << endl;
+    }
+}
+
+void Igrac::dealokacija()
+{
+    delete[] imeIgraca;
+    imeIgraca = nullptr;
+    delete[] pozicija;
+    pozicija = nullptr;
+    for (int i = 0; i < brojSezona; i++)
+        delete[] *(golovi + i);
+    delete[] golovi;
+    golovi = nullptr;
+}
+
+int* getGoloviPoPoziciji(Igrac* niz, int velNiza)
+{
+    int* golovi = new int[3];
+    for (int k = 0; k < 3; k++) {
+        *(golovi + k) = 0;
+        for (int i = 0; i < velNiza; i++)
+            if (strcmp((niz + i)->pozicija, *(POZICIJE + k)) == 0)
+                *(golovi + k) += ukupnoGolova(niz + i);
+    }
+    return golovi;
+}
+
+Igrac* getNajboljiIgrac(Igrac* niz, int velNiza)
+{
+    Igrac* najbolji = niz;
+    for (int i = 1; i < velNiza; i++)
+        if (ukupnoGolova(niz + i) > ukupnoGolova(najbolji))
+            najbolji = niz + i;
+    return najbolji;
+}
+
+int main()
+{
+    srand(time(NULL));
+
+    int n;
+    cout << "Unesite broj igraca: ";
+    cin >> n;
+    cin.ignore();
+
+    Igrac* niz = new Igrac[n];
+    for (int i = 0; i < n; i++) {
+        cout << endl << "--- Igrac " << i + 1 << " ---" << endl;
+        (niz + i)->unos();
+    }
+
+    cout << endl;
+    for (int i = 0; i < n; i++)
+        (niz + i)->ispis();
+
+    int* golovi = getGoloviPoPoziciji(niz, n);
+    cout << endl << "Golovi po pozicijama:" << endl;
+    for (int k = 0; k < 3; k++)
+        cout << *(POZICIJE + k) << ": " << *(golovi + k) << endl;
+    delete[] golovi;
+    golovi = nullptr;
+
+    Igrac* najbolji = getNajboljiIgrac(niz, n);
+    cout << "Najbolji igrac: " << najbolji->imeIgraca << " (" << ukupnoGolova(najbolji) << ")" << endl;
+
+    for (int i = 0; i < n; i++)
+        (niz + i)->dealokacija();
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}

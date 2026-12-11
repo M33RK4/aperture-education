@@ -1,13 +1,16 @@
 {
-  "name": "aperture-tunes",
-  "version": "2.0.0",
-  "description": "Portal-themed music player with a built-in tagger that fixes tags, cover art and filenames",
+  "name": "aperture-education",
+  "version": "2.1.1",
+  "description": "Aperture Tunes customized into an education app: study tools, maths, a C++ course and the music player",
   "main": "main.js",
+  "desktopName": "aperture-education.desktop",
   "scripts": {
     "start": "electron .",
     "server": "node server.js",
     "icon": "electron scripts/make-icon.cjs",
-    "dist": "electron-builder --win"
+    "dist": "electron-builder --win",
+    "dist:linux": "node scripts/make-linux.mjs",
+    "dist:mac": "node scripts/make-mac.mjs"
   },
   "keywords": [],
   "author": "M33RK4",
@@ -24,10 +27,10 @@
     "electron": "^45.1.0",
     "electron-builder": "^26.18.0"
   },
-  "productName": "Aperture Tunes",
+  "productName": "Aperture Education",
   "build": {
-    "appId": "local.aperture.tunes",
-    "productName": "Aperture Tunes",
+    "appId": "local.aperture.tunes.personalized",
+    "productName": "Aperture Education",
     "files": [
       "main.js",
       "preload.cjs",
@@ -40,6 +43,12 @@
     "directories": {
       "output": "dist",
       "buildResources": "build"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableCookieEncryption": true
     },
     "win": {
       "target": [
@@ -54,13 +63,22 @@
       "perMachine": false,
       "createDesktopShortcut": false,
       "createStartMenuShortcut": true,
-      "shortcutName": "Aperture Tunes",
+      "shortcutName": "Aperture Education",
       "runAfterFinish": true,
       "include": "build/installer.nsh",
-      "artifactName": "Aperture Tunes Setup.exe"
+      "artifactName": "Aperture Education Setup.exe"
     },
     "portable": {
-      "artifactName": "Aperture Tunes Portable.exe"
+      "artifactName": "Aperture Education Portable.exe"
+    },
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "executableName": "aperture-education",
+      "category": "Education",
+      "icon": "build/icon.png",
+      "syncDesktopName": true
     },
     "copyright": "Copyright © 2026 M33RK4"
   }

@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">
 
-  <title>Aperture Tunes</title>
+  <title>Aperture Education</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="study.css">
   <link rel="icon" href="aperture-science.svg">
 </head>
-<body>
+<body class="booting">
   <div class="screen" id="screen">
     <div class="frame"></div>
     <div class="dragbar"></div>
@@ -20,20 +21,31 @@
       <button data-win="close" title="Close"><svg viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8"/></svg></button>
     </div>
 
-    <div class="topmark"><img src="wordmark.svg" alt="Aperture Tunes" draggable="false"></div>
+    <div class="topmark" title="Aperture Education"><div class="wm"></div></div>
 
     <div class="hud">
       <div class="clock"><div id="time">--:--</div><div id="date">--/--/----</div></div>
       <div class="box matrix"><canvas id="matrix"></canvas></div>
       <div class="box stats" title="">
-        <div id="st1" title="Listened today">0M</div>
-        <div id="st2" title="Songs played today">0</div>
-        <div id="st3" title="Listened all-time">0M</div>
+        <div id="st1" title="Average match confidence">-.--</div>
+        <div id="st2" title="Songs tagged, all time">0</div>
+        <div id="st3" title="Session time (minutes)">0.0</div>
       </div>
       <div class="box mini"><div class="logo spin"></div></div>
     </div>
 
     <nav class="side panelbox" id="side">
+      <!-- the study tools (study.js), always there. the button starts a locked study session -->
+      <div class="studynav" id="studyNav">
+        <button class="stgo" id="studyGo"><span class="stlabel">BEGIN STUDYING</span><span class="stleft" id="studyLeft"></span></button>
+        <div class="nav" data-view="calc">CALCULATOR</div>
+        <div class="nav" data-view="graph">GRAPH</div>
+        <div class="nav" data-view="ai">AI</div>
+        <div class="nav" data-view="ws">WORKSPACE</div>
+        <div class="nav" data-view="vs">COMPILER</div>
+        <div class="nav" data-view="course">PROGRAMMING 1 <span class="n" id="nCourse"></span></div>
+        <div class="nav" data-view="clock">TIMERS <span class="n" id="nClock"></span></div>
+      </div>
       <div class="h">PLAYER</div>
       <div class="nav" data-view="np">NOW PLAYING</div>
       <div class="nav" data-view="lib">LIBRARY <span class="n" id="nLib"></span></div>
@@ -54,21 +66,22 @@
     <section class="main panelbox" id="main">
       <!-- now playing -->
       <div class="view" data-view="np">
-        <div class="ptitle"><span>APERTURE TUNES // NOW PLAYING</span></div>
+        <div class="ptitle"><span>APERTURE EDUCATION // NOW PLAYING</span><div class="tabs"><span id="npTray"></span><button class="tab" id="npPresets" hidden title="Ready-made layouts and your own saved ones // save this one">[ READY-MADE &#9662; ]</button><button class="tab" id="npLayout" title="Arrange the panels: move them anywhere, add and remove them">[ LAYOUT ]</button></div></div>
         <div class="npwrap" id="npBody"></div>
       </div>
 
       <!-- library, also used for the "needs tagging" list -->
       <div class="view" data-view="lib">
-        <div class="ptitle"><span id="libTitle">APERTURE TUNES // MUSIC LIBRARY</span><div class="tabs" id="libTabs">
+        <div class="ptitle"><span id="libTitle">APERTURE EDUCATION // MUSIC LIBRARY</span><div class="tabs" id="libTabs">
           <button class="tab" data-tab="albums">ALBUMS</button><button class="tab" data-tab="artists">ARTISTS</button><button class="tab" data-tab="genres">GENRES</button><button class="tab" data-tab="songs">ALL SONGS</button>
           <span class="tabsep" id="libModeSep"></span><button class="tab" data-mode="list" id="libList">[ LIST ]</button><button class="tab" data-mode="grid" id="libGridBtn">[ GRID ]</button>
         </div></div>
-        <div class="tool"><div class="search"><span class="gt">&gt; SEARCH:</span><input id="libSearch" spellcheck="false" autocomplete="off"></div><span class="count" id="libCount"></span></div>
+        <div class="tool"><div class="search"><span class="gt">&gt; SEARCH:</span><input id="libSearch" spellcheck="false" autocomplete="off"></div><label class="check" title="Show the selected song's tags on the side"><input type="checkbox" id="libTagsOn"><span></span>SHOW TAGS</label><span class="count" id="libCount"></span></div>
         <div class="pbody">
           <div class="groups" id="libGroups"></div>
           <div class="plist" id="libSongs"></div>
           <div class="grid" id="libGrid" hidden></div>
+          <aside class="tagside" id="libTags"></aside>
         </div>
         <div class="pfoot"><span class="info" id="libInfo"></span>
           <button class="cmd" id="libSelAll">[ SELECT ALL ]</button>
@@ -76,32 +89,40 @@
           <button class="cmd" id="libPlay">[ PLAY NOW ]</button>
           <button class="cmd hot" id="libQueue">[ ADD TO QUEUE ]</button>
         </div>
+        <!-- albums picked in the grid (ctrl- or shift-click, or a box dragged around them) -->
+        <div class="pfoot" id="libAlbBar" hidden><span class="info" id="libAlbInfo"></span>
+          <button class="cmd" id="libAlbClear">[ CLEAR ]</button>
+          <button class="cmd" id="libAlbShuffle">[ SHUFFLE ]</button>
+          <button class="cmd" id="libAlbNext">[ PLAY NEXT ]</button>
+          <button class="cmd" id="libAlbQueue">[ ADD TO QUEUE ]</button>
+          <button class="cmd hot" id="libAlbPlay">[ PLAY ]</button>
+        </div>
       </div>
 
       <div class="view" data-view="album">
-        <div class="ptitle"><span>APERTURE TUNES // MUSIC LIBRARY // ALBUM</span><button class="cmd" id="albBack">[ &lt; BACK ]</button></div>
+        <div class="ptitle"><span>APERTURE EDUCATION // MUSIC LIBRARY // ALBUM</span><button class="cmd" id="albBack">[ &lt; BACK ]</button></div>
         <div class="albumhead"><div class="art" id="albArt"><img alt=""></div><div class="meta">
           <div class="k">ALBUM</div><div class="big" id="albTitle"></div><div class="mid" id="albArtist"></div><div class="k" id="albInfo"></div>
           <div class="acts"><button class="cmd hot" id="albPlay">[ PLAY ALBUM ]</button><button class="cmd" id="albQueue">[ ADD TO QUEUE ]</button><button class="cmd" id="albShuffle">[ SHUFFLE ]</button></div>
         </div></div>
-        <div class="plist" id="albSongs"></div>
+        <div class="pbody"><div class="plist" id="albSongs"></div><aside class="tagside" id="albTags"></aside></div>
         <div class="pfoot"><span class="info" id="albSel"></span><button class="cmd" id="albSelPlay">[ PLAY NOW ]</button><button class="cmd" id="albSelQueue">[ ADD TO QUEUE ]</button></div>
       </div>
 
       <div class="view" data-view="queue">
-        <div class="ptitle"><span>APERTURE TUNES // PLAYBACK QUEUE</span><span class="count" id="queueCount"></span></div>
+        <div class="ptitle"><span>APERTURE EDUCATION // PLAYBACK QUEUE</span><span class="count" id="queueCount"></span></div>
         <div class="plist" id="queueList"></div>
         <div class="pfoot"><span class="info dim">DRAG &#8801; TO REORDER // DOUBLE-CLICK TO PLAY</span><button class="cmd" id="queueClear">[ CLEAR QUEUE ]</button><button class="cmd hot" id="queueSave">[ SAVE AS PLAYLIST ]</button></div>
       </div>
 
       <div class="view" data-view="pl">
-        <div class="ptitle"><span>APERTURE TUNES // PLAYLISTS</span></div>
+        <div class="ptitle"><span>APERTURE EDUCATION // PLAYLISTS</span></div>
         <div class="pbody"><div class="groups" id="plList"></div><div class="plist" id="plSongs"></div></div>
-        <div class="pfoot"><span class="info" id="plInfo"></span><button class="cmd" id="plRename">[ RENAME ]</button><button class="cmd" id="plDelete">[ DELETE ]</button><button class="cmd hot" id="plPlay">[ PLAY PLAYLIST ]</button></div>
+        <div class="pfoot"><span class="info" id="plInfo"></span><button class="cmd" id="plSaveAuto" hidden>[ SAVE AS PLAYLIST ]</button><button class="cmd" id="plRename">[ RENAME ]</button><button class="cmd" id="plDelete">[ DELETE ]</button><button class="cmd hot" id="plPlay">[ PLAY PLAYLIST ]</button></div>
       </div>
 
       <div class="view" data-view="eq">
-        <div class="ptitle"><span>APERTURE TUNES // EQUALIZER</span><div class="tabs" id="eqTabs">
+        <div class="ptitle"><span>APERTURE EDUCATION // EQUALIZER</span><div class="tabs" id="eqTabs">
           <button class="tab" data-page="1">1 // BANDS</button><button class="tab" data-page="2">2 // EFFECTS</button>
         </div></div>
         <div class="eqpage" id="eqPage1">
@@ -123,34 +144,170 @@
               <div class="seg2" id="eqPre"><button class="cmd" data-pre="off">[ OFF // 0 dB ]</button><button class="cmd" data-pre="headroom">[ HEADROOM // -6 dB ]</button><button class="cmd" data-pre="boost">[ BOOST // +2 dB ]</button></div>
               <div class="slider" style="margin-top:10px"><div class="track" id="fxPre"><div class="fill"></div><div class="knob"></div></div><span class="num" id="fxPreNum"></span><span class="hint" id="fxPreHint"></span></div></div></div>
           </div>
-          <div class="pfoot"><span class="info dim">DRAG A DIAL UP OR DOWN // DOUBLE-CLICK TO RESET IT</span><button class="cmd" id="fxReset">[ RESET EFFECTS ]</button></div>
+          <div class="pfoot"><span class="info dim">GRAB A DIAL AND TURN IT // DOUBLE-CLICK TO RESET IT</span><button class="cmd" id="fxReset">[ RESET EFFECTS ]</button></div>
         </div>
       </div>
 
       <div class="view" data-view="stats">
-        <div class="ptitle"><span>APERTURE TUNES // LISTENING STATISTICS</span><div class="tabs" id="statTabs">
-          <button class="tab" data-days="7">7 DAYS</button><button class="tab" data-days="30">30 DAYS</button><button class="tab" data-days="0">ALL TIME</button>
+        <div class="ptitle"><span id="statTitle">APERTURE EDUCATION // LISTENING STATISTICS</span><div class="tabs" id="statTabs">
+          <button class="tab" data-days="7">7 DAYS</button><button class="tab" data-days="30">30 DAYS</button><button class="tab" data-days="0">ALL TIME</button><button class="tab" data-report="1">MONTHLY REPORTS</button><button class="tab" data-wrapped="1">WRAPPED</button><span class="tabsep"></span><button class="tab" data-study="1">STUDY TIME</button>
         </div></div>
         <div class="stats-body" id="statsBody"></div>
       </div>
 
       <div class="view" data-view="opts">
-        <div class="ptitle"><span>APERTURE TUNES // OPTIONS</span><button class="cmd" id="optClose">[ X ]</button></div>
-        <div class="optlist">
-          <div class="opt"><div class="k">MUSIC FOLDERS<small>Everything in these folders shows up in your library.</small></div><div class="folders">
-            <div id="optFolders"></div>
-            <div class="seg2" style="margin-top:6px"><button class="cmd" id="optAddFolder">[ ADD FOLDER ]</button><button class="cmd" id="optRescan">[ RESCAN LIBRARY ]</button></div></div></div>
-          <div class="opt"><div class="k">NOW PLAYING DISPLAY<small>What the big panel on the NOW PLAYING screen shows.</small></div><div class="seg2" id="optNp"><button class="cmd" data-np="art">[ ALBUM ART ]</button><button class="cmd" data-np="scope">[ OSCILLOSCOPE ]</button><button class="cmd" data-np="aperture">[ APERTURE ]</button><button class="cmd" data-np="cassette">[ CASSETTE ]</button></div></div>
-          <div class="opt"><div class="k">CROSSFADE<small>Fades one song into the next.</small></div><div class="slider"><div class="track" id="optFade"><div class="fill"></div><div class="knob"></div></div><span id="optFadeNum"></span></div></div>
-          <div class="opt"><div class="k">WHEN CLOSING THE WINDOW</div><div class="seg2" id="optClosing"><button class="cmd" data-close="quit">[ QUIT ]</button><button class="cmd" data-close="tray">[ KEEP PLAYING IN TRAY ]</button><button class="cmd" data-close="mini">[ OPEN MINI PLAYER ]</button></div></div>
-          <div class="opt"><div class="k">COVER ART COLOURS<small>Hovering a cover always shows its real colours.</small></div><div class="seg2" id="optTint"><button class="cmd" data-tint="1">[ AMBER TINT ]</button><button class="cmd" data-tint="0">[ ORIGINAL COLOURS ]</button></div></div>
-          <div class="opt"><div class="k">WINDOW BUTTONS</div><div class="seg2"><button class="cmd" data-side="left">[ LEFT ]</button><button class="cmd" data-side="right">[ RIGHT ]</button></div></div>
+        <div class="ptitle"><span>APERTURE EDUCATION // OPTIONS</span><button class="cmd" id="optClose">[ X ]</button></div>
+        <div class="optpage">
+          <div class="optnav" id="optNav">
+            <input id="optFind" type="search" placeholder="Search the options" spellcheck="false" autocomplete="off" aria-label="Search the options">
+            <button data-sec="music"><b>MUSIC</b><small>Folders, lyrics, playlists</small></button>
+            <button data-sec="sound"><b>SOUND</b><small>Crossfade, loudness, sleep</small></button>
+            <button data-sec="look"><b>LOOK</b><small>Colours, covers, NOW PLAYING</small></button>
+            <button data-sec="light"><b>LIGHT MODE</b><small>What moves and what doesn't</small></button>
+            <button data-sec="window"><b>WINDOW</b><small>Closing, mouse, new versions</small></button>
+            <button data-sec="access"><b>ACCESSIBILITY</b><small>Clock, less movement</small></button>
+            <button data-sec="study"><b>STUDYING</b><small>Strict study mode</small></button>
+          </div>
+          <div class="optlist" id="optList">
+            <section data-sec="music">
+            <h3>MUSIC</h3>
+            <div class="opt" data-find="library scan songs path location"><div class="k">MUSIC FOLDERS<small>Everything in these folders shows up in your library.</small></div><div class="folders">
+              <div id="optFolders"></div>
+              <div class="seg2" style="margin-top:6px"><button class="cmd" id="optAddFolder">[ ADD FOLDER ]</button><button class="cmd" id="optRescan">[ RESCAN LIBRARY ]</button></div></div></div>
+            <div class="opt" data-find="download internet text karaoke"><div class="k">LYRICS<small>Lyrics saved in the file always come first. Downloads need internet, and they're kept so they show offline next time.</small></div><div class="seg2" id="optLyr"><button class="cmd" data-lyr="1">[ DOWNLOAD THE MISSING ONES ]</button><button class="cmd" data-lyr="0">[ ONLY FROM THE FILE ]</button></div></div>
+            <div class="opt" data-find="most played recently added side menu"><div class="k">AUTO PLAYLISTS<small>MOST PLAYED, RECENTLY ADDED and NOT PLAYED LATELY in the side menu. They keep themselves up to date.</small></div><div class="seg2" id="optAuto"><button class="cmd" data-auto="1">[ SHOW THEM ]</button><button class="cmd" data-auto="0">[ HIDE THEM ]</button></div></div>
+            </section>
+            <section data-sec="sound">
+            <h3>SOUND</h3>
+            <div class="opt" data-find="fade gapless transition mix"><div class="k">CROSSFADE<small>Fades one song into the next, except where you say not to.</small></div><div class="xf">
+              <div class="slider"><div class="track" id="optFade"><div class="fill"></div><div class="knob"></div></div><span id="optFadeNum"></span></div>
+              <label class="check"><input type="checkbox" id="optXfAlbum"><span></span>NO FADE BETWEEN SONGS OF AN ALBUM THAT PLAY IN ORDER</label>
+              <div class="exk">EXCEPTIONS // THESE PLAY STRAIGHT INTO EACH OTHER, NO FADE</div>
+              <div id="optXfList"></div>
+              <div><button class="cmd hot bx" id="optXfAdd">[ + ADD EXCEPTION ]</button></div></div></div>
+            <div class="opt" data-find="volume normalize replaygain level"><div class="k">SAME LOUDNESS<small>Quiet and loud songs play at about the same volume. Each song gets measured the first time it plays.</small></div><div class="seg2" id="optLoud"><button class="cmd" data-loud="1">[ ON ]</button><button class="cmd" data-loud="0">[ OFF ]</button></div></div>
+            <div class="opt" data-find="stop night"><div class="k">SLEEP TIMER<small>Adds a button to the player bar that stops the music after a while.</small></div><div class="seg2" id="optSleep"><button class="cmd" data-sleep="1">[ SHOW IT ]</button><button class="cmd" data-sleep="0">[ HIDE IT ]</button></div></div>
+            </section>
+            <section data-sec="look">
+            <h3>LOOK</h3>
+            <div class="opt" data-find="color theme amber orange blue"><div class="k">SCREEN COLOUR<small>Aperture's two colours: amber like the old lab terminals, or blue like the other portal.</small></div><div class="seg2" id="optTheme"><button class="cmd" data-theme="amber">[ AMBER ]</button><button class="cmd" data-theme="blue">[ BLUE ]</button></div></div>
+            <div class="opt" data-find="color album tint original"><div class="k">COVER ART COLOURS<small>Hovering a cover always shows its real colours.</small></div><div class="seg2" id="optTint"><button class="cmd" data-tint="1">[ AMBER TINT ]</button><button class="cmd" data-tint="0">[ ORIGINAL COLOURS ]</button></div></div>
+            <div class="opt" data-find="layout panels arrange"><div class="k">NOW PLAYING<small>Album art, oscilloscope, aperture, cassette, song info, lyrics and up next are panels you arrange yourself, as many as you like next to each other. [ LAYOUT ] on the NOW PLAYING screen, or right-click a panel there.</small></div><div class="seg2"><button class="cmd" id="optNpArrange">[ ARRANGE NOW PLAYING ]</button></div></div>
+            <div class="opt" data-find="start up startup animation intro"><div class="k">BOOT SCREEN<small>The terminal start-up when you open the app. Any key or click skips it.</small></div><div class="seg2" id="optBoot"><button class="cmd" data-boot="1">[ ON ]</button><button class="cmd" data-boot="0">[ OFF ]</button></div></div>
+            </section>
+            <section data-sec="light">
+            <h3>LIGHT MODE</h3>
+            <div class="opt" data-find="light mode lite cpu gpu processor graphics card performance slow fan battery motion animation"><div class="k">SCREEN EFFECTS<small>LIGHT looks the same, but nothing moves, so it barely uses the processor and the graphics card. FULL has every animation.</small></div><div class="seg2" id="optFx"><button class="cmd" data-fx="0">[ FULL ]</button><button class="cmd" data-fx="1">[ LIGHT ]</button></div></div>
+            <div class="opt wide" data-find="cut keep light mode cpu gpu animation glow dots record cassette aperture oscilloscope lyrics typing cursor boot wrapped"><div class="k">WHAT LIGHT KEEPS<small>Tick what you want to keep moving. Everything without a tick gets cut. The bars show how much work each one is for your PC.</small></div><div class="xf">
+              <div class="keepall"><button class="cmd bx" data-keepall="0">[ CUT EVERYTHING ]</button><button class="cmd bx" data-keepall="1">[ KEEP EVERYTHING ]</button><span id="optKeepSay"></span></div>
+              <div class="keeps" id="optKeep"></div></div></div>
+            </section>
+            <section data-sec="window">
+            <h3>WINDOW</h3>
+            <div class="opt" data-find="tray quit exit mini player background"><div class="k">WHEN CLOSING THE WINDOW</div><div class="seg2" id="optClosing"><button class="cmd" data-close="quit">[ QUIT ]</button><button class="cmd" data-close="tray">[ KEEP PLAYING IN TRAY ]</button><button class="cmd" data-close="mini">[ OPEN MINI PLAYER ]</button></div></div>
+            <div class="opt" data-find="close minimize left right"><div class="k">WINDOW BUTTONS</div><div class="seg2"><button class="cmd" data-side="left">[ LEFT ]</button><button class="cmd" data-side="right">[ RIGHT ]</button></div></div>
+            <div class="opt" data-find="pointer cursor"><div class="k">HIDE THE MOUSE<small>The pointer disappears when you leave it still over the app, and comes back as soon as you move it.</small></div><div class="seg2" id="optMouse"><button class="cmd" data-mouse="3">[ AFTER 3 SEC ]</button><button class="cmd" data-mouse="5">[ 5 SEC ]</button><button class="cmd" data-mouse="10">[ 10 SEC ]</button><button class="cmd" data-mouse="0">[ NEVER ]</button></div></div>
+            <div class="opt" data-find="update updates github download latest release notification"><div class="k">NEW VERSIONS<small>Checks GitHub when the app opens and tells you above TOOLS when there's a new version. It never downloads anything by itself.</small></div><div class="seg2" id="optUpd"><button class="cmd" data-upd="1">[ TELL ME ]</button><button class="cmd" data-upd="0">[ DON'T CHECK ]</button></div></div>
+            </section>
+            <section data-sec="access">
+            <h3>ACCESSIBILITY</h3>
+            <div class="opt" data-find="clock 12h 24h am pm hour format"><div class="k">TIME FORMAT<small>How times are written everywhere in the app: the clock at the top, alarms, study sessions and statistics.</small></div><div class="seg2" id="optClock"><button class="cmd" data-clock="0">[ 24-HOUR // 14:05 ]</button><button class="cmd" data-clock="1">[ 12-HOUR // 2:05 PM ]</button></div></div>
+            <div class="opt" data-find="motion animation sick dizzy reduce"><div class="k">LESS MOVEMENT<small>LIGHT MODE stops everything that moves by itself, and you choose what stays.</small></div><div class="seg2"><button class="cmd" data-sec="light">[ OPEN LIGHT MODE ]</button></div></div>
+            </section>
+            <section data-sec="study">
+            <h3>STUDYING</h3>
+            <div class="opt" data-find="lock task manager session" id="optStrictRow"><div class="k">STRICT STUDY MODE<small>With it on, a study session can't be ended early at all: no END IT EARLY, Task Manager is switched off, the screen can't be switched to another desktop, and if the app gets closed anyway it opens straight back up. It only stops when the time is up, and there are no breaks.</small></div><div class="xf"><div class="seg2" id="optStrict"><button class="cmd" data-strict="1">[ ON ]</button><button class="cmd" data-strict="0">[ OFF ]</button></div><div class="sttm" data-tm hidden></div></div></div>
+            </section>
+            <div class="optnone" id="optNone" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== study mode (study.js) ===== -->
+      <div class="view" data-view="calc" hidden>
+        <div class="ptitle"><span>APERTURE EDUCATION // CALCULATOR</span><div class="tabs" id="calcAngle"><button class="tab" data-deg="0">RADIANS</button><button class="tab" data-deg="1">DEGREES</button></div></div>
+        <div class="calcwrap"><div class="calcmain" id="calcMain"></div><div class="calcside"><div id="calcKeys"></div><div class="cvars" id="calcVars"></div></div></div>
+        <div class="pfoot"><span class="info dim">/ FRACTION // ^ POWER // sqrt ROOT // +- IS ± // SPACE OR → STEPS OUT // ↑ ↓ EARLIER LINES</span><button class="cmd" id="calcClear">[ CLEAR HISTORY ]</button></div>
+      </div>
+
+      <div class="view" data-view="graph" hidden>
+        <div class="ptitle"><span>APERTURE EDUCATION // GRAPH</span><div class="tabs"><button class="tab" id="gZoomIn" title="Zoom in">[ + ]</button><button class="tab" id="gZoomOut" title="Zoom out">[ − ]</button><button class="tab" id="gHome">[ BACK TO 0,0 ]</button><span class="tabsep"></span><span id="gAngle"><button class="tab" data-deg="0">RADIANS</button><button class="tab" data-deg="1">DEGREES</button></span><span class="tabsep"></span><button class="tab" id="gCols" title="The colours new lines get (right-click a line for its own colour)">[ COLOURS ]</button></div></div>
+        <div class="gwrap">
+          <div class="glist"><div id="gExprs"></div><button class="cmd bx gadd" id="gAdd">[ + ADD A LINE ]</button>
+            <div class="ghelp">y = x^2 &nbsp;·&nbsp; x^2 + y^2 = 25 &nbsp;·&nbsp; y &gt; sin x<br>(2, 3) &nbsp;·&nbsp; a = 2 gets a slider &nbsp;·&nbsp; f(x) = …</div></div>
+          <div class="gsplit" id="gSplit" title="Drag to make the list wider or narrower // double-click to fold it away"><button class="gfold" id="gFold" title="Fold the list away">◄</button></div>
+          <div class="gbox" id="gBox"><canvas id="gCanvas"></canvas></div>
+        </div>
+        <div class="pfoot"><span class="info dim">DRAG TO MOVE // WHEEL TO ZOOM // HOVER A CURVE TO READ IT // CLICK ONE FOR ITS ROOTS, HIGHS, LOWS AND CROSSINGS</span><button class="cmd" id="gClear">[ CLEAR ALL ]</button></div>
+      </div>
+
+      <div class="view" data-view="ai" hidden>
+        <div class="ptitle"><span id="aiTitle">APERTURE EDUCATION // AI</span><div class="tabs"><button class="tab" data-ai="claude">CLAUDE</button><button class="tab" data-ai="chatgpt">CHATGPT</button><button class="tab" data-ai="gemini">GEMINI</button><span class="tabsep"></span><button class="tab" id="aiBack">[ &lt; BACK ]</button><button class="tab" id="aiNew">[ NEW CHAT ]</button><button class="tab" id="aiReload">[ RELOAD ]</button></div></div>
+        <div class="clbody" id="aiBody"><div class="clstatus" id="aiStatus" hidden></div></div>
+      </div>
+
+      <div class="view" data-view="vs" hidden>
+        <div class="ptitle"><div class="tabs"><button class="tab" id="vsMenu" title="The side menu: music, the AI and everything else">[ &#9776; MENU ]</button><span class="tabsep"></span><button class="tab" data-goto="course" title="Back to the guide">1 // GUIDE</button><button class="tab on" data-goto="vs">2 // COMPILER</button><span class="exbar0" id="exBar" hidden></span><span class="vsleft" id="vsLeft"></span></div><div class="tabs"><button class="tab vsgo" id="vsRun" title="Build and run (Ctrl+F5)">[ &#9654; RUN ]</button><button class="tab vshalt" id="vsStop" title="Stop the program (Shift+F5)" hidden>[ &#9632; STOP ]</button><button class="tab" id="vsBuild" title="Only build, to see the errors (Ctrl+Shift+B)">[ BUILD ]</button><button class="tab vsck" id="vsCheck" title="Is the task solved?" hidden>[ &#10003; CHECK ]</button><span class="tabsep"></span><button class="tab" id="vsFilesTab" title="Show or hide your files">[ MY FILES ]</button><span class="exbar0" id="exActs" hidden></span></div></div>
+        <div class="vsbody" id="vsBody">
+          <aside class="vsside" id="vsSide"></aside>
+          <div class="vsgrip" id="vsGripSide"></div>
+          <div class="vsmain">
+            <div class="vsfile"><span class="vsfname" id="vsFname"></span><span class="vssaved" id="vsSaved"></span><span class="vsinfo" id="vsInfo"></span></div>
+            <div class="vsed" id="vsEd"></div>
+            <div class="vsgrip h" id="vsGripCon"></div>
+            <div class="vsbot">
+              <div class="vsptabs"><button class="tab" data-vsp="task" id="vsTaskTab" hidden>TASK</button><button class="tab on" data-vsp="con">CONSOLE</button><button class="tab" data-vsp="err">ERROR LIST <span id="vsErrN"></span></button><span class="vsstate" id="vsState"></span><button class="tab" id="vsClear" title="Clear the console">[ CLEAR ]</button></div>
+              <div class="vscon" id="vsCon"><pre class="vsout" id="vsOut"></pre></div>
+              <div class="vserr" id="vsErr" hidden></div>
+              <div class="vstask" id="vsTask" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" data-view="course" hidden>
+        <div class="ptitle"><span>APERTURE EDUCATION // PROGRAMMING 1</span><div class="tabs"><button class="tab on" data-goto="course">1 // GUIDE</button><button class="tab" data-goto="vs" title="Write and run code, on the whole screen">2 // COMPILER</button><span class="tabsep"></span><button class="tab" data-p1lang="bs">BOSANSKI</button><button class="tab" data-p1lang="en">ENGLISH</button></div></div>
+        <div class="p1head" id="p1Head"></div>
+        <div class="p1map" id="p1Map"></div>
+        <div class="p1page" id="p1Page" hidden></div>
+        <button class="p1up" id="p1Up" title="Back to the top" hidden>&#9650;</button>
+      </div>
+
+      <div class="view" data-view="ws" hidden>
+        <div class="ptitle"><span>APERTURE EDUCATION // WORKSPACE</span><div class="tabs"><button class="tab" id="wsNote">[ + NOTE ]</button><button class="tab" id="wsPic" title="Put a picture from your Pictures folder on the board">[ + PICTURE ]</button><button class="tab" id="wsStr" title="Straight or loose strings, and whether their pins show">[ STRINGS ]</button><button class="tab" id="wsClear">[ CLEAR BOARD ]</button><span class="tabsep"></span><button class="tab" id="wsZoomOut" title="Zoom out">[ − ]</button><button class="tab" id="wsZoomPct" title="Back to 100%">100%</button><button class="tab" id="wsZoomIn" title="Zoom in">[ + ]</button><button class="tab" id="wsAll" title="Fit everything on screen">[ SHOW ALL ]</button></div></div>
+        <div class="wsboard" id="wsBoard"><div class="wsworld" id="wsWorld"></div></div>
+        <div class="pfoot"><span class="info dim">DRAG THE BOARD TO MOVE // WHEEL TO ZOOM // DOUBLE-CLICK FOR A NOTE // CTRL+M OR + MATH FOR MATHS IN A NOTE // SELECT TEXT FOR BOLD, ITALIC, CROSSED OUT, SHIFT+↑ / ↓ FOR ITS SIZE // POINT AT A SIDE OF A NOTE OR PICTURE FOR ITS PIN, DRAG IT TO ANOTHER ONE FOR A STRING</span></div>
+      </div>
+
+      <div class="view" data-view="clock" hidden>
+        <div class="ptitle"><span>APERTURE EDUCATION // CHRONOMETRY</span><div class="tabs" id="clkTabs"><button class="tab" data-page="timer">1 // TIMER</button><button class="tab" data-page="sw">2 // STOPWATCH</button><button class="tab" data-page="alarm">3 // ALARM</button></div></div>
+        <div class="clkpage" data-page="timer" id="clkTimer">
+          <div class="bigtime">
+            <div class="tu"><button class="tb" data-adj="h+">▲</button><input class="tin" id="tmH" maxlength="2" inputmode="numeric" spellcheck="false"><button class="tb" data-adj="h-">▼</button><small>HOURS</small></div><span class="tc">:</span>
+            <div class="tu"><button class="tb" data-adj="m+">▲</button><input class="tin" id="tmM" maxlength="2" inputmode="numeric" spellcheck="false"><button class="tb" data-adj="m-">▼</button><small>MINUTES</small></div><span class="tc">:</span>
+            <div class="tu"><button class="tb" data-adj="s+">▲</button><input class="tin" id="tmS" maxlength="2" inputmode="numeric" spellcheck="false"><button class="tb" data-adj="s-">▼</button><small>SECONDS</small></div>
+          </div>
+          <div class="tbar" id="tmBar"></div>
+          <div class="tmend" id="tmEnd"></div>
+          <div class="seg2 tpre" id="tmPresets"></div>
+          <div class="tacts"><button class="cmd bx hot big" id="tmGo">[ START ]</button><button class="cmd bx big" id="tmReset">[ RESET ]</button></div>
+        </div>
+        <div class="clkpage" data-page="sw" hidden>
+          <div class="swtime" id="swTime">00:00.00</div>
+          <div class="tacts"><button class="cmd bx hot big" id="swGo">[ START ]</button><button class="cmd bx big" id="swLap">[ LAP ]</button><button class="cmd bx big" id="swSave" title="Keep this time with a name, like how long a task took">[ SAVE ]</button><button class="cmd bx big" id="swReset">[ RESET ]</button></div>
+          <div class="laps" id="swLaps"></div>
+          <div class="swsaved" id="swSaved"></div>
+        </div>
+        <div class="clkpage" data-page="alarm" hidden>
+          <div class="allist" id="alList"></div>
+          <div class="tacts"><button class="cmd bx hot" id="alAdd">[ + NEW ALARM ]</button></div>
+          <div class="alnote">Alarms ring whenever Aperture Education is open, study mode or not.</div>
         </div>
       </div>
 
       <!-- the tagger, now a tool in its own tab -->
       <div class="view" data-view="tag">
-        <div class="ptitle"><span>APERTURE TUNES // METADATA ENRICHMENT CENTER</span><span class="chamber">TEST CHAMBER <b id="chamber">01</b></span></div>
+        <div class="ptitle"><span>APERTURE EDUCATION // METADATA ENRICHMENT CENTER</span><span class="chamber">TEST CHAMBER <b id="chamber">01</b></span></div>
         <div class="tagdrop" id="tagEmpty"><div><div class="glow"><div class="logo"></div></div>
           <button class="prompt" id="btnBrowse">&gt; DROP AUDIO FILES OR <u>CLICK TO BROWSE</u><span class="cursor">_</span></button>
           <div class="dim">Finds the right title, artist, album, cover, track number, year and genre online.</div>
@@ -172,6 +329,7 @@
           <button class="cmd hot" id="btnApply">[ APPLY ]</button>
           <button class="cmd hot" id="btnSave" hidden>[ SAVE ]</button>
           <button class="cmd" id="btnOpen" hidden>[ OPEN ]</button>
+          <button class="cmd" id="btnUndo" hidden>[ UNDO LAST SAVE ]</button>
           <button class="cmd" id="btnReset">[ CLEAR ]</button>
         </div>
       </div>
@@ -189,11 +347,12 @@
         </div>
         <div class="seek"><span id="pbCur">0:00</span><div class="track" id="pbSeek"><div class="fill"></div><div class="knob"></div></div><span id="pbDur">0:00</span></div>
       </div>
-      <div class="vol"><button class="ib eqb" id="pbEq" title="Equalizer">EQ</button><button class="ib" id="pbMute" title="Mute"><svg viewBox="0 0 14 14"><path d="M2 5h3l3-3v10l-3-3H2zM10 4.5a3.5 3.5 0 010 5M11.5 3a5.5 5.5 0 010 8"/></svg></button><div class="track" id="pbVol"><div class="fill"></div><div class="knob"></div></div></div>
+      <div class="vol"><button class="ib sleepb" id="pbSleep" title="Sleep timer" hidden></button><button class="ib eqb" id="pbEq" title="Equalizer">EQ</button><button class="ib" id="pbMute" title="Mute"><svg viewBox="0 0 14 14"><path d="M2 5h3l3-3v10l-3-3H2zM10 4.5a3.5 3.5 0 010 5M11.5 3a5.5 5.5 0 010 8"/></svg></button><div class="track" id="pbVol"><div class="fill"></div><div class="knob"></div></div><button class="barhide" id="pbHide" title="Put the player away, so there's more room to study. The music keeps playing">&#9660; HIDE</button></div>
     </div>
+    <button class="bartab" id="pbShow" title="Bring the player back">&#9650; PLAYER</button>
 
     <div class="fb" id="fb" hidden>
-      <div class="fb-title"><span id="fbTitle">APERTURE TUNES // FILE ACCESS TERMINAL</span><button class="cmd" id="fbClose">[ X ]</button></div>
+      <div class="fb-title"><span id="fbTitle">APERTURE EDUCATION // FILE ACCESS TERMINAL</span><button class="cmd" id="fbClose">[ X ]</button></div>
       <div class="fb-path">
         <button class="cmd" id="fbUp">[ UP ]</button>
         <span class="gt">&gt;</span>
@@ -224,10 +383,10 @@
 
     <div class="dlg" id="saveDlg" hidden>
       <div class="dlgbox">
-        <div class="t">APERTURE TUNES // SPECIMEN STORAGE</div>
+        <div class="t">APERTURE EDUCATION // SPECIMEN STORAGE</div>
         <div class="b" id="saveChoose">
           <div id="saveHead"></div>
-          <button class="choice" id="saveOverwrite"><b>[ OVERWRITE ORIGINALS ]</b><span>Puts the tagged songs back where you picked them from, renamed to the clean title. The old untagged files are replaced.</span></button>
+          <button class="choice" id="saveOverwrite"><b>[ OVERWRITE ORIGINALS ]</b><span>Puts the tagged songs back where you picked them from, renamed to the clean title. The old files are replaced, with a copy kept so [ UNDO LAST SAVE ] can put them back.</span></button>
           <button class="choice" id="saveNew"><b>[ NEW FOLDER ]</b><span>Makes a folder for each album inside the folder you pick, named after the album. Your original files stay untouched.</span></button>
           <div class="act"><button class="cmd" id="saveCancel">[ CANCEL ]</button></div>
         </div>
@@ -253,8 +412,8 @@
 
     <div class="login" id="login" hidden>
       <div class="loginbox">
-        <div class="lt">APERTURE TUNES // PERSONNEL IDENTIFICATION</div>
-        <div class="ll">Welcome to the Aperture Tunes Audio Enrichment Center.</div>
+        <div class="lt">APERTURE EDUCATION // PERSONNEL IDENTIFICATION</div>
+        <div class="ll">Welcome to the Aperture Education Enrichment Center.</div>
         <div class="ll">Please identify yourself, test subject.</div>
         <form id="loginForm"><span>&gt; USERNAME:</span><input id="loginName" maxlength="24" autocomplete="off" spellcheck="false"></form>
       </div>
@@ -297,12 +456,32 @@
   </template>
 
   <script src="app.js"></script>
+  <script src="options.js"></script>
+  <script src="boot.js"></script>
   <script src="player.js"></script>
+  <script src="loudness.js"></script>
+  <script src="sleep.js"></script>
   <script src="library.js"></script>
   <script src="nowplaying.js"></script>
+  <script src="lyrics.js"></script>
   <script src="eq.js"></script>
   <script src="tagger.js"></script>
+  <script type="module" src="statsmerge.js"></script>
   <script src="stats.js"></script>
+  <script src="report.js"></script>
   <script src="menu.js"></script>
+  <script src="mathedit.js"></script>
+  <script src="calc.js"></script>
+  <script src="graph.js"></script>
+  <script src="clocks.js"></script>
+  <script src="workspace.js"></script>
+  <script src="aitab.js"></script>
+  <script src="codeedit.js"></script>
+  <script src="complete.js"></script>
+  <script src="vstudio.js"></script>
+  <script src="course.js"></script>
+  <script src="exam.js"></script>
+  <script src="study.js"></script>
+  <script src="wrapped.js"></script>
 </body>
 </html>

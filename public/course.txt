@@ -1,0 +1,3771 @@
+PROGRAMMING 1 for Aperture Education (course.js reads this)
+# TRACK X starts a part of the course, # LESSON X1 a lesson. `key: value` lines set a field, `--- name` starts a block
+that runs until the next one. the texts are a little markdown: ```cpp / ```out blocks, ## headings, - lists,
+> tips (>! warnings), `code` and **bold**. hints start with "* ". exam: yes marks the exam task of a part
+
+# TRACK A
+exam: 1
+name.bs: Slučajni brojevi i cifre
+name.en: Random numbers and digits
+blurb.bs: Ispis, varijable, if, petlje, cifre broja i rand(). Na kraju: brojevi sa cifrom 6.
+blurb.en: Printing, variables, if, loops, the digits of a number and rand(). At the end: the numbers with a 6.
+
+# TRACK B
+exam: 2
+name.bs: Kamen, papir, makaze
+name.en: Rock, paper, scissors
+blurb.bs: Znakovi, switch, logički operatori, slučajan izbor i petlja igre s bodovima.
+blurb.en: Characters, switch, logical operators, a random pick and a game loop with points.
+
+# TRACK C
+exam: 3
+name.bs: Funkcije i rekurzija
+name.en: Functions and recursion
+blurb.bs: Funkcije, prototipi, rekurzija i pretvaranje dekadskog broja u binarni.
+blurb.en: Functions, prototypes, recursion and turning a decimal number into binary.
+
+# TRACK D
+exam: 4
+name.bs: Pokazivači, strukture, dinamička memorija
+name.en: Pointers, structs, dynamic memory
+blurb.bs: Pokazivači bez [], new i delete, C-stringovi, strukture s funkcijama i dinamička matrica.
+blurb.en: Pointers without [], new and delete, C strings, structs with functions and a dynamic matrix.
+
+# LESSON A1
+title.bs: Prvi program
+title.en: Your first program
+--- learn.bs
+Svaki C++ program koji pišeš za ispit izgleda ovako:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Zdravo!" << endl;
+    return 0;
+}
+```
+
+- `#include <iostream>` uključuje biblioteku za ispis (`cout`) i unos (`cin`).
+- `using namespace std;` da ne moraš pisati `std::cout` svaki put.
+- `int main()` je mjesto odakle program počinje. Sve između `{` i `}` se izvršava redom, odozgo prema dole.
+- `cout << "tekst"` ispisuje tekst. `endl` prelazi u novi red (isto radi i `"\n"`).
+- Svaka naredba završava sa `;`. Kad zaboraviš `;`, Visual Studio prijavi grešku, često u redu **ispod** onog gdje fali.
+- `return 0;` kaže da je program uspješno završio.
+
+Više stvari možeš nanizati u jedan `cout`:
+
+```cpp
+cout << "Imam " << 20 << " godina." << endl;
+```
+
+> Dugme **PIŠI KOD** otvara kompajler, a zadatak te čeka ispod koda. Tamo **▶ RUN** (ili Ctrl+F5, kao u Visual Studiju) kompajlira i pokrene program, a ispis se pojavi u konzoli. **✓ PROVJERI** provjeri da li je zadatak riješen.
+--- learn.en
+Every C++ program you write for the exam looks like this:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Zdravo!" << endl;
+    return 0;
+}
+```
+
+- `#include <iostream>` brings in the library for printing (`cout`) and reading (`cin`).
+- `using namespace std;` so you don't have to write `std::cout` every time.
+- `int main()` is where the program starts. Everything between `{` and `}` runs in order, top to bottom.
+- `cout << "text"` prints text. `endl` goes to a new line (so does `"\n"`).
+- Every statement ends with `;`. Forget one and Visual Studio reports an error, often on the line **below** the one that's missing it.
+- `return 0;` says the program finished fine.
+
+You can chain several things in one `cout`:
+
+```cpp
+cout << "I am " << 20 << " years old." << endl;
+```
+
+> **WRITE THE CODE** opens the compiler, with the task under your code. There, **▶ RUN** (or Ctrl+F5, like in Visual Studio) compiles and runs the program, and what it prints shows up in the console. **✓ CHECK** tells you whether the task is solved.
+
+The exam is in Bosnian, so the programs in this course print in Bosnian too.
+--- task.bs
+Napiši program koji ispisuje tačno dva reda:
+
+```out
+Zdravo!
+Ja učim C++.
+```
+--- task.en
+Write a program that prints exactly two lines (in Bosnian, like the exam):
+
+```out
+Zdravo!
+Ja učim C++.
+```
+--- hints.bs
+* Treba ti dva puta `cout`, ili jedan `cout` sa `endl` između.
+* Ne zaboravi `endl` poslije prvog reda, inače su oba teksta u istom redu.
+--- hints.en
+* You need `cout` twice, or one `cout` with an `endl` in between.
+* Don't forget the `endl` after the first line, otherwise both end up on the same line.
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Zdravo!" << endl;
+    cout << "Ja učim C++." << endl;
+    return 0;
+}
+
+# LESSON A2
+title.bs: Varijable i unos
+title.en: Variables and input
+--- learn.bs
+Varijabla je imenovano mjesto u memoriji koje čuva vrijednost. Prije upotrebe je **deklarišeš**: napišeš tip i ime.
+
+```cpp
+int godine = 20;      // cijeli broj
+float prosjek = 8.5f; // decimalni broj
+char slovo = 'K';     // jedan znak
+```
+
+`cin >>` čita vrijednost s tastature u varijablu. Može i više njih odjednom (korisnik ih odvaja razmakom ili Enterom):
+
+```cpp
+int a, b;
+cout << "Unesi dva broja: ";
+cin >> a >> b;
+cout << "Zbir je " << a + b << endl;
+```
+
+Računske operacije: `+`, `-`, `*`, `/` i `%` (ostatak pri dijeljenju). Pazi: **dva cijela broja daju cijeli rezultat**, `7 / 2` je `3`, a ne `3.5`. To će biti važno kasnije.
+
+>! Varijabla koja nije dobila vrijednost ima "smeće" u sebi. Visual Studio takvu upotrebu prijavi kao grešku C4700. Zato brojače i sume uvijek počni od nule: `int suma = 0;`
+--- learn.en
+A variable is a named spot in memory that holds a value. You **declare** it before using it: write its type and its name.
+
+```cpp
+int age = 20;         // a whole number
+float average = 8.5f; // a decimal number
+char letter = 'K';    // one character
+```
+
+`cin >>` reads a value from the keyboard into a variable. It can read several at once (the user separates them with a space or Enter):
+
+```cpp
+int a, b;
+cout << "Enter two numbers: ";
+cin >> a >> b;
+cout << "The sum is " << a + b << endl;
+```
+
+Arithmetic: `+`, `-`, `*`, `/` and `%` (the remainder of a division). Careful: **two whole numbers give a whole result**, `7 / 2` is `3`, not `3.5`. That will matter later.
+
+>! A variable that never got a value holds "garbage". Visual Studio reports using one as error C4700. So always start counters and sums at zero: `int sum = 0;`
+--- task.bs
+Učitaj dva cijela broja `a` i `b` i ispiši njihov zbir, razliku (`a - b`) i proizvod, svaki u svom redu:
+
+```out
+Zbir: 7
+Razlika: -1
+Proizvod: 12
+```
+--- task.en
+Read two whole numbers `a` and `b` and print their sum, difference (`a - b`) and product, each on its own line, with these Bosnian labels:
+
+```out
+Zbir: 7
+Razlika: -1
+Proizvod: 12
+```
+--- hints.bs
+* Deklariši `int a, b;` pa `cin >> a >> b;`
+* Računati možeš direktno u ispisu: `cout << "Zbir: " << a + b << endl;`
+--- hints.en
+* Declare `int a, b;` then `cin >> a >> b;`
+* You can calculate right in the output: `cout << "Zbir: " << a + b << endl;`
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a, b;
+    cout << "Unesi dva broja: ";
+    cin >> a >> b;
+    cout << "Zbir: " << a + b << endl;
+    cout << "Razlika: " << a - b << endl;
+    cout << "Proizvod: " << a * b << endl;
+    return 0;
+}
+
+# LESSON A3
+title.bs: Odluke: if i else
+title.en: Decisions: if and else
+--- learn.bs
+`if` izvršava blok samo kad je uslov tačan, `else` kad nije:
+
+```cpp
+if (bodovi >= 55)
+    cout << "Prolaz" << endl;
+else
+    cout << "Pad" << endl;
+```
+
+Poređenja: `==` (jednako, **dva** znaka!), `!=` (različito), `<`, `>`, `<=`, `>=`. Više mogućnosti nižeš sa `else if`:
+
+```cpp
+if (n > 0)
+    cout << "pozitivan";
+else if (n < 0)
+    cout << "negativan";
+else
+    cout << "nula";
+```
+
+Kad u bloku ima više naredbi, stavi ih u `{ }`. Bez zagrada `if` važi samo za prvu naredbu ispod.
+
+## Paran ili neparan
+Broj je paran kad je ostatak dijeljenja sa 2 jednak nuli: `n % 2 == 0`.
+
+>! Zamka: za negativne brojeve ostatak je negativan. `-3 % 2` je `-1`, a ne `1`. Zato `n % 2 == 1` ne radi za -3. Koristi `n % 2 == 0` (paran) ili `n % 2 != 0` (neparan).
+
+>! Još jedna: `if (n = 5)` ne poredi, nego **dodjeljuje** 5. Za poređenje uvijek `==`.
+--- learn.en
+`if` runs a block only when the condition is true, `else` when it isn't:
+
+```cpp
+if (points >= 55)
+    cout << "Pass" << endl;
+else
+    cout << "Fail" << endl;
+```
+
+Comparisons: `==` (equal, **two** signs!), `!=` (not equal), `<`, `>`, `<=`, `>=`. Chain more choices with `else if`:
+
+```cpp
+if (n > 0)
+    cout << "positive";
+else if (n < 0)
+    cout << "negative";
+else
+    cout << "zero";
+```
+
+When a block has several statements, put them in `{ }`. Without braces an `if` only covers the first statement below it.
+
+## Even or odd
+A number is even when the remainder of dividing it by 2 is zero: `n % 2 == 0`.
+
+>! A trap: for negative numbers the remainder is negative. `-3 % 2` is `-1`, not `1`. So `n % 2 == 1` fails for -3. Use `n % 2 == 0` (even) or `n % 2 != 0` (odd).
+
+>! Another one: `if (n = 5)` doesn't compare, it **assigns** 5. Always `==` to compare.
+--- task.bs
+Učitaj cijeli broj i ispiši `paran` ako je paran, a `neparan` ako nije. Provjera ga isprobava i sa negativnim brojevima.
+--- task.en
+Read a whole number and print `paran` (even) if it's even, `neparan` (odd) if it isn't. The check tries negative numbers too.
+--- hints.bs
+* Uslov za paran broj: `n % 2 == 0`.
+* Ako -3 ispadne paran, tvoj uslov je vjerovatno `n % 2 == 1`. Okreni ga: provjeravaj da li je ostatak 0.
+--- hints.en
+* The condition for even: `n % 2 == 0`.
+* If -3 comes out even, your condition is probably `n % 2 == 1`. Turn it around: check whether the remainder is 0.
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Unesi broj: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Unesi broj: ";
+    cin >> n;
+
+    if (n % 2 == 0)
+        cout << "paran" << endl;
+    else
+        cout << "neparan" << endl;
+
+    return 0;
+}
+
+# LESSON A4
+title.bs: Petlje: for, while, do-while
+title.en: Loops: for, while, do-while
+--- learn.bs
+Petlja ponavlja blok koda. U C++ su tri vrste:
+
+```cpp
+// for: kad znaš koliko puta
+for (int i = 1; i <= 5; i++)
+    cout << i << endl;
+
+// while: dok je uslov tačan (provjera PRIJE svakog kruga)
+int x = 10;
+while (x > 0) {
+    cout << x << endl;
+    x -= 3;
+}
+
+// do-while: provjera POSLIJE kruga, pa se izvrši bar jednom
+int broj;
+do {
+    cout << "Unesi pozitivan broj: ";
+    cin >> broj;
+} while (broj <= 0);
+```
+
+`for` ima tri dijela: početak (`int i = 1`), uslov (`i <= 5`) i korak (`i++`, isto što i `i = i + 1`).
+
+## Sabiranje u petlji
+Suma se pravi tako da prije petlje napraviš `suma = 0`, a u svakom krugu dodaš: `suma += i;` (isto što i `suma = suma + i`). Na isti način brojiš: `brojac++`.
+
+- `break;` odmah izlazi iz petlje.
+- `continue;` preskače ostatak kruga i ide na sljedeći.
+--- learn.en
+A loop repeats a block of code. C++ has three kinds:
+
+```cpp
+// for: when you know how many times
+for (int i = 1; i <= 5; i++)
+    cout << i << endl;
+
+// while: as long as the condition holds (checked BEFORE every round)
+int x = 10;
+while (x > 0) {
+    cout << x << endl;
+    x -= 3;
+}
+
+// do-while: checked AFTER the round, so it runs at least once
+int num;
+do {
+    cout << "Enter a positive number: ";
+    cin >> num;
+} while (num <= 0);
+```
+
+A `for` has three parts: the start (`int i = 1`), the condition (`i <= 5`) and the step (`i++`, the same as `i = i + 1`).
+
+## Adding up in a loop
+A sum works like this: before the loop `sum = 0`, and every round adds to it: `sum += i;` (the same as `sum = sum + i`). Counting works the same way: `count++`.
+
+- `break;` leaves the loop right away.
+- `continue;` skips the rest of the round and goes to the next one.
+--- task.bs
+Učitaj `n` i ispiši brojeve od 1 do `n`, svaki u svom redu. Na kraju ispiši njihov zbir:
+
+```out
+1
+2
+3
+Suma: 6
+```
+--- task.en
+Read `n` and print the numbers from 1 to `n`, each on its own line. At the end print their sum:
+
+```out
+1
+2
+3
+Suma: 6
+```
+--- hints.bs
+* `for (int i = 1; i <= n; i++)` prolazi kroz sve brojeve od 1 do n.
+* Napravi `int suma = 0;` prije petlje i u petlji `suma += i;`. Ispis sume ide POSLIJE petlje.
+--- hints.en
+* `for (int i = 1; i <= n; i++)` goes through every number from 1 to n.
+* Make `int suma = 0;` before the loop and do `suma += i;` inside it. Print the sum AFTER the loop.
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    int suma = 0;
+    for (int i = 1; i <= n; i++) {
+        cout << i << endl;
+        suma += i;
+    }
+    cout << "Suma: " << suma << endl;
+
+    return 0;
+}
+
+# LESSON A5
+title.bs: Cifre broja
+title.en: The digits of a number
+--- learn.bs
+Ovo je srce 1. ispitnog zadatka. Dvije operacije rastave broj na cifre:
+
+- `n % 10` daje **posljednju** cifru (1263 % 10 = 3).
+- `n / 10` **odsiječe** posljednju cifru (1263 / 10 = 126, jer je cjelobrojno dijeljenje).
+
+Ponavljaš to dok broj ne postane 0:
+
+```cpp
+int n = 1263;
+while (n > 0) {
+    int cifra = n % 10;
+    cout << cifra << endl;   // 3, 6, 2, 1
+    n = n / 10;
+}
+```
+
+Cifre dolaze **od kraja**. Za sumu cifara ili provjeru "da li broj sadrži 6" to nije bitno.
+
+## Zastavica (bool)
+Kad tražiš da li nešto postoji, koristi `bool` varijablu koja počinje sa `false`, a postavi se na `true` kad nađeš:
+
+```cpp
+bool ima6 = false;
+while (n > 0) {
+    if (n % 10 == 6)
+        ima6 = true;
+    n /= 10;
+}
+```
+
+>! Petlja mijenja `n`, pa je na kraju 0. Ako ti original treba poslije, radi na kopiji: `int temp = n;`
+--- learn.en
+This is the heart of exam task 1. Two operations take a number apart into digits:
+
+- `n % 10` gives the **last** digit (1263 % 10 = 3).
+- `n / 10` **cuts off** the last digit (1263 / 10 = 126, because it's whole-number division).
+
+Repeat that until the number becomes 0:
+
+```cpp
+int n = 1263;
+while (n > 0) {
+    int digit = n % 10;
+    cout << digit << endl;   // 3, 6, 2, 1
+    n = n / 10;
+}
+```
+
+The digits come **from the end**. For a digit sum or checking "does the number contain a 6" that doesn't matter.
+
+## A flag (bool)
+When you're looking for whether something is there, use a `bool` variable that starts `false` and gets set to `true` when you find it:
+
+```cpp
+bool has6 = false;
+while (n > 0) {
+    if (n % 10 == 6)
+        has6 = true;
+    n /= 10;
+}
+```
+
+>! The loop changes `n`, so it's 0 at the end. If you need the original afterwards, work on a copy: `int temp = n;`
+--- task.bs
+Učitaj pozitivan cijeli broj. Ispiši zbir njegovih cifara i da li sadrži cifru 6:
+
+```out
+Suma cifara: 12
+Sadrži 6: DA
+```
+
+(Za broj koji nema šesticu: `Sadrži 6: NE`.)
+--- task.en
+Read a positive whole number. Print the sum of its digits and whether it contains the digit 6 (DA = yes, NE = no):
+
+```out
+Suma cifara: 12
+Sadrži 6: DA
+```
+
+(For a number without a 6: `Sadrži 6: NE`.)
+--- hints.bs
+* Petlja `while (n > 0)`, u njoj `n % 10` za cifru i `n /= 10` za sljedeću.
+* Treba ti `int suma = 0;` i `bool ima6 = false;` prije petlje.
+* Na kraju: `if (ima6) cout << "Sadrži 6: DA"; else cout << "Sadrži 6: NE";`
+--- hints.en
+* A `while (n > 0)` loop, inside it `n % 10` for the digit and `n /= 10` for the next one.
+* You need `int suma = 0;` and `bool ima6 = false;` before the loop.
+* At the end: `if (ima6) cout << "Sadrži 6: DA"; else cout << "Sadrži 6: NE";`
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Unesi broj: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    cout << "Unesi broj: ";
+    cin >> n;
+
+    int suma = 0;
+    bool ima6 = false;
+    while (n > 0) {
+        int cifra = n % 10;
+        suma += cifra;
+        if (cifra == 6)
+            ima6 = true;
+        n /= 10;
+    }
+
+    cout << "Suma cifara: " << suma << endl;
+    if (ima6)
+        cout << "Sadrži 6: DA" << endl;
+    else
+        cout << "Sadrži 6: NE" << endl;
+
+    return 0;
+}
+
+# LESSON A6
+title.bs: Slučajni brojevi: rand()
+title.en: Random numbers: rand()
+--- learn.bs
+`rand()` vraća slučajan cijeli broj od 0 do 32767. Da bi bio u nekom rasponu, uzmeš ostatak dijeljenja i pomjeriš ga:
+
+```cpp
+int broj = rand() % (max - min + 1) + min;
+```
+
+Za brojeve od 100 do 500 (oba uključena): `rand() % 401 + 100`. Zašto 401? `rand() % 401` daje 0 do 400, a `+ 100` to pomjeri na 100 do 500.
+
+>! Najčešća greška: `rand() % 400 + 100`. To daje samo 100 do 499, pa se 500 nikad ne pojavi.
+
+## srand
+Bez ičega, `rand()` svaki put kad pokreneš program daje **iste** brojeve. `srand` mu na početku da "sjeme", a trenutno vrijeme je svaki put drugačije:
+
+```cpp
+#include <cstdlib>   // rand, srand
+#include <ctime>     // time
+
+int main()
+{
+    srand(time(NULL));   // JEDNOM, na početku main-a
+    int kocka = rand() % 6 + 1;
+    cout << kocka << endl;
+}
+```
+
+> Visual Studio uz `srand(time(NULL))` pokaže upozorenje C4244 (time_t u unsigned int). To je samo upozorenje, program radi.
+
+> Provjera ovdje sama bira šta `rand()` vraća, pa zna koji brojevi trebaju izaći. Zato je bitno da formula bude tačna.
+--- learn.en
+`rand()` returns a random whole number from 0 to 32767. To get it into a range, take the remainder and shift it:
+
+```cpp
+int num = rand() % (max - min + 1) + min;
+```
+
+For numbers from 100 to 500 (both included): `rand() % 401 + 100`. Why 401? `rand() % 401` gives 0 to 400, and `+ 100` moves that to 100 to 500.
+
+>! The most common mistake: `rand() % 400 + 100`. That only gives 100 to 499, so 500 never comes up.
+
+## srand
+On its own, `rand()` gives the **same** numbers every time you run the program. `srand` gives it a "seed" at the start, and the current time is different every time:
+
+```cpp
+#include <cstdlib>   // rand, srand
+#include <ctime>     // time
+
+int main()
+{
+    srand(time(NULL));   // ONCE, at the start of main
+    int die = rand() % 6 + 1;
+    cout << die << endl;
+}
+```
+
+> With `srand(time(NULL))` Visual Studio shows warning C4244 (time_t into unsigned int). It's only a warning, the program runs.
+
+> The check here decides what `rand()` returns itself, so it knows which numbers should come out. That's why the formula has to be exact.
+--- task.bs
+Ispiši 5 slučajnih brojeva od 100 do 500 (uključujući 100 i 500), svaki u svom redu. Koristi `srand(time(NULL))` i `rand()`.
+--- task.en
+Print 5 random numbers from 100 to 500 (100 and 500 included), each on its own line. Use `srand(time(NULL))` and `rand()`.
+--- hints.bs
+* Petlja `for` koja se ponovi 5 puta, u njoj `cout << rand() % 401 + 100 << endl;`
+* `srand(time(NULL));` ide jednom, prije petlje, ne u njoj.
+--- hints.en
+* A `for` loop that runs 5 times, with `cout << rand() % 401 + 100 << endl;` inside.
+* `srand(time(NULL));` goes once, before the loop, not inside it.
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    for (int i = 0; i < 5; i++)
+        cout << rand() % 401 + 100 << endl;
+    return 0;
+}
+
+# LESSON A7
+title.bs: Petlja do uslova: brojanje i sabiranje
+title.en: Looping until a condition: counting and adding
+--- learn.bs
+Ispitni zadaci rijetko kažu "ponovi 10 puta". Češće kažu "ponavljaj **dok se ne pojavi** nešto". Tada ne znaš unaprijed broj krugova, pa koristiš `while` ili `do-while`, ili `while (true)` sa `break`:
+
+```cpp
+while (true) {
+    int broj = rand() % 100 + 1;
+    if (broj > 90)
+        break;          // gotovo, izlazimo
+    // ... obradi broj ...
+}
+```
+
+Isto sa `do-while` (broj se generiše bar jednom, a provjera je na kraju):
+
+```cpp
+int broj;
+do {
+    broj = rand() % 100 + 1;
+    // ... obradi broj ...
+} while (broj <= 90);
+```
+
+## Šta se dešava s posljednjim brojem?
+Pažljivo pročitaj zadatak: da li se broj koji zaustavi petlju **računa** ili ne? U `while (true)` verziji `break` dolazi prije obrade, pa se ne računa. U `do-while` verziji se obradi, osim ako to ne spriječiš sa `if`.
+
+> Na ispitu, kad nije jasno, napiši komentar šta si odlučio(la), npr. `// broj manji od 120 se ne sabira`.
+--- learn.en
+Exam tasks rarely say "repeat 10 times". More often they say "repeat **until** something shows up". Then you don't know the number of rounds in advance, so you use `while` or `do-while`, or `while (true)` with `break`:
+
+```cpp
+while (true) {
+    int num = rand() % 100 + 1;
+    if (num > 90)
+        break;          // done, out we go
+    // ... handle num ...
+}
+```
+
+The same with `do-while` (the number is made at least once, the check is at the end):
+
+```cpp
+int num;
+do {
+    num = rand() % 100 + 1;
+    // ... handle num ...
+} while (num <= 90);
+```
+
+## What happens to the last number?
+Read the task carefully: does the number that stops the loop **count** or not? In the `while (true)` version the `break` comes before the handling, so it doesn't count. In the `do-while` version it gets handled, unless you stop that with an `if`.
+
+> In the exam, when it isn't clear, write a comment saying what you decided, e.g. `// the number under 120 isn't added`.
+--- task.bs
+Generiši slučajne brojeve od 1 do 100 i ispisuj ih, svaki u svom redu, sve dok se ne pojavi broj **veći od 90** (i njega ispiši). Na kraju ispiši koliko je brojeva generisano (zajedno s posljednjim) i zbir svih brojeva **osim posljednjeg**:
+
+```out
+10
+50
+95
+Ukupno brojeva: 3
+Suma: 60
+```
+--- task.en
+Make random numbers from 1 to 100 and print them, each on its own line, until a number **greater than 90** shows up (print that one too). At the end print how many numbers were made (the last one included) and the sum of all of them **except the last**:
+
+```out
+10
+50
+95
+Ukupno brojeva: 3
+Suma: 60
+```
+--- hints.bs
+* Formula za 1 do 100: `rand() % 100 + 1`.
+* Brojač `ukupno++` ide u svaki krug. Sabiraj samo ako je `broj <= 90`.
+* `do { ... } while (broj <= 90);` se lijepo uklapa: broj se generiše, ispiše i prebroji, a petlja stane kad je veći od 90.
+--- hints.en
+* The formula for 1 to 100: `rand() % 100 + 1`.
+* The counter `ukupno++` goes in every round. Only add when `broj <= 90`.
+* `do { ... } while (broj <= 90);` fits nicely: the number gets made, printed and counted, and the loop stops when it's above 90.
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    int broj, ukupno = 0, suma = 0;
+    do {
+        broj = rand() % 100 + 1;
+        cout << broj << endl;
+        ukupno++;
+        if (broj <= 90)
+            suma += broj;
+    } while (broj <= 90);
+
+    cout << "Ukupno brojeva: " << ukupno << endl;
+    cout << "Suma: " << suma << endl;
+    return 0;
+}
+
+# LESSON A8
+exam: yes
+title.bs: Brojevi sa cifrom 6
+title.en: The numbers with a 6
+--- learn.bs
+Sve iz ovog dijela se sada spaja. Prije pisanja, rastavi zadatak na dijelove:
+
+1. Petlja koja generiše brojeve 100 do 500 (lekcija A6) dok se ne pojavi broj manji od 120 (A7).
+2. Za svaki broj provjeri da li sadrži cifru 6 (A5). **Pazi**: radi na kopiji broja, jer ti original treba za ispis ili sumu.
+3. Ako sadrži: ispiši ga i povećaj brojač. Ako ne: dodaj ga na sumu.
+4. Poslije petlje: ispiši sumu i brojač.
+
+Ovakav kostur pomaže:
+
+```cpp
+int suma = 0, brojSa6 = 0;
+while (true) {
+    int broj = rand() % 401 + 100;
+    if (broj < 120)
+        break;
+    // da li broj sadrži 6? (na kopiji!)
+    // ako da: ispis + brojSa6++
+    // ako ne: suma += broj
+}
+```
+
+> Provjera prihvata obje odluke za posljednji broj (manji od 120): da ga dodaš u sumu ili ne. Na ispitu napiši komentar šta si odabrao(la).
+--- learn.en
+Everything from this part comes together now. Before writing, take the task apart:
+
+1. A loop that makes numbers from 100 to 500 (lesson A6) until a number under 120 shows up (A7).
+2. For every number check whether it contains a 6 (A5). **Careful**: work on a copy of the number, you still need the original for printing or the sum.
+3. If it does: print it and add one to the counter. If not: add it to the sum.
+4. After the loop: print the sum and the counter.
+
+A skeleton like this helps:
+
+```cpp
+int sum = 0, with6 = 0;
+while (true) {
+    int num = rand() % 401 + 100;
+    if (num < 120)
+        break;
+    // does num contain a 6? (on a copy!)
+    // if yes: print it + with6++
+    // if not: sum += num
+}
+```
+
+> The check accepts both choices for the last number (the one under 120): adding it to the sum or not. In the exam, write a comment saying which one you picked.
+--- task.bs
+**Zadatak 1 (15 bodova).** Napišite program koji generiše nasumične brojeve od 100 do 500. **Za generisanje brojeva obavezno koristiti rand() funkciju.** Ako broj sadrži cifru 6, ispišite ga, ali ga ne dodajete na sumu. Ako ne sadrži cifru 6, broj dodati u sumu ali nemojte ga ispisati. Program završava kada se pojavi broj manji od 120. Na kraju ispišite sumu i broj generisanih brojeva sa cifrom 6.
+
+Output aplikacije:
+
+```out
+Broj sa cifrom 6: 496
+Broj sa cifrom 6: 336
+Broj sa cifrom 6: 436
+Broj sa cifrom 6: 226
+
+KRAJ PROGRAMA
+Suma brojeva bez cifre 6: 4693
+Ukupno brojeva sa cifrom 6: 4
+```
+--- task.en
+**Task 1 (15 points).** Write a program that makes random numbers from 100 to 500. **The numbers must be made with the rand() function.** If a number contains the digit 6, print it, but don't add it to the sum. If it doesn't contain a 6, add it to the sum but don't print it. The program ends when a number under 120 shows up. At the end print the sum and how many numbers with a 6 were made.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Broj sa cifrom 6: 496
+Broj sa cifrom 6: 336
+Broj sa cifrom 6: 436
+Broj sa cifrom 6: 226
+
+KRAJ PROGRAMA
+Suma brojeva bez cifre 6: 4693
+Ukupno brojeva sa cifrom 6: 4
+```
+--- hints.bs
+* Formula: `rand() % 401 + 100`. Petlja: `while (true)` i `if (broj < 120) break;` odmah poslije generisanja.
+* Za provjeru šestice napravi `int temp = broj; bool ima6 = false;` i rastavljaj `temp` na cifre.
+* Ispis "Broj sa cifrom 6: ..." ide u petlju, a "KRAJ PROGRAMA" i dva rezultata poslije nje.
+--- hints.en
+* The formula: `rand() % 401 + 100`. The loop: `while (true)` with `if (broj < 120) break;` right after making the number.
+* To look for the 6, make `int temp = broj; bool ima6 = false;` and take `temp` apart into digits.
+* "Broj sa cifrom 6: ..." is printed inside the loop, "KRAJ PROGRAMA" and the two results after it.
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    int suma = 0, brojSa6 = 0;
+    while (true) {
+        int broj = rand() % 401 + 100;
+        if (broj < 120) // broj manji od 120 zaustavlja program i ne sabira se
+            break;
+
+        int temp = broj;
+        bool ima6 = false;
+        while (temp > 0) {
+            if (temp % 10 == 6)
+                ima6 = true;
+            temp /= 10;
+        }
+
+        if (ima6) {
+            cout << "Broj sa cifrom 6: " << broj << endl;
+            brojSa6++;
+        }
+        else
+            suma += broj;
+    }
+
+    cout << endl << "KRAJ PROGRAMA" << endl;
+    cout << "Suma brojeva bez cifre 6: " << suma << endl;
+    cout << "Ukupno brojeva sa cifrom 6: " << brojSa6 << endl;
+    return 0;
+}
+
+# LESSON B1
+title.bs: Znakovi: char i toupper
+title.en: Characters: char and toupper
+--- learn.bs
+`char` čuva **jedan** znak. Znak se piše u jednostrukim navodnicima: `'K'`. (Dvostruki `"K"` su tekst, to je nešto drugo.)
+
+```cpp
+char potez;
+cout << "Unesi potez: ";
+cin >> potez;          // čita jedan znak (preskače razmake)
+if (potez == 'K')
+    cout << "Kamen!" << endl;
+```
+
+Korisnik može ukucati malo `k` ili veliko `K`. Da ne provjeravaš oba, pretvori znak u veliko slovo:
+
+```cpp
+potez = toupper(potez);   // 'k' postaje 'K', 'K' ostaje 'K'
+```
+
+(`tolower` radi obrnuto.)
+
+>! `toupper` vraća `int`. Ako napišeš `cout << toupper(potez);` ispiše se **broj** (kod slova, npr. 75). Zato rezultat prvo spremi u `char`, ili ga pretvori: `(char)toupper(potez)`.
+--- learn.en
+A `char` holds **one** character. A character is written in single quotes: `'K'`. (Double quotes `"K"` are text, that's something else.)
+
+```cpp
+char move;
+cout << "Enter a move: ";
+cin >> move;           // reads one character (skips spaces)
+if (move == 'K')
+    cout << "Rock!" << endl;
+```
+
+The user may type a small `k` or a capital `K`. So you don't have to check both, turn the character into a capital:
+
+```cpp
+move = toupper(move);   // 'k' becomes 'K', 'K' stays 'K'
+```
+
+(`tolower` does the opposite.)
+
+>! `toupper` returns an `int`. If you write `cout << toupper(move);` it prints a **number** (the letter's code, e.g. 75). So store the result in a `char` first, or convert it: `(char)toupper(move)`.
+--- task.bs
+Učitaj jedan znak i ispiši ga kao veliko slovo:
+
+```out
+Veliko slovo: K
+```
+--- task.en
+Read one character and print it as a capital letter (veliko slovo = capital letter):
+
+```out
+Veliko slovo: K
+```
+--- hints.bs
+* `char znak; cin >> znak;`
+* `znak = toupper(znak);` pa ispiši `znak`. Ako se pojavi broj umjesto slova, pogledaj upozorenje iz lekcije.
+--- hints.en
+* `char znak; cin >> znak;`
+* `znak = toupper(znak);` then print `znak`. If a number shows up instead of a letter, see the warning in the lesson.
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    char znak;
+    cout << "Unesi slovo: ";
+    cin >> znak;
+    znak = toupper(znak);
+    cout << "Veliko slovo: " << znak << endl;
+    return 0;
+}
+
+# LESSON B2
+title.bs: switch
+title.en: switch
+--- learn.bs
+Kad porediš jednu varijablu sa više mogućih vrijednosti, `switch` je pregledniji od niza `else if`:
+
+```cpp
+switch (potez) {
+case 'K':
+    cout << "kamen" << endl;
+    break;
+case 'P':
+    cout << "papir" << endl;
+    break;
+default:
+    cout << "nešto drugo" << endl;
+}
+```
+
+- `case 'K':` se izvrši kad je `potez == 'K'`.
+- `break;` izlazi iz `switch`-a. **Bez njega** se nastavlja u sljedeći `case`! Ako tvoj program za K ispiše "kamen papir makaze", fali `break`.
+- `default:` hvata sve ostalo (kao zadnji `else`).
+- `switch` radi samo sa cijelim brojevima i znakovima (`int`, `char`), ne sa tekstom.
+
+>! Ako u nekom `case`-u deklarišeš varijablu, stavi taj dio u `{ }`, inače Visual Studio javi grešku C2360.
+--- learn.en
+When you compare one variable with several possible values, a `switch` is clearer than a chain of `else if`:
+
+```cpp
+switch (move) {
+case 'K':
+    cout << "rock" << endl;
+    break;
+case 'P':
+    cout << "paper" << endl;
+    break;
+default:
+    cout << "something else" << endl;
+}
+```
+
+- `case 'K':` runs when `move == 'K'`.
+- `break;` leaves the `switch`. **Without it** it carries on into the next `case`! If your program prints "rock paper scissors" for K, a `break` is missing.
+- `default:` catches everything else (like a final `else`).
+- `switch` only works with whole numbers and characters (`int`, `char`), not with text.
+
+>! If you declare a variable inside a `case`, put that part in `{ }`, otherwise Visual Studio reports error C2360.
+--- task.bs
+Učitaj potez `K`, `P` ili `M` (malo ili veliko slovo) i ispiši `kamen`, `papir` ili `makaze`. Za bilo šta drugo ispiši `Nepoznat potez`. Koristi `switch`.
+--- task.en
+Read a move `K`, `P` or `M` (small or capital) and print `kamen` (rock), `papir` (paper) or `makaze` (scissors). For anything else print `Nepoznat potez`. Use a `switch`.
+--- hints.bs
+* Prvo `potez = toupper(potez);`, pa su ti dovoljni `case 'K'`, `case 'P'` i `case 'M'`.
+* Svaki `case` završi sa `break;`. `default:` za `Nepoznat potez`.
+--- hints.en
+* First `potez = toupper(potez);`, then `case 'K'`, `case 'P'` and `case 'M'` are enough.
+* End every `case` with `break;`. `default:` for `Nepoznat potez`.
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    char potez;
+    cout << "Unesi potez (K, P, M): ";
+    cin >> potez;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    char potez;
+    cout << "Unesi potez (K, P, M): ";
+    cin >> potez;
+    potez = toupper(potez);
+
+    switch (potez) {
+    case 'K':
+        cout << "kamen" << endl;
+        break;
+    case 'P':
+        cout << "papir" << endl;
+        break;
+    case 'M':
+        cout << "makaze" << endl;
+        break;
+    default:
+        cout << "Nepoznat potez" << endl;
+    }
+
+    return 0;
+}
+
+# LESSON B3
+title.bs: Ko pobjeđuje: && i ||
+title.en: Who wins: && and ||
+--- learn.bs
+Uslove spajaš logičkim operatorima:
+
+- `&&` (i): tačno samo kad su **oba** tačna.
+- `||` (ili): tačno kad je **bar jedan** tačan.
+- `!` (ne): okreće tačno u netačno.
+
+```cpp
+if (godine >= 18 && imaVozacku)
+    cout << "Može voziti";
+if (dan == 'S' || dan == 'N')
+    cout << "Vikend!";
+```
+
+## Pravila igre kao uslov
+Kamen > makaze, makaze > papir, papir > kamen. Igrač pobjeđuje u tačno tri slučaja, pa ih spojiš sa `||`, a svaki par sa `&&`:
+
+```cpp
+if (igrac == racunar)
+    // isti znak
+else if ((igrac == 'K' && racunar == 'M') ||
+         (igrac == 'M' && racunar == 'P') ||
+         (igrac == 'P' && racunar == 'K'))
+    // pobjeda
+else
+    // poraz
+```
+
+Prvo provjeri da li su isti, pa pobjede, a sve ostalo je poraz. Tako ne moraš nabrajati i tri poraza.
+
+>! Česta greška: `if (igrac == 'K' || 'k')`. To je uvijek tačno, jer se `'k'` sam po sebi računa kao "tačno". Mora: `igrac == 'K' || igrac == 'k'` (ili još bolje `toupper`).
+--- learn.en
+You combine conditions with logical operators:
+
+- `&&` (and): true only when **both** are true.
+- `||` (or): true when **at least one** is true.
+- `!` (not): turns true into false.
+
+```cpp
+if (age >= 18 && hasLicence)
+    cout << "Can drive";
+if (day == 'S' || day == 'N')
+    cout << "Weekend!";
+```
+
+## The rules of the game as a condition
+Rock > scissors, scissors > paper, paper > rock. The player wins in exactly three cases, so you join them with `||`, and each pair with `&&`:
+
+```cpp
+if (player == computer)
+    // the same letter
+else if ((player == 'K' && computer == 'M') ||
+         (player == 'M' && computer == 'P') ||
+         (player == 'P' && computer == 'K'))
+    // a win
+else
+    // a loss
+```
+
+Check for the same letter first, then the wins, and everything else is a loss. That way you don't have to list the three losses too.
+
+>! A common mistake: `if (player == 'K' || 'k')`. That's always true, because `'k'` on its own counts as "true". It has to be: `player == 'K' || player == 'k'` (or better, `toupper`).
+--- task.bs
+Učitaj potez igrača i potez kompjutera (dva znaka, `K`, `P` ili `M`, mala ili velika slova). Ispiši `Pobjeda`, `Poraz` ili `Nerijeseno` iz ugla igrača.
+--- task.en
+Read the player's move and the computer's move (two characters, `K`, `P` or `M`, small or capital). Print `Pobjeda` (win), `Poraz` (loss) or `Nerijeseno` (draw) from the player's side.
+--- hints.bs
+* Oba znaka pretvori sa `toupper` odmah poslije učitavanja.
+* Redoslijed: `if (isti)`, `else if (tri pobjede spojene sa ||)`, `else` poraz.
+--- hints.en
+* Turn both characters into capitals with `toupper` right after reading them.
+* The order: `if (same)`, `else if (the three wins joined with ||)`, `else` a loss.
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    char igrac, kompjuter;
+    cout << "Potez igraca: ";
+    cin >> igrac;
+    cout << "Potez kompjutera: ";
+    cin >> kompjuter;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    char igrac, kompjuter;
+    cout << "Potez igraca: ";
+    cin >> igrac;
+    cout << "Potez kompjutera: ";
+    cin >> kompjuter;
+    igrac = toupper(igrac);
+    kompjuter = toupper(kompjuter);
+
+    if (igrac == kompjuter)
+        cout << "Nerijeseno" << endl;
+    else if ((igrac == 'K' && kompjuter == 'M') ||
+             (igrac == 'M' && kompjuter == 'P') ||
+             (igrac == 'P' && kompjuter == 'K'))
+        cout << "Pobjeda" << endl;
+    else
+        cout << "Poraz" << endl;
+
+    return 0;
+}
+
+# LESSON B4
+title.bs: Kompjuter bira
+title.en: The computer picks
+--- learn.bs
+Kompjuter treba izabrati jedan od tri znaka. `rand() % 3` daje 0, 1 ili 2, a ti svakom broju dodijeliš znak:
+
+```cpp
+int r = rand() % 3;
+char izbor;
+if (r == 0)
+    izbor = 'K';
+else if (r == 1)
+    izbor = 'P';
+else
+    izbor = 'M';
+```
+
+Isto može i sa `switch (r)`. Postoji i kraći način, tekst je niz znakova pa `"KPM"[r]` uzme r-ti znak, ali u ovom kursu ostajemo kod `if`-ova (u 4. zadatku su uglaste zagrade zabranjene).
+
+> Pazi da svaka od tri vrijednosti dobije **drugi** znak. Provjera će probati sve tri.
+--- learn.en
+The computer has to pick one of three letters. `rand() % 3` gives 0, 1 or 2, and you give each number a letter:
+
+```cpp
+int r = rand() % 3;
+char pick;
+if (r == 0)
+    pick = 'K';
+else if (r == 1)
+    pick = 'P';
+else
+    pick = 'M';
+```
+
+A `switch (r)` works too. There's also a shorter way, text is an array of characters so `"KPM"[r]` takes the r-th one, but this course sticks with `if`s (square brackets are forbidden in task 4).
+
+> Make sure each of the three values gets a **different** letter. The check tries all three.
+--- task.bs
+Neka kompjuter slučajno izabere `K`, `P` ili `M` i ispiši:
+
+```out
+Kompjuter je izabrao: P
+```
+--- task.en
+Let the computer pick `K`, `P` or `M` at random and print:
+
+```out
+Kompjuter je izabrao: P
+```
+--- hints.bs
+* `srand(time(NULL));` na početku, pa `int r = rand() % 3;`
+* Tri grane: 0 → K, 1 → P, 2 → M.
+--- hints.en
+* `srand(time(NULL));` at the start, then `int r = rand() % 3;`
+* Three branches: 0 → K, 1 → P, 2 → M.
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    int r = rand() % 3;
+    char izbor;
+    if (r == 0)
+        izbor = 'K';
+    else if (r == 1)
+        izbor = 'P';
+    else
+        izbor = 'M';
+
+    cout << "Kompjuter je izabrao: " << izbor << endl;
+    return 0;
+}
+
+# LESSON B5
+title.bs: Petlja igre i bodovi
+title.en: The game loop and points
+--- learn.bs
+Igra je petlja koja traje dok se nešto ne desi. Najlakše je `while (true)` i `break` na svakom mjestu gdje igra završava:
+
+```cpp
+int bodovi = 3;
+while (true) {
+    char znak;
+    cin >> znak;
+    if (toupper(znak) == 'Q') {
+        cout << "Kraj!" << endl;
+        break;              // izlaz 1: korisnik je odustao
+    }
+    // ... promijeni bodove ...
+    if (bodovi == 5) {
+        cout << "Pobjeda!" << endl;
+        break;              // izlaz 2
+    }
+}
+```
+
+Bitan je **redoslijed** u krugu: prvo učitaj, pa provjeri za izlaz (Q), pa promijeni stanje, pa ispiši, pa provjeri da li je igra gotova.
+
+> Bodovi su varijabla izvan petlje: da je deklarišeš u petlji, svaki krug bi opet počinjao od 3.
+--- learn.en
+A game is a loop that lasts until something happens. The easiest way is `while (true)` with a `break` everywhere the game ends:
+
+```cpp
+int points = 3;
+while (true) {
+    char c;
+    cin >> c;
+    if (toupper(c) == 'Q') {
+        cout << "The end!" << endl;
+        break;              // way out 1: the user gave up
+    }
+    // ... change the points ...
+    if (points == 5) {
+        cout << "Win!" << endl;
+        break;              // way out 2
+    }
+}
+```
+
+The **order** within a round matters: first read, then check for leaving (Q), then change the state, then print, then check whether the game is over.
+
+> The points live outside the loop: declared inside it, every round would start from 3 again.
+--- task.bs
+Igrač počinje sa 3 boda. U petlji učitavaj znak: `+` daje bod, `-` oduzima bod, a `Q` (ili `q`) prekida igru. Poslije svakog `+` ili `-` ispiši `Bodovi: X`. Kad bodovi dođu do 5 ispiši `Pobjeda!`, do 0 `Poraz!`, a na `Q` isto `Poraz!`. Igra tada završava.
+--- task.en
+The player starts with 3 points. In a loop read a character: `+` gives a point, `-` takes one away, and `Q` (or `q`) ends the game. After every `+` or `-` print `Bodovi: X` (points). When the points reach 5 print `Pobjeda!`, at 0 `Poraz!`, and on `Q` also `Poraz!`. The game ends then.
+--- hints.bs
+* `int bodovi = 3;` prije petlje, `while (true)` za petlju.
+* Q provjeri odmah poslije učitavanja (sa `toupper`), prije mijenjanja bodova.
+* Poslije ispisa bodova dva `if`-a: za 5 i za 0, oba sa `break`.
+--- hints.en
+* `int bodovi = 3;` before the loop, `while (true)` for the loop.
+* Check for Q right after reading (with `toupper`), before changing the points.
+* After printing the points, two `if`s: for 5 and for 0, both with a `break`.
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int bodovi = 3;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int bodovi = 3;
+    while (true) {
+        char znak;
+        cout << "Unesi +, - ili Q: ";
+        cin >> znak;
+        if (toupper(znak) == 'Q') {
+            cout << "Poraz!" << endl;
+            break;
+        }
+        if (znak == '+')
+            bodovi++;
+        else if (znak == '-')
+            bodovi--;
+        cout << "Bodovi: " << bodovi << endl;
+
+        if (bodovi == 5) {
+            cout << "Pobjeda!" << endl;
+            break;
+        }
+        if (bodovi == 0) {
+            cout << "Poraz!" << endl;
+            break;
+        }
+    }
+    return 0;
+}
+
+# LESSON B6
+exam: yes
+title.bs: Kamen, papir, makaze
+title.en: Rock, paper, scissors
+--- learn.bs
+Imaš sve dijelove iz ovog dijela kursa. Plan:
+
+1. Ispiši naslov, upute i početne bodove (3).
+2. Petlja igre (B5). U svakom krugu:
+3. Učitaj potez igrača i pretvori ga sa `toupper` (B1). Ako je `Q`: poraz, kraj.
+4. Kompjuter bira (B4) i ispiše šta je izabrao.
+5. Odluči ko je pobijedio (B3): isti znak → poruka, bodovi se ne mijenjaju; pobjeda → +1; poraz → -1.
+6. Ispiši trenutne bodove. Na 5: `Pobjeda!`, na 0: `Poraz!`, oba završavaju igru.
+
+> Provjera namjesti da kompjuter uvijek bira isti znak i igra kamenom: jednom dok ne pobijedi, jednom dok ne izgubi, a jednom (isti znak) dok ne pritisne Q. Zato pazi da ispis bude kao u primjeru ("Kompjuter je izabrao: P", "Trenutni bodovi: 4").
+--- learn.en
+You have every piece from this part of the course. The plan:
+
+1. Print the title, the instructions and the starting points (3).
+2. The game loop (B5). In every round:
+3. Read the player's move and run it through `toupper` (B1). If it's `Q`: a loss, the end.
+4. The computer picks (B4) and prints what it picked.
+5. Decide who won (B3): the same letter → a message, the points stay; a win → +1; a loss → -1.
+6. Print the current points. At 5: `Pobjeda!`, at 0: `Poraz!`, both end the game.
+
+> The check makes the computer always pick the same letter and plays rock: once until it wins, once until it loses, and once (the same letter) until it presses Q. So keep the output like in the example ("Kompjuter je izabrao: P", "Trenutni bodovi: 4").
+--- task.bs
+**Zadatak 2.** Napišite program koji treba da simulira igru kamen-papir-makaze. Pravila igre su:
+
+- Igrač unosi kamen (K), Papir (P) ili Makaze (M).
+- Računar pomoću rand funkcije također bira jedan od 3 znaka.
+- Igrač počinje sa 3 boda.
+- Poštuje se standardna pravila: kamen > makaze; makaze > papir; papir > kamen.
+- Ako igrač pobijedi dobije bod.
+- Ako igrač izgubi oduzima mu se bod.
+- Ako su isti znak kod igrača i računara ne dobiva se niti se oduzima bod, samo se ispisuje poruka.
+- Igra se završava ako igrač dosegne 5 bodova → Pobjeda!
+- Igra se završava ako igrač dosegne 0 bodova → Poraz!
+- Igra se završava ako igrač pritisne "Q" tipku → Poraz!
+
+Output automatske pobjede zbog dostignutog broja bodova 5:
+
+```out
+=== Igra Kamen-Papir-Makaze ===
+Unesi K (kamen), P (papir), M (makaze), Q (prekid igre)
+Pocetni bodovi: 3
+
+Unesi potez: m
+Kompjuter je izabrao: P
+Pobijedio si! (+1)
+Trenutni bodovi: 4
+```
+--- task.en
+**Task 2.** Write a program that simulates rock-paper-scissors. The rules:
+
+- The player enters rock (K), paper (P) or scissors (M).
+- The computer also picks one of the 3 letters, with the rand function.
+- The player starts with 3 points.
+- The standard rules apply: rock > scissors; scissors > paper; paper > rock.
+- A win gives the player a point.
+- A loss takes a point away.
+- If the player and the computer have the same letter, no point is given or taken, only a message is printed.
+- The game ends when the player reaches 5 points → Pobjeda! (win)
+- The game ends when the player reaches 0 points → Poraz! (loss)
+- The game ends when the player presses "Q" → Poraz!
+
+The output of a win by reaching 5 points (keep it in Bosnian):
+
+```out
+=== Igra Kamen-Papir-Makaze ===
+Unesi K (kamen), P (papir), M (makaze), Q (prekid igre)
+Pocetni bodovi: 3
+
+Unesi potez: m
+Kompjuter je izabrao: P
+Pobijedio si! (+1)
+Trenutni bodovi: 4
+```
+--- hints.bs
+* Struktura: `int bodovi = 3;` pa `while (true) { ... }` sa tri `break`-a (Q, 5 i 0).
+* Kompjuterov izbor pravi se u svakom krugu, poslije igračevog poteza.
+* Ispis "Trenutni bodovi" ide poslije svake runde, i kad je isti znak.
+--- hints.en
+* The structure: `int bodovi = 3;` then `while (true) { ... }` with three `break`s (Q, 5 and 0).
+* The computer's pick is made in every round, after the player's move.
+* "Trenutni bodovi" is printed after every round, also when the letters are the same.
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+
+    int bodovi = 3;
+    cout << "=== Igra Kamen-Papir-Makaze ===" << endl;
+    cout << "Unesi K (kamen), P (papir), M (makaze), Q (prekid igre)" << endl;
+    cout << "Pocetni bodovi: " << bodovi << endl;
+
+    while (true) {
+        char igrac;
+        cout << endl << "Unesi potez: ";
+        cin >> igrac;
+        igrac = toupper(igrac);
+
+        if (igrac == 'Q') {
+            cout << "Prekid igre. Poraz!" << endl;
+            break;
+        }
+        if (igrac != 'K' && igrac != 'P' && igrac != 'M') {
+            cout << "Nepoznat potez, pokusaj ponovo." << endl;
+            continue;
+        }
+
+        int r = rand() % 3;
+        char kompjuter;
+        if (r == 0)
+            kompjuter = 'K';
+        else if (r == 1)
+            kompjuter = 'P';
+        else
+            kompjuter = 'M';
+        cout << "Kompjuter je izabrao: " << kompjuter << endl;
+
+        if (igrac == kompjuter)
+            cout << "Isti znak, nema promjene." << endl;
+        else if ((igrac == 'K' && kompjuter == 'M') ||
+                 (igrac == 'M' && kompjuter == 'P') ||
+                 (igrac == 'P' && kompjuter == 'K')) {
+            bodovi++;
+            cout << "Pobijedio si! (+1)" << endl;
+        }
+        else {
+            bodovi--;
+            cout << "Izgubio si! (-1)" << endl;
+        }
+        cout << "Trenutni bodovi: " << bodovi << endl;
+
+        if (bodovi == 5) {
+            cout << "Pobjeda!" << endl;
+            break;
+        }
+        if (bodovi == 0) {
+            cout << "Poraz!" << endl;
+            break;
+        }
+    }
+    return 0;
+}
+
+# LESSON C1
+title.bs: Funkcije
+title.en: Functions
+--- learn.bs
+Funkcija je imenovani komad koda koji primi vrijednosti (**parametre**) i vrati rezultat (**return**). Piše se iznad `main`-a:
+
+```cpp
+int zbir(int a, int b)   // vraća int, prima dva int-a
+{
+    return a + b;
+}
+
+int main()
+{
+    int x = zbir(3, 4);  // poziv: x dobije 7
+    cout << zbir(10, 5) << endl;
+}
+```
+
+- Ispred imena je tip onoga što funkcija vraća (`int`, `float`, `bool`, `char`...).
+- `return` završava funkciju i vraća vrijednost. Funkcija može imati više `return`-ova (npr. u `if` i `else`).
+- Parametri su **kopije**: kad funkcija promijeni `a`, original u `main`-u ostaje isti.
+
+Funkcije čine kod preglednim: u 1. zadatku je zgodna `bool imaCifru6(int broj)`, a 3. i 4. zadatak bez funkcija ne mogu.
+--- learn.en
+A function is a named piece of code that takes values (**parameters**) and returns a result (**return**). It's written above `main`:
+
+```cpp
+int sum(int a, int b)   // returns an int, takes two ints
+{
+    return a + b;
+}
+
+int main()
+{
+    int x = sum(3, 4);   // a call: x gets 7
+    cout << sum(10, 5) << endl;
+}
+```
+
+- In front of the name is the type of what the function returns (`int`, `float`, `bool`, `char`...).
+- `return` ends the function and hands back the value. A function can have several `return`s (e.g. in the `if` and the `else`).
+- Parameters are **copies**: when the function changes `a`, the original in `main` stays the same.
+
+Functions keep code readable: in task 1 a `bool imaCifru6(int broj)` comes in handy, and tasks 3 and 4 can't be done without functions.
+
+The function names in this course are Bosnian, like in the exam (kvadrat = square, veci = larger).
+--- task.bs
+Napiši funkciju `int kvadrat(int x)` koja vraća `x * x` i funkciju `int veci(int a, int b)` koja vraća veći od dva broja. U `main`-u učitaj dva broja i ispiši:
+
+```out
+Kvadrat: 9
+Veci: 8
+```
+
+(kvadrat prvog broja i veći od njih dva)
+--- task.en
+Write a function `int kvadrat(int x)` that returns `x * x` and a function `int veci(int a, int b)` that returns the larger of two numbers. In `main` read two numbers and print:
+
+```out
+Kvadrat: 9
+Veci: 8
+```
+
+(the square of the first number and the larger of the two)
+--- hints.bs
+* `int veci(int a, int b) { if (a > b) return a; return b; }`
+* U `main`-u: `cout << "Kvadrat: " << kvadrat(a) << endl;`
+--- hints.en
+* `int veci(int a, int b) { if (a > b) return a; return b; }`
+* In `main`: `cout << "Kvadrat: " << kvadrat(a) << endl;`
+--- starter
+#include <iostream>
+using namespace std;
+
+// tvoje funkcije ovdje / your functions here
+
+int main()
+{
+    int a, b;
+    cout << "Unesi dva broja: ";
+    cin >> a >> b;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int kvadrat(int x)
+{
+    return x * x;
+}
+
+int veci(int a, int b)
+{
+    if (a > b)
+        return a;
+    return b;
+}
+
+int main()
+{
+    int a, b;
+    cout << "Unesi dva broja: ";
+    cin >> a >> b;
+
+    cout << "Kvadrat: " << kvadrat(a) << endl;
+    cout << "Veci: " << veci(a, b) << endl;
+    return 0;
+}
+
+# LESSON C2
+title.bs: void funkcije i prototipi
+title.en: void functions and prototypes
+--- learn.bs
+Funkcija koja ništa ne vraća, nego samo nešto uradi (npr. ispiše), ima tip `void`:
+
+```cpp
+void pozdrav(int puta)
+{
+    for (int i = 0; i < puta; i++)
+        cout << "Zdravo!" << endl;
+}
+```
+
+## Prototip
+C++ čita odozgo prema dole: funkcija mora biti poznata **prije** prvog poziva. Ako je napišeš ispod `main`-a, iznad njega stavi **prototip**: zaglavlje sa `;` na kraju.
+
+```cpp
+void pozdrav(int puta);   // prototip: "postoji takva funkcija"
+
+int main()
+{
+    pozdrav(2);
+}
+
+void pozdrav(int puta)    // definicija: sama funkcija
+{
+    ...
+}
+```
+
+Na ispitu je u 4. zadatku zadan upravo prototip (`float* getAverageByCategory(Jelo* niz, int velNiza);`), a ti pišeš definiciju.
+
+>! Ako prototip i definicija nisu isti (drugo ime ili drugi parametri), Visual Studio javi grešku LNK2019 kod povezivanja.
+--- learn.en
+A function that returns nothing and only does something (e.g. prints) has the type `void`:
+
+```cpp
+void hello(int times)
+{
+    for (int i = 0; i < times; i++)
+        cout << "Hello!" << endl;
+}
+```
+
+## The prototype
+C++ reads top to bottom: a function has to be known **before** its first call. If you write it below `main`, put its **prototype** above: the header with a `;` at the end.
+
+```cpp
+void hello(int times);   // the prototype: "there is such a function"
+
+int main()
+{
+    hello(2);
+}
+
+void hello(int times)    // the definition: the function itself
+{
+    ...
+}
+```
+
+In the exam, task 4 gives you exactly a prototype (`float* getAverageByCategory(Jelo* niz, int velNiza);`) and you write the definition.
+
+>! If the prototype and the definition differ (another name or other parameters), Visual Studio reports error LNK2019 when linking.
+--- task.bs
+Napiši `void linija(int n)` koja ispisuje `n` zvjezdica (`*`) u jednom redu i prelazi u novi red. Prototip stavi iznad `main`-a, a funkciju ispod. U `main`-u učitaj `n` i nacrtaj trougao: `linija(1)`, `linija(2)`, ... `linija(n)`. Za n = 3:
+
+```out
+*
+**
+***
+```
+--- task.en
+Write `void linija(int n)` that prints `n` stars (`*`) on one line and then goes to a new line. Put the prototype above `main` and the function below it. In `main` read `n` and draw a triangle: `linija(1)`, `linija(2)`, ... `linija(n)`. For n = 3:
+
+```out
+*
+**
+***
+```
+--- hints.bs
+* U funkciji: `for (int i = 0; i < n; i++) cout << '*';` pa `cout << endl;`
+* U `main`-u: `for (int i = 1; i <= n; i++) linija(i);`
+--- hints.en
+* In the function: `for (int i = 0; i < n; i++) cout << '*';` then `cout << endl;`
+* In `main`: `for (int i = 1; i <= n; i++) linija(i);`
+--- starter
+#include <iostream>
+using namespace std;
+
+// prototip ovdje / the prototype here
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+
+// funkcija ovdje / the function here
+--- solution
+#include <iostream>
+using namespace std;
+
+void linija(int n);
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; i++)
+        linija(i);
+
+    return 0;
+}
+
+void linija(int n)
+{
+    for (int i = 0; i < n; i++)
+        cout << '*';
+    cout << endl;
+}
+
+# LESSON C3
+title.bs: Rekurzija
+title.en: Recursion
+--- learn.bs
+Rekurzivna funkcija **poziva samu sebe**, svaki put s manjim problemom, dok ne dođe do slučaja koji zna riješiti odmah. Dva dijela su obavezna:
+
+1. **Bazni slučaj**: kad se staje (bez ponovnog poziva).
+2. **Rekurzivni korak**: poziv iste funkcije s manjim ulazom.
+
+Faktorijel: 5! = 5 · 4! , a 1! = 1.
+
+```cpp
+int faktorijel(int n)
+{
+    if (n <= 1)                       // bazni slučaj
+        return 1;
+    return n * faktorijel(n - 1);     // rekurzivni korak
+}
+```
+
+Kako se izvršava `faktorijel(3)`:
+
+```out
+faktorijel(3) = 3 * faktorijel(2)
+              = 3 * (2 * faktorijel(1))
+              = 3 * (2 * 1)
+              = 6
+```
+
+>! Bez baznog slučaja (ili ako se n ne smanjuje) funkcija se poziva beskonačno, i program padne sa **stack overflow** (kod 0xC00000FD). Konzola će ti to reći.
+--- learn.en
+A recursive function **calls itself**, each time with a smaller problem, until it reaches a case it can solve right away. Two parts are a must:
+
+1. **The base case**: where it stops (without calling again).
+2. **The recursive step**: a call to the same function with a smaller input.
+
+Factorial: 5! = 5 · 4! , and 1! = 1.
+
+```cpp
+int factorial(int n)
+{
+    if (n <= 1)                     // the base case
+        return 1;
+    return n * factorial(n - 1);    // the recursive step
+}
+```
+
+How `factorial(3)` runs:
+
+```out
+factorial(3) = 3 * factorial(2)
+             = 3 * (2 * factorial(1))
+             = 3 * (2 * 1)
+             = 6
+```
+
+>! Without a base case (or if n doesn't get smaller) the function calls itself forever, and the program crashes with a **stack overflow** (code 0xC00000FD). The console will tell you.
+--- task.bs
+Napiši **rekurzivnu** funkciju `int suma(int n)` koja vraća 1 + 2 + ... + n, bez petlji. U `main`-u učitaj `n` i ispiši `Suma: X`.
+--- task.en
+Write a **recursive** function `int suma(int n)` that returns 1 + 2 + ... + n, without loops. In `main` read `n` and print `Suma: X`.
+--- hints.bs
+* Bazni slučaj: `if (n <= 1) return n;`
+* Korak: suma do n je n plus suma do n - 1.
+--- hints.en
+* The base case: `if (n <= 1) return n;`
+* The step: the sum up to n is n plus the sum up to n - 1.
+--- starter
+#include <iostream>
+using namespace std;
+
+// tvoja funkcija ovdje / your function here
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int suma(int n)
+{
+    if (n <= 1)
+        return n;
+    return n + suma(n - 1);
+}
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    cout << "Suma: " << suma(n) << endl;
+    return 0;
+}
+
+# LESSON C4
+title.bs: Ispis prije ili poslije poziva
+title.en: Printing before or after the call
+--- learn.bs
+Ovo je trik za 3. ispitni zadatak. Kad rekurzivna funkcija nešto ispisuje, **mjesto ispisa** odlučuje redoslijed:
+
+```cpp
+void prije(int n)
+{
+    if (n == 0) return;
+    cout << n << " ";   // ispis PRIJE poziva
+    prije(n - 1);
+}
+
+void poslije(int n)
+{
+    if (n == 0) return;
+    poslije(n - 1);
+    cout << n << " ";   // ispis POSLIJE poziva
+}
+```
+
+`prije(3)` ispiše `3 2 1`, a `poslije(3)` ispiše `1 2 3`. Zašto? `poslije(3)` prvo pozove `poslije(2)`, koja pozove `poslije(1)`... i tek kad se pozivi vraćaju, svaki ispiše svoj broj: najdublji (1) prvi.
+
+> Zamisli to kao stepenice: ispis prije poziva se dešava dok silaziš, a ispis poslije poziva dok se penješ nazad.
+--- learn.en
+This is the trick for exam task 3. When a recursive function prints, **where it prints** decides the order:
+
+```cpp
+void before(int n)
+{
+    if (n == 0) return;
+    cout << n << " ";   // printing BEFORE the call
+    before(n - 1);
+}
+
+void after(int n)
+{
+    if (n == 0) return;
+    after(n - 1);
+    cout << n << " ";   // printing AFTER the call
+}
+```
+
+`before(3)` prints `3 2 1`, and `after(3)` prints `1 2 3`. Why? `after(3)` first calls `after(2)`, which calls `after(1)`... and only as the calls come back does each one print its number: the deepest one (1) first.
+
+> Picture stairs: printing before the call happens on the way down, printing after it on the way back up.
+--- task.bs
+Napiši rekurzivne funkcije `void unazad(int n)` (ispisuje n, n-1, ..., 1) i `void unaprijed(int n)` (ispisuje 1, 2, ..., n), **bez petlji**. Brojeve odvajaj razmakom. U `main`-u učitaj `n`, pozovi `unazad(n)`, pređi u novi red, pa `unaprijed(n)`. Za n = 4:
+
+```out
+4 3 2 1
+1 2 3 4
+```
+--- task.en
+Write the recursive functions `void unazad(int n)` (prints n, n-1, ..., 1) and `void unaprijed(int n)` (prints 1, 2, ..., n), **without loops**. Separate the numbers with spaces. In `main` read `n`, call `unazad(n)`, go to a new line, then `unaprijed(n)`. For n = 4:
+
+```out
+4 3 2 1
+1 2 3 4
+```
+--- hints.bs
+* Obje funkcije imaju isti bazni slučaj: `if (n == 0) return;`
+* Razlikuju se samo u tome da li je `cout` iznad ili ispod rekurzivnog poziva.
+--- hints.en
+* Both functions have the same base case: `if (n == 0) return;`
+* They only differ in whether the `cout` is above or below the recursive call.
+--- starter
+#include <iostream>
+using namespace std;
+
+// tvoje funkcije ovdje / your functions here
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+void unazad(int n)
+{
+    if (n == 0)
+        return;
+    cout << n << " ";
+    unazad(n - 1);
+}
+
+void unaprijed(int n)
+{
+    if (n == 0)
+        return;
+    unaprijed(n - 1);
+    cout << n << " ";
+}
+
+int main()
+{
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    unazad(n);
+    cout << endl;
+    unaprijed(n);
+    cout << endl;
+    return 0;
+}
+
+# LESSON C5
+title.bs: Dekadski u binarni
+title.en: Decimal to binary
+--- learn.bs
+Na papiru: dijeliš broj sa 2 i zapisuješ ostatke, dok ne dođeš do 0. Binarni broj su ostaci **čitani odozdo prema gore**.
+
+```out
+13 / 2 = 6   ostatak 1
+ 6 / 2 = 3   ostatak 0
+ 3 / 2 = 1   ostatak 1
+ 1 / 2 = 0   ostatak 1
+→ čitano odozdo: 1101
+```
+
+U kodu: `n % 2` je ostatak, `n / 2` sljedeći broj. Petljom bi ostaci izašli **obrnutim** redom (1011). Rekurzija to rješava trikom iz prošle lekcije: prvo pozoveš funkciju za `n / 2`, a **tek onda** ispišeš `n % 2`.
+
+```cpp
+void binarno(int n)
+{
+    if (n == 0)              // nema više cifara
+        return;
+    binarno(n / 2);          // prvo sve cifre ispred
+    cout << n % 2;           // pa ova
+}
+```
+
+> Za n = 0 ova funkcija ne ispiše ništa. Na ispitu je broj od 50 do 2000, pa to nije problem, ali vrijedi znati.
+--- learn.en
+On paper: divide the number by 2 and write down the remainders, until you reach 0. The binary number is the remainders **read from the bottom up**.
+
+```out
+13 / 2 = 6   remainder 1
+ 6 / 2 = 3   remainder 0
+ 3 / 2 = 1   remainder 1
+ 1 / 2 = 0   remainder 1
+→ read from the bottom: 1101
+```
+
+In code: `n % 2` is the remainder, `n / 2` the next number. With a loop the remainders would come out **reversed** (1011). Recursion fixes that with the trick from the last lesson: first call the function for `n / 2`, and **only then** print `n % 2`.
+
+```cpp
+void binarno(int n)
+{
+    if (n == 0)              // no digits left
+        return;
+    binarno(n / 2);          // first all the digits in front
+    cout << n % 2;           // then this one
+}
+```
+
+> For n = 0 this function prints nothing. In the exam the number is between 50 and 2000, so that's no problem, but it's worth knowing.
+--- task.bs
+Napiši rekurzivnu funkciju `void binarno(int n)` koja ispisuje `n` u binarnom obliku. U `main`-u učitaj broj (najmanje 1) i ispiši:
+
+```out
+Binarno: 1101
+```
+--- task.en
+Write a recursive function `void binarno(int n)` that prints `n` in binary. In `main` read a number (at least 1) and print:
+
+```out
+Binarno: 1101
+```
+--- hints.bs
+* Prvo ispiši `"Binarno: "`, pa pozovi `binarno(n)`, pa `endl`.
+* Ako su ti cifre obrnute, `cout << n % 2;` je iznad poziva. Spusti ga ispod.
+--- hints.en
+* First print `"Binarno: "`, then call `binarno(n)`, then `endl`.
+* If your digits are reversed, the `cout << n % 2;` is above the call. Move it below.
+--- starter
+#include <iostream>
+using namespace std;
+
+// tvoja funkcija ovdje / your function here
+
+int main()
+{
+    int n;
+    cout << "Unesi broj: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+void binarno(int n)
+{
+    if (n == 0)
+        return;
+    binarno(n / 2);
+    cout << n % 2;
+}
+
+int main()
+{
+    int n;
+    cout << "Unesi broj: ";
+    cin >> n;
+
+    cout << "Binarno: ";
+    binarno(n);
+    cout << endl;
+    return 0;
+}
+
+# LESSON C6
+exam: yes
+title.bs: Binarni broj rekurzijom
+title.en: A binary number with recursion
+--- learn.bs
+Ovo je C5 plus slučajan broj iz A6:
+
+1. `srand(time(NULL));` pa broj od 50 do 2000: `rand() % (2000 - 50 + 1) + 50`, to jest `rand() % 1951 + 50`.
+2. Ispiši `Generisani broj: ...`.
+3. Ispiši `Binarna reprezentacija: ` i pozovi rekurzivnu funkciju.
+
+>! "OBAVEZNO KORISTITI REKURZIVNE FUNKCIJE": rješenje s petljom ne donosi bodove, čak i kad je ispis tačan. Provjera zato traži funkciju koja poziva samu sebe.
+
+> Ako ti treba binarni broj kao **vrijednost** (a ne samo ispis), može i ovako: `long long binarno(int n) { if (n == 0) return 0; return binarno(n / 2) * 10 + n % 2; }`. Za brojeve do 2000 to stane u long long.
+--- learn.en
+This is C5 plus the random number from A6:
+
+1. `srand(time(NULL));` then a number from 50 to 2000: `rand() % (2000 - 50 + 1) + 50`, that is `rand() % 1951 + 50`.
+2. Print `Generisani broj: ...`.
+3. Print `Binarna reprezentacija: ` and call the recursive function.
+
+>! "OBAVEZNO KORISTITI REKURZIVNE FUNKCIJE" (recursive functions are a must): a solution with a loop earns no points, even when the output is right. That's why the check looks for a function that calls itself.
+
+> If you need the binary number as a **value** (not just printed), this works too: `long long binarno(int n) { if (n == 0) return 0; return binarno(n / 2) * 10 + n % 2; }`. For numbers up to 2000 it fits in a long long.
+--- task.bs
+**Zadatak 3 (25 bodova, parcijalno 40).** Napišite program koji rekurzivno kreira binarni broj od dekadskog broja. **Unos od korisnika se simulira korištenjem rand() funkcije.** Broj treba biti između 50 i 2000, a program ispisuje njegov binarni ekvivalent npr. broj 1883 postaje 11101011011.
+
+OBAVEZNO KORISTITI REKURZIVNE FUNKCIJE
+
+Output aplikacije:
+
+```out
+Generisani broj: 608
+Binarna reprezentacija: 1001100000
+```
+--- task.en
+**Task 3 (25 points, partial exam 40).** Write a program that makes a binary number from a decimal number with recursion. **The user's input is simulated with the rand() function.** The number has to be between 50 and 2000, and the program prints its binary equivalent, e.g. 1883 becomes 11101011011.
+
+RECURSIVE FUNCTIONS ARE A MUST
+
+The output (keep it in Bosnian):
+
+```out
+Generisani broj: 608
+Binarna reprezentacija: 1001100000
+```
+--- hints.bs
+* Funkcija iz C5 radi bez promjene.
+* Pazi na formulu: 2000 mora biti moguć, zato `% 1951`, ne `% 1950`.
+--- hints.en
+* The function from C5 works unchanged.
+* Watch the formula: 2000 has to be possible, so `% 1951`, not `% 1950`.
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// tvoja rekurzivna funkcija ovdje / your recursive function here
+
+int main()
+{
+    srand(time(NULL));
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+void binarno(int n)
+{
+    if (n == 0)
+        return;
+    binarno(n / 2);
+    cout << n % 2;
+}
+
+int main()
+{
+    srand(time(NULL));
+
+    int broj = rand() % (2000 - 50 + 1) + 50;
+    cout << "Generisani broj: " << broj << endl;
+    cout << "Binarna reprezentacija: ";
+    binarno(broj);
+    cout << endl;
+    return 0;
+}
+
+# LESSON D1
+title.bs: Pokazivači
+title.en: Pointers
+--- learn.bs
+Svaka varijabla ima **adresu** u memoriji. Pokazivač je varijabla koja čuva adresu.
+
+```cpp
+int x = 5;
+int* p = &x;      // & daje adresu: p pokazuje na x
+cout << *p;       // * "ide na adresu": ispiše 5
+*p = 10;          // mijenja ono na šta p pokazuje, dakle x
+cout << x;        // 10
+```
+
+- `int* p` je pokazivač na `int`.
+- `&x` je adresa od `x`.
+- `*p` je vrijednost na koju `p` pokazuje (dereferenciranje).
+- `nullptr` znači "ne pokazuje nigdje". Pokazivač koji još nema adresu uvijek postavi na `nullptr`.
+
+## Zašto: funkcija koja mijenja original
+Parametri su kopije (C1). Ali ako funkciji pošalješ **adresu**, ona preko nje može promijeniti original:
+
+```cpp
+void uvecaj(int* broj)
+{
+    *broj = *broj + 1;
+}
+
+int main()
+{
+    int a = 3;
+    uvecaj(&a);     // šalje adresu od a
+    cout << a;      // 4
+}
+```
+
+>! `*p` kad je `p == nullptr` sruši program (kod 0xC0000005, pristup memoriji koja ne pripada programu).
+--- learn.en
+Every variable has an **address** in memory. A pointer is a variable that holds an address.
+
+```cpp
+int x = 5;
+int* p = &x;      // & gives the address: p points at x
+cout << *p;       // * "goes to the address": prints 5
+*p = 10;          // changes what p points at, so x
+cout << x;        // 10
+```
+
+- `int* p` is a pointer to an `int`.
+- `&x` is the address of `x`.
+- `*p` is the value `p` points at (dereferencing).
+- `nullptr` means "points nowhere". Always set a pointer that has no address yet to `nullptr`.
+
+## Why: a function that changes the original
+Parameters are copies (C1). But if you send a function an **address**, it can change the original through it:
+
+```cpp
+void increase(int* num)
+{
+    *num = *num + 1;
+}
+
+int main()
+{
+    int a = 3;
+    increase(&a);   // sends the address of a
+    cout << a;      // 4
+}
+```
+
+>! `*p` when `p == nullptr` crashes the program (code 0xC0000005, memory that doesn't belong to the program).
+--- task.bs
+Napiši `void zamijeni(int* a, int* b)` koja zamijeni vrijednosti na koje `a` i `b` pokazuju. U `main`-u učitaj `x` i `y`, pozovi `zamijeni(&x, &y)` i ispiši:
+
+```out
+x = 8, y = 3
+```
+--- task.en
+Write `void zamijeni(int* a, int* b)` that swaps the values `a` and `b` point at. In `main` read `x` and `y`, call `zamijeni(&x, &y)` and print:
+
+```out
+x = 8, y = 3
+```
+--- hints.bs
+* Treba ti pomoćna varijabla: `int temp = *a;` pa `*a = *b;` pa `*b = temp;`
+--- hints.en
+* You need a helper variable: `int temp = *a;` then `*a = *b;` then `*b = temp;`
+--- starter
+#include <iostream>
+using namespace std;
+
+// tvoja funkcija ovdje / your function here
+
+int main()
+{
+    int x, y;
+    cout << "Unesi x i y: ";
+    cin >> x >> y;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+void zamijeni(int* a, int* b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x, y;
+    cout << "Unesi x i y: ";
+    cin >> x >> y;
+
+    zamijeni(&x, &y);
+    cout << "x = " << x << ", y = " << y << endl;
+    return 0;
+}
+
+# LESSON D2
+title.bs: Aritmetika pokazivača umjesto []
+title.en: Pointer arithmetic instead of []
+--- learn.bs
+U 4. ispitnom zadatku piše: **ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** Evo šta to znači.
+
+Ime niza je adresa njegovog prvog elementa. `niz + i` je adresa i-tog elementa, a `*(niz + i)` sam element:
+
+```cpp
+int niz[5] = { 10, 20, 30, 40, 50 };
+cout << *niz;          // 10  (isto što i niz[0])
+cout << *(niz + 2);    // 30  (isto što i niz[2])
+*(niz + 4) = 99;       // isto što i niz[4] = 99
+```
+
+Za svaki `niz[i]` koji bi inače napisao(la), piši `*(niz + i)`:
+
+```cpp
+for (int i = 0; i < 5; i++)
+    cin >> *(niz + i);
+```
+
+>! Zagrade oko `niz + i` su bitne: `*niz + i` je prvi element **plus i**, a ne i-ti element.
+
+> Uglaste zagrade su zabranjene za **pristup** elementima. Bez njih se ne može deklarisati niz (`char imeKuhara[40]`, zadano u samom zadatku) ni alocirati (`new int[n]`, `delete[]`), pa ih provjera tu dozvoljava. Ako ne znaš kako tvoj profesor to gleda, pitaj ga.
+--- learn.en
+Exam task 4 says: **SQUARE BRACKETS ARE FORBIDDEN. POINTER ARITHMETIC IS A MUST.** Here's what that means.
+
+The name of an array is the address of its first element. `arr + i` is the address of the i-th element, and `*(arr + i)` the element itself:
+
+```cpp
+int arr[5] = { 10, 20, 30, 40, 50 };
+cout << *arr;          // 10  (the same as arr[0])
+cout << *(arr + 2);    // 30  (the same as arr[2])
+*(arr + 4) = 99;       // the same as arr[4] = 99
+```
+
+For every `arr[i]` you'd normally write, write `*(arr + i)`:
+
+```cpp
+for (int i = 0; i < 5; i++)
+    cin >> *(arr + i);
+```
+
+>! The brackets around `arr + i` matter: `*arr + i` is the first element **plus i**, not the i-th element.
+
+> Square brackets are forbidden for **getting at** elements. Without them you can't declare an array (`char imeKuhara[40]`, given in the task itself) or allocate one (`new int[n]`, `delete[]`), so the check allows them there. If you aren't sure how your professor sees it, ask.
+--- task.bs
+Deklariši `int niz[5]`, učitaj 5 brojeva i ispiši njihov zbir i najveći:
+
+```out
+Suma: 15
+Najveci: 5
+```
+
+Uglaste zagrade smiješ koristiti samo u deklaraciji `int niz[5]`. Elementima pristupaj sa `*(niz + i)`.
+--- task.en
+Declare `int niz[5]`, read 5 numbers and print their sum and the largest (najveci):
+
+```out
+Suma: 15
+Najveci: 5
+```
+
+You may only use square brackets in the declaration `int niz[5]`. Get at the elements with `*(niz + i)`.
+--- hints.bs
+* Učitavanje: `for (int i = 0; i < 5; i++) cin >> *(niz + i);`
+* Najveći ne počinje od 0 (brojevi mogu biti negativni), nego od prvog elementa: `int najveci = *niz;`
+--- hints.en
+* Reading: `for (int i = 0; i < 5; i++) cin >> *(niz + i);`
+* The largest doesn't start at 0 (the numbers can be negative), but at the first element: `int najveci = *niz;`
+--- starter
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int niz[5];
+    cout << "Unesi 5 brojeva: ";
+
+    // tvoj kod ovdje (bez [] osim gore) / your code here (no [] except above)
+
+    return 0;
+}
+--- solution
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int niz[5];
+    cout << "Unesi 5 brojeva: ";
+    for (int i = 0; i < 5; i++)
+        cin >> *(niz + i);
+
+    int suma = 0, najveci = *niz;
+    for (int i = 0; i < 5; i++) {
+        suma += *(niz + i);
+        if (*(niz + i) > najveci)
+            najveci = *(niz + i);
+    }
+
+    cout << "Suma: " << suma << endl;
+    cout << "Najveci: " << najveci << endl;
+    return 0;
+}
+
+# LESSON D3
+title.bs: Dinamički niz: new i delete
+title.en: A dynamic array: new and delete
+--- learn.bs
+Običan niz mora imati veličinu poznatu kad pišeš kod. Kad je veličinu unio korisnik, niz praviš **dinamički**, sa `new`:
+
+```cpp
+int n;
+cin >> n;
+int* niz = new int[n];      // n int-ova u memoriji (heap)
+
+for (int i = 0; i < n; i++)
+    *(niz + i) = i * 10;
+
+delete[] niz;               // vrati memoriju
+niz = nullptr;              // da ne pokazuje na obrisano
+```
+
+- `new int[n]` rezerviše memoriju i vrati adresu prvog elementa.
+- Sve što napraviš sa `new` moraš obrisati: `new` → `delete`, `new[]` → `delete[]`.
+- Memorija koja nikad nije obrisana je **curenje memorije** (memory leak). Ovdje ti konzola i provjera kažu kad se to desi.
+
+## Decimalni prosjek
+`suma / n` sa dva `int`-a daje cijeli broj (16 / 3 = 5). Za decimale bar jedan mora biti decimalni:
+
+```cpp
+float prosjek = (float)suma / n;   // 5.33333
+```
+--- learn.en
+An ordinary array needs a size that's known when you write the code. When the user enters the size, you make the array **dynamically**, with `new`:
+
+```cpp
+int n;
+cin >> n;
+int* arr = new int[n];      // n ints in memory (the heap)
+
+for (int i = 0; i < n; i++)
+    *(arr + i) = i * 10;
+
+delete[] arr;               // give the memory back
+arr = nullptr;              // so it doesn't point at deleted memory
+```
+
+- `new int[n]` reserves memory and returns the address of the first element.
+- Everything you make with `new` must be deleted: `new` → `delete`, `new[]` → `delete[]`.
+- Memory that is never deleted is a **memory leak**. Here the console and the check tell you when that happens.
+
+## A decimal average
+`sum / n` with two `int`s gives a whole number (16 / 3 = 5). For decimals at least one of them has to be decimal:
+
+```cpp
+float average = (float)sum / n;   // 5.33333
+```
+--- task.bs
+Učitaj `n`. Napravi dinamički niz od `n` cijelih brojeva, napuni ga slučajnim brojevima od 1 do 10, ispiši ih u jednom redu, pa ispiši prosjek i obriši niz:
+
+```out
+1 10 5
+Prosjek: 5.33333
+```
+
+Bez uglastih zagrada osim u `new int[n]` i `delete[]`.
+--- task.en
+Read `n`. Make a dynamic array of `n` whole numbers, fill it with random numbers from 1 to 10, print them on one line, then print the average (prosjek) and delete the array:
+
+```out
+1 10 5
+Prosjek: 5.33333
+```
+
+No square brackets except in `new int[n]` and `delete[]`.
+--- hints.bs
+* Formula 1 do 10: `rand() % 10 + 1`.
+* Prosjek: `(float)suma / n`.
+* Zadnje dvije naredbe: `delete[] niz;` i `niz = nullptr;`
+--- hints.en
+* The formula for 1 to 10: `rand() % 10 + 1`.
+* The average: `(float)suma / n`.
+* The last two statements: `delete[] niz;` and `niz = nullptr;`
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int n;
+    cout << "Unesi n: ";
+    cin >> n;
+
+    int* niz = new int[n];
+    for (int i = 0; i < n; i++)
+        *(niz + i) = rand() % 10 + 1;
+
+    int suma = 0;
+    for (int i = 0; i < n; i++) {
+        cout << *(niz + i) << " ";
+        suma += *(niz + i);
+    }
+    cout << endl;
+    cout << "Prosjek: " << (float)suma / n << endl;
+
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# LESSON D4
+title.bs: C-stringovi: char*, getline, strcpy_s
+title.en: C strings: char*, getline, strcpy_s
+--- learn.bs
+U ovom predmetu tekst je **niz znakova** koji završava znakom `'\0'`. "Ana" zauzima 4 mjesta: A, n, a i `'\0'`.
+
+## Učitavanje teksta s razmakom
+`cin >>` čita samo do prvog razmaka ("Ana Marić" → "Ana"). Za cijeli red koristi `cin.getline`:
+
+```cpp
+char temp[100];
+cin.getline(temp, 100);   // cijeli red, najviše 99 znakova
+```
+
+## Biblioteka <cstring>
+- `strlen(t)` daje broj znakova (bez `'\0'`).
+- `strcpy_s(odrediste, velicina, izvor)` kopira tekst.
+- `strcmp(a, b)` poredi: vraća 0 kad su **isti**.
+
+## Dinamički tekst tačne dužine
+U 4. zadatku `imeJela` je `char*`: tekst se prvo učita u privremeni niz, pa se napravi dinamički niz tačne veličine i kopira:
+
+```cpp
+char temp[100];
+cin.getline(temp, 100);
+int vel = strlen(temp) + 1;      // +1 za '\0'!
+char* ime = new char[vel];
+strcpy_s(ime, vel, temp);
+// ...
+delete[] ime;
+```
+
+>! `strcpy` (bez `_s`) Visual Studio odbije greškom C4996. Koristi `strcpy_s`, ili stavi `#define _CRT_SECURE_NO_WARNINGS` na sam vrh fajla.
+
+>! Bez `+ 1` nema mjesta za `'\0'`, pa `strcpy_s` sruši program.
+--- learn.en
+In this course, text is an **array of characters** that ends with the character `'\0'`. "Ana" takes 4 places: A, n, a and `'\0'`.
+
+## Reading text with spaces
+`cin >>` only reads up to the first space ("Ana Marić" → "Ana"). For a whole line use `cin.getline`:
+
+```cpp
+char temp[100];
+cin.getline(temp, 100);   // the whole line, at most 99 characters
+```
+
+## The <cstring> library
+- `strlen(t)` gives the number of characters (without the `'\0'`).
+- `strcpy_s(destination, size, source)` copies text.
+- `strcmp(a, b)` compares: it returns 0 when they're **the same**.
+
+## Dynamic text of the exact length
+In task 4 `imeJela` is a `char*`: the text is first read into a temporary array, then a dynamic array of the exact size is made and the text copied in:
+
+```cpp
+char temp[100];
+cin.getline(temp, 100);
+int size = strlen(temp) + 1;     // +1 for the '\0'!
+char* name = new char[size];
+strcpy_s(name, size, temp);
+// ...
+delete[] name;
+```
+
+>! Visual Studio refuses `strcpy` (without `_s`) with error C4996. Use `strcpy_s`, or put `#define _CRT_SECURE_NO_WARNINGS` at the very top of the file.
+
+>! Without the `+ 1` there's no room for the `'\0'`, and `strcpy_s` crashes the program.
+--- task.bs
+Učitaj ime i prezime (s razmakom) u `char temp[100]` pomoću `cin.getline`. Napravi dinamički `char* ime` tačne dužine, kopiraj tekst u njega sa `strcpy_s`, ispiši ga i njegovu dužinu, pa ga obriši:
+
+```out
+Ime: Ana Maric
+Duzina: 9
+```
+--- task.en
+Read a first and last name (with a space) into `char temp[100]` with `cin.getline`. Make a dynamic `char* ime` of the exact length, copy the text into it with `strcpy_s`, print it and its length (duzina), then delete it:
+
+```out
+Ime: Ana Maric
+Duzina: 9
+```
+--- hints.bs
+* Treba ti `#include <cstring>` za `strlen` i `strcpy_s`.
+* `char* ime = new char[strlen(temp) + 1];` pa `strcpy_s(ime, strlen(temp) + 1, temp);`
+* Na kraju `delete[] ime;`
+--- hints.en
+* You need `#include <cstring>` for `strlen` and `strcpy_s`.
+* `char* ime = new char[strlen(temp) + 1];` then `strcpy_s(ime, strlen(temp) + 1, temp);`
+* At the end `delete[] ime;`
+--- starter
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main()
+{
+    char temp[100];
+    cout << "Unesi ime i prezime: ";
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main()
+{
+    char temp[100];
+    cout << "Unesi ime i prezime: ";
+    cin.getline(temp, 100);
+
+    int duzina = strlen(temp);
+    char* ime = new char[duzina + 1];
+    strcpy_s(ime, duzina + 1, temp);
+
+    cout << "Ime: " << ime << endl;
+    cout << "Duzina: " << duzina << endl;
+
+    delete[] ime;
+    ime = nullptr;
+    return 0;
+}
+
+# LESSON D5
+title.bs: Provjera unosa: strcmp
+title.en: Checking input: strcmp
+--- learn.bs
+U 4. zadatku za kategoriju piše: **dozvoliti unos samo "Tjestenina", "Tradicionalna", "Fast Food"**. To znači: pitaj ponovo sve dok korisnik ne unese jednu od njih.
+
+Tekstove ne poredi sa `==` (to poredi adrese, ne sadržaj), nego sa `strcmp`, koji vraća 0 kad su isti:
+
+```cpp
+if (strcmp(kategorija, "Tjestenina") == 0)
+    cout << "Tjestenina!";
+```
+
+Provjera unosa je petlja "dok nije dobro, pitaj opet":
+
+```cpp
+char unos[30];
+cin.getline(unos, 30);
+while (strcmp(unos, "Da") != 0 && strcmp(unos, "Ne") != 0) {
+    cout << "Unesi Da ili Ne: ";
+    cin.getline(unos, 30);
+}
+```
+
+Uslov je "nije Da **i** nije Ne". Česta greška je `||` umjesto `&&`: unos ne može biti istovremeno i "Da" i "Ne", pa bi sa `||` petlja trajala zauvijek.
+
+>! "Fast Food" ima razmak, pa se mora čitati sa `cin.getline`, ne sa `cin >>`.
+
+>! Kad poslije `cin >> broj` dolazi `cin.getline`, getline pokupi preostali Enter i vrati prazan tekst. Rješenje: `cin.ignore();` odmah poslije `cin >> broj`.
+--- learn.en
+In task 4 the category says: **only allow "Tjestenina", "Tradicionalna", "Fast Food"**. That means: ask again until the user enters one of them.
+
+Don't compare texts with `==` (that compares addresses, not the contents), use `strcmp`, which returns 0 when they're the same:
+
+```cpp
+if (strcmp(category, "Tjestenina") == 0)
+    cout << "Pasta!";
+```
+
+Checking input is a loop that says "while it's not right, ask again":
+
+```cpp
+char answer[30];
+cin.getline(answer, 30);
+while (strcmp(answer, "Da") != 0 && strcmp(answer, "Ne") != 0) {
+    cout << "Enter Da or Ne: ";
+    cin.getline(answer, 30);
+}
+```
+
+The condition is "not Da **and** not Ne". A common mistake is `||` instead of `&&`: the input can't be "Da" and "Ne" at once, so with `||` the loop would never end.
+
+>! "Fast Food" has a space, so it has to be read with `cin.getline`, not `cin >>`.
+
+>! When a `cin.getline` comes after a `cin >> number`, getline picks up the leftover Enter and returns empty text. The fix: `cin.ignore();` right after `cin >> number`.
+--- task.bs
+Pitaj korisnika za kategoriju jela sve dok ne unese jednu od: `Tjestenina`, `Tradicionalna`, `Fast Food` (tačno tako napisano). Za pogrešan unos ispiši `Pogresna kategorija!` i pitaj ponovo. Na kraju ispiši:
+
+```out
+Kategorija: Fast Food
+```
+--- task.en
+Ask the user for a dish category until they enter one of: `Tjestenina`, `Tradicionalna`, `Fast Food` (written exactly like that). For a wrong one print `Pogresna kategorija!` and ask again. At the end print:
+
+```out
+Kategorija: Fast Food
+```
+--- hints.bs
+* `char kategorija[30];` i `cin.getline(kategorija, 30);`
+* Uslov petlje: tri `strcmp(...) != 0` spojena sa `&&`.
+* Možeš napraviti i funkciju `bool dozvoljena(const char* k)` koja vrati true za jednu od tri. Trebaće ti u 4. zadatku.
+--- hints.en
+* `char kategorija[30];` and `cin.getline(kategorija, 30);`
+* The loop condition: three `strcmp(...) != 0` joined with `&&`.
+* You can also make a function `bool dozvoljena(const char* k)` that returns true for one of the three. You'll want it in task 4.
+--- starter
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main()
+{
+    char kategorija[30];
+    cout << "Unesi kategoriju: ";
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+bool dozvoljena(const char* k)
+{
+    return strcmp(k, "Tjestenina") == 0 ||
+           strcmp(k, "Tradicionalna") == 0 ||
+           strcmp(k, "Fast Food") == 0;
+}
+
+int main()
+{
+    char kategorija[30];
+    cout << "Unesi kategoriju: ";
+    cin.getline(kategorija, 30);
+
+    while (!dozvoljena(kategorija)) {
+        cout << "Pogresna kategorija!" << endl;
+        cout << "Unesi kategoriju: ";
+        cin.getline(kategorija, 30);
+    }
+
+    cout << "Kategorija: " << kategorija << endl;
+    return 0;
+}
+
+# LESSON D6
+title.bs: Strukture i funkcije članice
+title.en: Structs and member functions
+--- learn.bs
+Struktura spaja više podataka u jedan tip. Može imati i **funkcije članice** koje rade nad njenim podacima:
+
+```cpp
+struct Student {
+    char* ime = nullptr;
+    int godina = 0;
+
+    void ispis() {
+        cout << ime << ", " << godina << ". godina" << endl;
+    }
+};
+
+int main()
+{
+    Student s;          // jedan objekat
+    s.godina = 2;       // . za pristup članu
+    s.ispis();          // poziv funkcije članice
+}
+```
+
+Unutar funkcije članice podaci se koriste direktno po imenu (`ime`, `godina`), jer pripadaju objektu nad kojim je funkcija pozvana.
+
+## Funkcije unos, ispis, dealokacija
+Ovo je raspored iz 4. zadatka:
+
+- `unos()` alocira memoriju (`new`) i učitava podatke.
+- `ispis()` ispisuje.
+- `dealokacija()` briše sve što je `unos` napravio (`delete[]`) i postavi pokazivače na `nullptr`.
+
+Funkcije se mogu napisati i ispod strukture; tada u strukturi ostane samo zaglavlje, a ispod ide `void Student::ispis() { ... }`.
+
+>! Poslije `cin >> godina` u `unos()`, ako se poslije opet čita tekst, dodaj `cin.ignore();` (vidi D5).
+--- learn.en
+A struct joins several pieces of data into one type. It can also have **member functions** that work on its data:
+
+```cpp
+struct Student {
+    char* name = nullptr;
+    int year = 0;
+
+    void print() {
+        cout << name << ", year " << year << endl;
+    }
+};
+
+int main()
+{
+    Student s;          // one object
+    s.year = 2;         // . to get at a member
+    s.print();          // calling a member function
+}
+```
+
+Inside a member function the data is used directly by name (`name`, `year`), because it belongs to the object the function was called on.
+
+## The functions unos, ispis, dealokacija
+This is the layout from task 4 (unos = input, ispis = output, dealokacija = deallocation):
+
+- `unos()` allocates memory (`new`) and reads the data.
+- `ispis()` prints.
+- `dealokacija()` deletes everything `unos` made (`delete[]`) and sets the pointers to `nullptr`.
+
+The functions can also be written below the struct; then only the header stays in the struct, and below it goes `void Student::ispis() { ... }`.
+
+>! After `cin >> godina` in `unos()`, if text gets read again afterwards, add `cin.ignore();` (see D5).
+--- task.bs
+Napravi `struct Knjiga` sa `char* naslov = nullptr;` i `int godina = 0;` i funkcijama članicama:
+
+- `void unos()`: učita naslov (s razmakom) u privremeni niz, napravi dinamički `naslov` tačne dužine i kopira ga, pa učita godinu.
+- `void ispis()`: ispiše `Naslov: ...` i `Godina: ...` (svako u svom redu).
+- `void dealokacija()`: obriše naslov.
+
+U `main`-u: `Knjiga k; k.unos(); k.ispis(); k.dealokacija();`
+--- task.en
+Make a `struct Knjiga` (book) with `char* naslov = nullptr;` (title) and `int godina = 0;` (year) and the member functions:
+
+- `void unos()`: reads the title (with spaces) into a temporary array, makes a dynamic `naslov` of the exact length and copies it, then reads the year.
+- `void ispis()`: prints `Naslov: ...` and `Godina: ...` (each on its own line).
+- `void dealokacija()`: deletes the title.
+
+In `main`: `Knjiga k; k.unos(); k.ispis(); k.dealokacija();`
+--- hints.bs
+* `unos` je ono što si radio(la) u D4: `getline`, `strlen + 1`, `new char[...]`, `strcpy_s`.
+* `dealokacija`: `delete[] naslov; naslov = nullptr;`
+--- hints.en
+* `unos` is what you did in D4: `getline`, `strlen + 1`, `new char[...]`, `strcpy_s`.
+* `dealokacija`: `delete[] naslov; naslov = nullptr;`
+--- starter
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+struct Knjiga {
+    char* naslov = nullptr;
+    int godina = 0;
+
+    // tvoje funkcije članice ovdje / your member functions here
+};
+
+int main()
+{
+    Knjiga k;
+    k.unos();
+    k.ispis();
+    k.dealokacija();
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+struct Knjiga {
+    char* naslov = nullptr;
+    int godina = 0;
+
+    void unos() {
+        char temp[100];
+        cout << "Naslov: ";
+        cin.getline(temp, 100);
+        int vel = strlen(temp) + 1;
+        naslov = new char[vel];
+        strcpy_s(naslov, vel, temp);
+        cout << "Godina: ";
+        cin >> godina;
+        cin.ignore();
+    }
+
+    void ispis() {
+        cout << "Naslov: " << naslov << endl;
+        cout << "Godina: " << godina << endl;
+    }
+
+    void dealokacija() {
+        delete[] naslov;
+        naslov = nullptr;
+    }
+};
+
+int main()
+{
+    Knjiga k;
+    k.unos();
+    k.ispis();
+    k.dealokacija();
+    return 0;
+}
+
+# LESSON D7
+title.bs: Dinamički niz struktura i ->
+title.en: A dynamic array of structs and ->
+--- learn.bs
+Niz objekata se pravi isto kao niz brojeva:
+
+```cpp
+Knjiga* niz = new Knjiga[n];
+```
+
+Bez uglastih zagrada, `niz + i` je **adresa** i-te knjige (pokazivač). Za pristup članu preko pokazivača koristi se strelica `->`:
+
+```cpp
+(niz + i)->unos();      // isto što i niz[i].unos()
+(niz + i)->godina;      // isto što i niz[i].godina
+```
+
+Može i `(*(niz + i)).unos()`, ali `->` je kraće i češće se koristi.
+
+Redoslijed u `main`-u kao u 4. zadatku:
+
+```cpp
+for (int i = 0; i < n; i++) (niz + i)->unos();
+for (int i = 0; i < n; i++) (niz + i)->ispis();
+for (int i = 0; i < n; i++) (niz + i)->dealokacija();
+delete[] niz;
+niz = nullptr;
+```
+
+>! Prvo dealokacija svakog elementa (njegov naslov), pa tek onda `delete[] niz`. Obrnuto ne može: poslije `delete[] niz` elementi više ne postoje.
+--- learn.en
+An array of objects is made the same way as an array of numbers:
+
+```cpp
+Knjiga* arr = new Knjiga[n];
+```
+
+Without square brackets, `arr + i` is the **address** of the i-th book (a pointer). To get at a member through a pointer you use the arrow `->`:
+
+```cpp
+(arr + i)->unos();      // the same as arr[i].unos()
+(arr + i)->godina;      // the same as arr[i].godina
+```
+
+`(*(arr + i)).unos()` works too, but `->` is shorter and more common.
+
+The order in `main`, like in task 4:
+
+```cpp
+for (int i = 0; i < n; i++) (arr + i)->unos();
+for (int i = 0; i < n; i++) (arr + i)->ispis();
+for (int i = 0; i < n; i++) (arr + i)->dealokacija();
+delete[] arr;
+arr = nullptr;
+```
+
+>! First deallocate every element (its title), and only then `delete[] arr`. The other way round doesn't work: after `delete[] arr` the elements are gone.
+--- task.bs
+Koristi `Knjiga` iz prošle lekcije. U `main`-u učitaj broj knjiga `n`, napravi `Knjiga* niz = new Knjiga[n]`, pozovi `unos` za sve, pa `ispis` za sve, pa `dealokacija` za sve, i obriši niz. Bez uglastih zagrada osim u `new` i `delete[]`.
+--- task.en
+Use `Knjiga` from the last lesson. In `main` read the number of books `n`, make `Knjiga* niz = new Knjiga[n]`, call `unos` for all of them, then `ispis` for all, then `dealokacija` for all, and delete the array. No square brackets except in `new` and `delete[]`.
+--- hints.bs
+* Poslije `cin >> n;` treba `cin.ignore();`, inače prvi naslov ispadne prazan.
+* `(niz + i)->unos();` u petlji.
+--- hints.en
+* After `cin >> n;` you need `cin.ignore();`, otherwise the first title comes out empty.
+* `(niz + i)->unos();` in a loop.
+--- starter
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+struct Knjiga {
+    char* naslov = nullptr;
+    int godina = 0;
+
+    void unos() {
+        char temp[100];
+        cout << "Naslov: ";
+        cin.getline(temp, 100);
+        int vel = strlen(temp) + 1;
+        naslov = new char[vel];
+        strcpy_s(naslov, vel, temp);
+        cout << "Godina: ";
+        cin >> godina;
+        cin.ignore();
+    }
+
+    void ispis() {
+        cout << "Naslov: " << naslov << endl;
+        cout << "Godina: " << godina << endl;
+    }
+
+    void dealokacija() {
+        delete[] naslov;
+        naslov = nullptr;
+    }
+};
+
+int main()
+{
+    int n;
+    cout << "Broj knjiga: ";
+    cin >> n;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+struct Knjiga {
+    char* naslov = nullptr;
+    int godina = 0;
+
+    void unos() {
+        char temp[100];
+        cout << "Naslov: ";
+        cin.getline(temp, 100);
+        int vel = strlen(temp) + 1;
+        naslov = new char[vel];
+        strcpy_s(naslov, vel, temp);
+        cout << "Godina: ";
+        cin >> godina;
+        cin.ignore();
+    }
+
+    void ispis() {
+        cout << "Naslov: " << naslov << endl;
+        cout << "Godina: " << godina << endl;
+    }
+
+    void dealokacija() {
+        delete[] naslov;
+        naslov = nullptr;
+    }
+};
+
+int main()
+{
+    int n;
+    cout << "Broj knjiga: ";
+    cin >> n;
+    cin.ignore();
+
+    Knjiga* niz = new Knjiga[n];
+    for (int i = 0; i < n; i++)
+        (niz + i)->unos();
+    for (int i = 0; i < n; i++)
+        (niz + i)->ispis();
+    for (int i = 0; i < n; i++)
+        (niz + i)->dealokacija();
+
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# LESSON D8
+title.bs: Dinamička matrica: int**
+title.en: A dynamic matrix: int**
+--- learn.bs
+U 4. zadatku `ocjene` su `int**`: matrica `brojVarijacija × brojKriticara`. Dinamička matrica je **niz pokazivača**, a svaki pokazuje na jedan red:
+
+```cpp
+int** m = new int*[redovi];          // niz od 'redovi' pokazivača
+for (int i = 0; i < redovi; i++)
+    *(m + i) = new int[kolone];      // svaki red je niz int-ova
+```
+
+Element u redu i, koloni j, bez uglastih zagrada:
+
+```cpp
+*(*(m + i) + j) = 5;                 // isto što i m[i][j] = 5
+```
+
+Čitaj iznutra prema van: `m + i` je adresa i-tog pokazivača, `*(m + i)` je i-ti red, `*(m + i) + j` adresa j-tog elementa u njemu, a `*(...)` sam element.
+
+Brisanje ide obrnutim redom od pravljenja: prvo svaki red, pa niz pokazivača:
+
+```cpp
+for (int i = 0; i < redovi; i++)
+    delete[] *(m + i);
+delete[] m;
+m = nullptr;
+```
+--- learn.en
+In task 4 `ocjene` (grades) is an `int**`: a `brojVarijacija × brojKriticara` matrix. A dynamic matrix is an **array of pointers**, each pointing at one row:
+
+```cpp
+int** m = new int*[rows];            // an array of 'rows' pointers
+for (int i = 0; i < rows; i++)
+    *(m + i) = new int[cols];        // every row is an array of ints
+```
+
+The element in row i, column j, without square brackets:
+
+```cpp
+*(*(m + i) + j) = 5;                 // the same as m[i][j] = 5
+```
+
+Read it from the inside out: `m + i` is the address of the i-th pointer, `*(m + i)` the i-th row, `*(m + i) + j` the address of its j-th element, and `*(...)` the element itself.
+
+Deleting goes in the reverse order of making: first every row, then the array of pointers:
+
+```cpp
+for (int i = 0; i < rows; i++)
+    delete[] *(m + i);
+delete[] m;
+m = nullptr;
+```
+--- task.bs
+Učitaj broj redova i kolona. Napravi dinamičku matricu `int**`, napuni je slučajnim brojevima od 1 do 10 (red po red), ispiši je (svaki red u svom redu), ispiši prosjek svih elemenata, pa sve obriši:
+
+```out
+1 2 3
+4 5 6
+Prosjek: 3.5
+```
+
+Bez uglastih zagrada osim u `new` i `delete[]`.
+--- task.en
+Read the number of rows and columns. Make a dynamic `int**` matrix, fill it with random numbers from 1 to 10 (row by row), print it (each row on its own line), print the average (prosjek) of all the elements, then delete everything:
+
+```out
+1 2 3
+4 5 6
+Prosjek: 3.5
+```
+
+No square brackets except in `new` and `delete[]`.
+--- hints.bs
+* Dvije ugniježdene petlje: `for (int i...)` za redove, u njoj `for (int j...)` za kolone.
+* Prosjek: `(float)suma / (r * k)`.
+* Brisanje: petlja sa `delete[] *(m + i);`, pa `delete[] m;`
+--- hints.en
+* Two nested loops: `for (int i...)` for the rows, inside it `for (int j...)` for the columns.
+* The average: `(float)suma / (r * k)`.
+* Deleting: a loop with `delete[] *(m + i);`, then `delete[] m;`
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int r, k;
+    cout << "Broj redova i kolona: ";
+    cin >> r >> k;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int r, k;
+    cout << "Broj redova i kolona: ";
+    cin >> r >> k;
+
+    int** m = new int*[r];
+    for (int i = 0; i < r; i++)
+        *(m + i) = new int[k];
+
+    int suma = 0;
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < k; j++) {
+            *(*(m + i) + j) = rand() % 10 + 1;
+            suma += *(*(m + i) + j);
+        }
+
+    cout << endl;
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < k; j++)
+            cout << *(*(m + i) + j) << " ";
+        cout << endl;
+    }
+    cout << "Prosjek: " << (float)suma / (r * k) << endl;
+
+    for (int i = 0; i < r; i++)
+        delete[] *(m + i);
+    delete[] m;
+    m = nullptr;
+    return 0;
+}
+
+# LESSON D9
+title.bs: Funkcija koja vraća dinamički niz
+title.en: A function that returns a dynamic array
+--- learn.bs
+`getAverageByCategory` iz 4. zadatka vraća `float*`: **novi dinamički niz** koji funkcija napravi, napuni i vrati. Onaj ko je pozove, mora ga poslije obrisati.
+
+```cpp
+int* kvadrati(int n)
+{
+    int* rez = new int[n];
+    for (int i = 0; i < n; i++)
+        *(rez + i) = (i + 1) * (i + 1);
+    return rez;                // vraća adresu
+}
+
+int main()
+{
+    int* k = kvadrati(4);      // 1 4 9 16
+    // ... koristi k ...
+    delete[] k;                // main ga briše!
+    k = nullptr;
+}
+```
+
+>! Ne vraćaj adresu običnog (lokalnog) niza iz funkcije: on nestane kad funkcija završi. Zato `new`.
+
+Matricu šalješ funkciji kao `int**` zajedno s brojem redova i kolona, jer pokazivač ne zna kolika je matrica.
+--- learn.en
+`getAverageByCategory` from task 4 returns a `float*`: **a new dynamic array** the function makes, fills and returns. Whoever calls it has to delete it afterwards.
+
+```cpp
+int* squares(int n)
+{
+    int* res = new int[n];
+    for (int i = 0; i < n; i++)
+        *(res + i) = (i + 1) * (i + 1);
+    return res;                // returns the address
+}
+
+int main()
+{
+    int* s = squares(4);       // 1 4 9 16
+    // ... use s ...
+    delete[] s;                // main deletes it!
+    s = nullptr;
+}
+```
+
+>! Don't return the address of an ordinary (local) array from a function: it's gone when the function ends. That's why `new`.
+
+You pass a matrix to a function as an `int**` together with the number of rows and columns, because a pointer doesn't know how big the matrix is.
+--- task.bs
+Napiši `float* prosjeciRedova(int** m, int r, int k)` koja vraća novi niz od `r` float-ova: prosjek svakog reda. U `main`-u napravi i napuni matricu kao u prošloj lekciji (slučajni brojevi 1 do 10), ispiši je, pozovi funkciju i ispiši:
+
+```out
+Prosjek reda 1: 2
+Prosjek reda 2: 5
+```
+
+Na kraju obriši i niz prosjeka i matricu.
+--- task.en
+Write `float* prosjeciRedova(int** m, int r, int k)` that returns a new array of `r` floats: the average of every row. In `main` make and fill the matrix like in the last lesson (random numbers 1 to 10), print it, call the function and print:
+
+```out
+Prosjek reda 1: 2
+Prosjek reda 2: 5
+```
+
+At the end delete both the array of averages and the matrix.
+--- hints.bs
+* U funkciji: `float* p = new float[r];`, za svaki red saberi kolone i `*(p + i) = (float)suma / k;`, pa `return p;`
+* U `main`-u: `float* pr = prosjeciRedova(m, r, k);` i na kraju `delete[] pr;`
+--- hints.en
+* In the function: `float* p = new float[r];`, for every row add up the columns and `*(p + i) = (float)suma / k;`, then `return p;`
+* In `main`: `float* pr = prosjeciRedova(m, r, k);` and at the end `delete[] pr;`
+--- starter
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// tvoja funkcija ovdje / your function here
+
+int main()
+{
+    srand(time(NULL));
+    int r, k;
+    cout << "Broj redova i kolona: ";
+    cin >> r >> k;
+
+    // tvoj kod ovdje / your code here
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+float* prosjeciRedova(int** m, int r, int k)
+{
+    float* p = new float[r];
+    for (int i = 0; i < r; i++) {
+        int suma = 0;
+        for (int j = 0; j < k; j++)
+            suma += *(*(m + i) + j);
+        *(p + i) = (float)suma / k;
+    }
+    return p;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int r, k;
+    cout << "Broj redova i kolona: ";
+    cin >> r >> k;
+
+    int** m = new int*[r];
+    for (int i = 0; i < r; i++) {
+        *(m + i) = new int[k];
+        for (int j = 0; j < k; j++)
+            *(*(m + i) + j) = rand() % 10 + 1;
+    }
+
+    cout << endl;
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < k; j++)
+            cout << *(*(m + i) + j) << " ";
+        cout << endl;
+    }
+
+    float* pr = prosjeciRedova(m, r, k);
+    for (int i = 0; i < r; i++)
+        cout << "Prosjek reda " << i + 1 << ": " << *(pr + i) << endl;
+
+    delete[] pr;
+    pr = nullptr;
+    for (int i = 0; i < r; i++)
+        delete[] *(m + i);
+    delete[] m;
+    m = nullptr;
+    return 0;
+}
+
+# LESSON D10
+exam: yes
+title.bs: Struktura Jelo
+title.en: The struct Jelo
+--- learn.bs
+Najveći zadatak, ali sastavljen samo od dijelova koje već znaš:
+
+- `imeJela` i `kategorijaJela` su `char*`: D4 (getline, strlen + 1, new, strcpy_s).
+- Kategorija smije biti samo jedna od tri: D5 (strcmp, petlja dok nije dobro).
+- `imeKuhara[40]` je običan niz: `cin.getline(imeKuhara, 40);` direktno.
+- `ocjene` su `int**` matrica `brojVarijacija × brojKriticara` sa random ocjenama 1 do 10: D8.
+- `unos`, `ispis`, `dealokacija` su funkcije članice: D6.
+- Dinamički niz jela i `->`: D7.
+- `getAverageByCategory` vraća novi `float*` niz od 3 prosjeka: D9.
+
+## Prosjek po kategoriji
+Za svaku od tri kategorije prođi kroz sva jela; kad se kategorija poklapa (`strcmp`), saberi sve ocjene iz njegove matrice i prebroji ih. Prosjek je suma / broj, a **0 ako kategorija nema nijedno jelo** (inače dijeljenje nulom).
+
+Pomaže niz naziva kategorija, deklarisan jednom (deklaracija sa [] je dozvoljena):
+
+```cpp
+const char* KATEGORIJE[3] = { "Tjestenina", "Tradicionalna", "Fast Food" };
+// k-ta kategorija: *(KATEGORIJE + k)
+```
+
+> Provjera unosi podatke ovim redom: broj jela, pa za svako jelo: ime jela, kategorija, ime kuhara, broj varijacija, broj kritičara. Prosjeke ispiši na kraju, uz ime kategorije (npr. `Tradicionalna: 7.5`).
+--- learn.en
+The biggest task, but made only of pieces you already know:
+
+- `imeJela` (dish name) and `kategorijaJela` (category) are `char*`: D4 (getline, strlen + 1, new, strcpy_s).
+- The category may only be one of three: D5 (strcmp, a loop until it's right).
+- `imeKuhara[40]` (the cook's name) is an ordinary array: `cin.getline(imeKuhara, 40);` directly.
+- `ocjene` (grades) is an `int**` matrix of `brojVarijacija × brojKriticara` (variations × critics) with random grades 1 to 10: D8.
+- `unos`, `ispis`, `dealokacija` are member functions: D6.
+- The dynamic array of dishes and `->`: D7.
+- `getAverageByCategory` returns a new `float*` array of 3 averages: D9.
+
+## The average per category
+For each of the three categories go through all the dishes; when the category matches (`strcmp`), add up all the grades in its matrix and count them. The average is sum / count, and **0 when the category has no dishes** (otherwise a division by zero).
+
+An array of the category names, declared once, helps (a declaration with [] is allowed):
+
+```cpp
+const char* KATEGORIJE[3] = { "Tjestenina", "Tradicionalna", "Fast Food" };
+// the k-th category: *(KATEGORIJE + k)
+```
+
+> The check enters the data in this order: the number of dishes, then for each dish: dish name, category, cook's name, number of variations, number of critics. Print the averages at the end, with the category name (e.g. `Tradicionalna: 7.5`).
+--- task.bs
+**Zadatak 4 (40 bodova, parcijalno 60).** Neka je dat sljedeći prototip strukture Jelo:
+
+```cpp
+struct Jelo {
+    char* imeJela = nullptr;
+    char* kategorijaJela = nullptr; //dozvoliti unos samo "Tjestenina", "Tradicionalna", "Fast Food"
+    char imeKuhara[40] = "";
+    int brojVarijacija = 0;
+    int brojKriticara = 0;
+    int** ocjene = nullptr; // matrica brojVarijacija* brojKriticara
+};
+
+float* getAverageByCategory(Jelo* niz, int velNiza);
+```
+
+Uraditi implementaciju zadanih funkcija članica kao i globalne funkcije "getAverageByCategory" i po potrebi definirati i implementirati pomoćne globalne funkcije.
+
+Zatim, u main funkciji dodati sljedeće stavke:
+
+- Kreiranje dinamičnog niza objekta tipa Jelo, veličine koju korisnik unese
+- Poziv funkcije članice unos (funkcije koja radi alokaciju i konzolni unos, paziti na unos kategorije jela) za sve elemente niza, **UNOS OCJENA MORA BITI RANDOM U VRIJEDNOSTIMA 1 DO 10**
+- Poziv funkcije članice ispis za sve elemente niza
+- Kreiranje i dohvaćanje niza prosječnih ocjena za sve 3 kategorije jela
+- Ispis dinamičkog niza prosječnih ocjena za kategorije jela
+- Dealokacija niza prosječnih ocjena kategorija
+- Poziv funkcije za dealokaciju
+- Dealokacija dinamičkog niza Jela
+
+**ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.**
+--- task.en
+**Task 4 (40 points, partial exam 60).** You're given this prototype of the struct Jelo (dish):
+
+```cpp
+struct Jelo {
+    char* imeJela = nullptr;
+    char* kategorijaJela = nullptr; //only allow "Tjestenina", "Tradicionalna", "Fast Food"
+    char imeKuhara[40] = "";
+    int brojVarijacija = 0;
+    int brojKriticara = 0;
+    int** ocjene = nullptr; // a brojVarijacija * brojKriticara matrix
+};
+
+float* getAverageByCategory(Jelo* niz, int velNiza);
+```
+
+Implement the member functions and the global function "getAverageByCategory", and define and implement helper global functions if needed.
+
+Then, in the main function, add:
+
+- Making a dynamic array of Jelo objects, of a size the user enters
+- Calling the member function unos (the one that allocates and reads from the console, mind the category input) for every element, **THE GRADES MUST BE RANDOM, FROM 1 TO 10**
+- Calling the member function ispis for every element
+- Making and getting the array of average grades for all 3 categories
+- Printing the dynamic array of averages for the categories
+- Deleting the array of category averages
+- Calling the deallocation function
+- Deleting the dynamic array of Jelo
+
+**SQUARE BRACKETS ARE FORBIDDEN. POINTER ARITHMETIC IS A MUST.**
+--- hints.bs
+* Pomoćne globalne funkcije štede posao: `char* kopiraj(const char* tekst)` (new + strcpy_s) i `bool dozvoljenaKategorija(const char* k)`.
+* U `unos()` poslije `cin >> brojKriticara;` dodaj `cin.ignore();`, jer sljedeće jelo počinje sa getline.
+* U `getAverageByCategory`: vanjska petlja ide kroz tri kategorije, u njoj petlja kroz jela, a u njoj petlje kroz varijacije i kritičare. `broj > 0 ? suma / broj : 0`.
+* `dealokacija()` briše: `imeJela`, `kategorijaJela`, svaki red matrice, pa samu matricu.
+--- hints.en
+* Helper global functions save work: `char* kopiraj(const char* tekst)` (new + strcpy_s) and `bool dozvoljenaKategorija(const char* k)`.
+* In `unos()` after `cin >> brojKriticara;` add `cin.ignore();`, because the next dish starts with a getline.
+* In `getAverageByCategory`: an outer loop over the three categories, inside it the dishes, inside that the variations and critics. `broj > 0 ? suma / broj : 0`.
+* `dealokacija()` deletes: `imeJela`, `kategorijaJela`, every row of the matrix, then the matrix itself.
+--- starter
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+struct Jelo {
+    char* imeJela = nullptr;
+    char* kategorijaJela = nullptr; //dozvoliti unos samo "Tjestenina", "Tradicionalna", "Fast Food"
+    char imeKuhara[40] = "";
+    int brojVarijacija = 0;
+    int brojKriticara = 0;
+    int** ocjene = nullptr; // matrica brojVarijacija* brojKriticara
+
+    void unos();
+    void ispis();
+    void dealokacija();
+};
+
+float* getAverageByCategory(Jelo* niz, int velNiza);
+
+// tvoj kod ovdje / your code here
+
+int main()
+{
+    srand(time(NULL));
+
+    return 0;
+}
+--- solution
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+const char* KATEGORIJE[3] = { "Tjestenina", "Tradicionalna", "Fast Food" };
+
+struct Jelo {
+    char* imeJela = nullptr;
+    char* kategorijaJela = nullptr; //dozvoliti unos samo "Tjestenina", "Tradicionalna", "Fast Food"
+    char imeKuhara[40] = "";
+    int brojVarijacija = 0;
+    int brojKriticara = 0;
+    int** ocjene = nullptr; // matrica brojVarijacija* brojKriticara
+
+    void unos();
+    void ispis();
+    void dealokacija();
+};
+
+float* getAverageByCategory(Jelo* niz, int velNiza);
+
+// pomoćne globalne funkcije
+char* kopiraj(const char* tekst)
+{
+    int vel = strlen(tekst) + 1;
+    char* novi = new char[vel];
+    strcpy_s(novi, vel, tekst);
+    return novi;
+}
+
+bool dozvoljenaKategorija(const char* k)
+{
+    for (int i = 0; i < 3; i++)
+        if (strcmp(k, *(KATEGORIJE + i)) == 0)
+            return true;
+    return false;
+}
+
+void Jelo::unos()
+{
+    char temp[100];
+    cout << "Ime jela: ";
+    cin.getline(temp, 100);
+    imeJela = kopiraj(temp);
+
+    cout << "Kategorija (Tjestenina, Tradicionalna, Fast Food): ";
+    cin.getline(temp, 100);
+    while (!dozvoljenaKategorija(temp)) {
+        cout << "Pogresna kategorija! Unesite ponovo: ";
+        cin.getline(temp, 100);
+    }
+    kategorijaJela = kopiraj(temp);
+
+    cout << "Ime kuhara: ";
+    cin.getline(imeKuhara, 40);
+    cout << "Broj varijacija: ";
+    cin >> brojVarijacija;
+    cout << "Broj kriticara: ";
+    cin >> brojKriticara;
+    cin.ignore();
+
+    ocjene = new int*[brojVarijacija];
+    for (int i = 0; i < brojVarijacija; i++) {
+        *(ocjene + i) = new int[brojKriticara];
+        for (int j = 0; j < brojKriticara; j++)
+            *(*(ocjene + i) + j) = rand() % 10 + 1;
+    }
+}
+
+void Jelo::ispis()
+{
+    cout << imeJela << " (" << kategorijaJela << "), kuhar: " << imeKuhara << endl;
+    for (int i = 0; i < brojVarijacija; i++) {
+        cout << "  Varijacija " << i + 1 << ":";
+        for (int j = 0; j < brojKriticara; j++)
+            cout << " " << *(*(ocjene + i) + j);
+        cout << endl;
+    }
+}
+
+void Jelo::dealokacija()
+{
+    delete[] imeJela;
+    imeJela = nullptr;
+    delete[] kategorijaJela;
+    kategorijaJela = nullptr;
+    for (int i = 0; i < brojVarijacija; i++)
+        delete[] *(ocjene + i);
+    delete[] ocjene;
+    ocjene = nullptr;
+}
+
+float* getAverageByCategory(Jelo* niz, int velNiza)
+{
+    float* prosjeci = new float[3];
+    for (int k = 0; k < 3; k++) {
+        float suma = 0;
+        int broj = 0;
+        for (int i = 0; i < velNiza; i++) {
+            Jelo* j = niz + i;
+            if (strcmp(j->kategorijaJela, *(KATEGORIJE + k)) != 0)
+                continue;
+            for (int v = 0; v < j->brojVarijacija; v++)
+                for (int c = 0; c < j->brojKriticara; c++) {
+                    suma += *(*(j->ocjene + v) + c);
+                    broj++;
+                }
+        }
+        *(prosjeci + k) = broj > 0 ? suma / broj : 0;
+    }
+    return prosjeci;
+}
+
+int main()
+{
+    srand(time(NULL));
+
+    int n;
+    cout << "Unesite broj Jela: ";
+    cin >> n;
+    cin.ignore();
+
+    Jelo* niz = new Jelo[n];
+    for (int i = 0; i < n; i++) {
+        cout << endl << "--- Jelo " << i + 1 << " ---" << endl;
+        (niz + i)->unos();
+    }
+
+    cout << endl;
+    for (int i = 0; i < n; i++)
+        (niz + i)->ispis();
+
+    float* prosjeci = getAverageByCategory(niz, n);
+    cout << endl << "Prosjecne ocjene po kategorijama:" << endl;
+    for (int k = 0; k < 3; k++)
+        cout << *(KATEGORIJE + k) << ": " << *(prosjeci + k) << endl;
+
+    delete[] prosjeci;
+    prosjeci = nullptr;
+
+    for (int i = 0; i < n; i++)
+        (niz + i)->dealokacija();
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}

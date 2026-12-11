@@ -6,12 +6,18 @@ contextBridge.exposeInMainWorld('aperture', {
   getProfile: () => ipcRenderer.invoke('profile-get'),
   setProfile: (patch) => ipcRenderer.invoke('profile-set', patch),
   getStats: () => ipcRenderer.invoke('stats-get'),
-  setStats: (data) => ipcRenderer.send('stats-set', data),
+  saveStats: (base, data) => ipcRenderer.invoke('stats-save', base, data),
+  setStats: (base, data) => ipcRenderer.send('stats-set', base, data),
   win: (action) => ipcRenderer.send('win', action),
+  onAwake: (fn) => ipcRenderer.on('awake', (e, on) => fn(on)), // can anyone see the window right now
   // player <-> mini player / tray
   sendState: (state) => ipcRenderer.send('np-state', state),
   onState: (fn) => ipcRenderer.on('np-state', (e, s) => fn(s)),
   media: (cmd) => ipcRenderer.send('media', cmd),
   onMedia: (fn) => ipcRenderer.on('media', (e, cmd) => fn(cmd)),
   mini: (action) => ipcRenderer.invoke('mini', action),
+  // study mode (personalized)
+  study: (action, data) => ipcRenderer.invoke('study', action, data),
+  onStudy: (fn) => ipcRenderer.on('study', (e, s) => fn(s)),
+  onNote: (fn) => ipcRenderer.on('study-note', (e, n) => fn(n)),
 });
