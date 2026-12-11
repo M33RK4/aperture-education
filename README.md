@@ -2,6 +2,13 @@
 
 **Aperture Education is just [Aperture Tunes](https://github.com/M33RK4/aperture-tunes), but customized to be an education app for math and Programming I (for now).** It's still the same music player and tagger, styled like the screens you see on the monitors in Portal, but now there's a whole set of study tools next to it: a calculator, a graph, a board for notes, timers, a C++ compiler, a course for the Programming 1 exam with a test at the end, and a study mode that locks you in until you're done.
 
+> [!CAUTION]
+> ## NEVER download this app from anywhere else but here
+>
+> **The only official place is this repo: [github.com/M33RK4/aperture-education](https://github.com/M33RK4/aperture-education).** Not from another website, not from somebody else's copy of this repo, and not from a file or a link someone sent you, even if it has the same name and looks exactly the same.
+>
+> I don't put it anywhere else, ever. The app isn't signed, so your PC can't tell you if somebody changed it and put a virus in it. If you got it from anywhere else, **don't open it.** Delete it and get it from here.
+
 It's a personal project, so it isn't bug free and I'm still working on it.
 
 I made it with the assistance of Opus 5.5
@@ -21,7 +28,9 @@ This is a personal fan project, not a real product. It isn't for sale and isn't 
 
 ## Installing
 
-Grab the newest version from the [Releases](https://github.com/M33RK4/aperture-education/releases) page. You need a 64-bit PC with Windows or Linux, or a Mac with macOS 13 (Ventura) or newer.
+Grab the newest version from the [Releases](https://github.com/M33RK4/aperture-education/releases) page of this repo, **and never from anywhere else**. Before you download, check that the address in your browser starts with `github.com/M33RK4/aperture-education`.
+
+You need a 64-bit PC with Windows or Linux, or a Mac with macOS 13 (Ventura) or newer.
 
 | You have | Get this |
 |---|---|
@@ -50,7 +59,7 @@ Windows will probably show a **"Windows protected your PC"** screen the first ti
 
 > Click **More info** → **Run anyway**
 
-Some antivirus programs might be suspicious of it for the same reason. Only do this if you got the file from this page.
+Some antivirus programs might be suspicious of it for the same reason. **Only do this if you got the file from [this repo](https://github.com/M33RK4/aperture-education).** If it came from anywhere else, delete it.
 
 For the compiler you need **Visual Studio** with the **Desktop development with C++** workload (the free Community edition is fine). If it's missing, the console in the app tells you how to get it.
 
@@ -73,7 +82,7 @@ It shows up in your app menu, and `apt` normally installs `g++` along with it, w
 The Mac version is put together without a Mac, so it's the least tested of the three. If something's off, tell me.
 
 1. Double-click the zip and drag **Aperture Education** into your **Applications** folder.
-2. The app isn't signed by Apple (that costs money every year), so macOS will say it's damaged or can't be checked. It isn't damaged. Open **Terminal**, paste this and press Enter:
+2. The app isn't signed by Apple (that costs money every year), so macOS will say it's damaged or can't be checked. If you got it from this repo, it isn't damaged (if you didn't, delete it). Open **Terminal**, paste this and press Enter:
 
    ```
    xattr -cr "/Applications/Aperture Education.app"
@@ -401,7 +410,7 @@ Short version: nobody on the internet can get into your PC through Aperture Educ
 **Good to know**
 
 - **What goes online:** when the tagger looks up a song, its title and artist go to iTunes or MusicBrainz, and covers come from the Cover Art Archive. With lyric downloads on, the title, artist, album and length of the songs you play go to LRCLIB. The AI tab talks to claude.ai, chatgpt.com and gemini.google.com, like the websites do (each only once you open it). Your code is compiled on your PC and never leaves it, unless you press ASK and then send what it pasted. When the app opens, it asks GitHub which version is the newest (nothing about you goes along, and you can turn it off). Your username, library, playlists, listening stats, notes, study log and code never leave your PC otherwise.
-- **Only run a copy you got from this page.** The app isn't signed, so your PC can't tell a real copy from one somebody changed.
+- **Never, ever run a copy that didn't come from [my official repo](https://github.com/M33RK4/aperture-education).** The app isn't signed, so your PC can't tell a real copy from one somebody changed.
 - **Keep it updated.** The app tells you when there's a newer version. It comes with its own copy of Chrome's engine (it's what plays your music and draws the screens), and newer versions of the app bring a newer one with its security fixes.
 - **Need out of a strict study session in an emergency?** Ctrl+Alt+Del always works on Windows: sign out or restart from there. On a Mac, hold the power button. The session picks up where it left off the next time you open the app.
 
