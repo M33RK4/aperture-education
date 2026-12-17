@@ -12,9 +12,10 @@ const G = {
   vars: {}, fns: new Map(), samples: new Map(), pois: [],
 };
 // ---- one set of colours for the graph's lines, the notes and the strings on the board. a few follow the theme:
-// the main colour and the other portal's (amber and blue, or in the blue theme light blue and orange) ----
+// the main colour and the other portal's (amber and blue, or in the blue theme light blue and orange). a third entry
+// is the cherry blossom theme's, without one it uses the amber one ----
 const PALETTE = [
-  { k: 'amber', name: ['AMBER', 'LIGHT BLUE'], hex: ['#ffc93c', '#9ad4ff'] },
+  { k: 'amber', name: ['AMBER', 'LIGHT BLUE', 'BLOSSOM'], hex: ['#ffc93c', '#9ad4ff', '#ffc4dc'] },
   { k: 'blue', name: ['BLUE', 'ORANGE'], hex: ['#40a0ff', '#ffa020'] },
   { k: 'red', name: 'RED', hex: '#ff5a3c' },
   { k: 'green', name: 'GREEN', hex: '#6be675' },
@@ -25,7 +26,7 @@ const PALETTE = [
 ];
 // a colour is its number in the palette, or its name (k)
 const palIdx = (c) => (typeof c === 'number' ? ((c % 8) + 8) % 8 : Math.max(0, PALETTE.findIndex((p) => p.k === c)));
-const palTheme = (v) => (Array.isArray(v) ? v[profile.theme === 'blue' ? 1 : 0] : v);
+const palTheme = (v) => (Array.isArray(v) ? v[profile.theme === 'blue' ? 1 : profile.theme === 'pink' && v.length > 2 ? 2 : 0] : v);
 const palHex = (c) => palTheme(PALETTE[palIdx(c)].hex);
 const palName = (c) => palTheme(PALETTE[palIdx(c)].name);
 const palDots = (on) => PALETTE.map((p, i) => `<button type="button" class="pdot ${i === on ? 'on' : ''}" data-pc="${i}" style="--pc:${palHex(i)}" title="${palName(i)}"></button>`).join('');

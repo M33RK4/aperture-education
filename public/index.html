@@ -8,6 +8,7 @@
   <title>Aperture Education</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="sakura.css">
   <link rel="icon" href="aperture-science.svg">
 </head>
 <body class="booting">
@@ -190,7 +191,7 @@
             </section>
             <section data-sec="look">
             <h3>LOOK</h3>
-            <div class="opt" data-find="color theme amber orange blue"><div class="k">SCREEN COLOUR<small>Aperture's two colours: amber like the old lab terminals, or blue like the other portal.</small></div><div class="seg2" id="optTheme"><button class="cmd" data-theme="amber">[ AMBER ]</button><button class="cmd" data-theme="blue">[ BLUE ]</button></div></div>
+            <div class="opt" data-find="color theme amber orange blue pink cherry blossom sakura"><div class="k">SCREEN COLOUR<small>Aperture's two colours: amber like the old lab terminals, or blue like the other portal. Or cherry blossom: soft pinks on a dark plum night, with a tree in bloom and petals in the wind.</small></div><div class="seg2" id="optTheme"><button class="cmd" data-theme="amber">[ AMBER ]</button><button class="cmd" data-theme="blue">[ BLUE ]</button><button class="cmd" data-theme="pink">[ CHERRY BLOSSOM ]</button></div></div>
             <div class="opt" data-find="color album tint original"><div class="k">COVER ART COLOURS<small>Hovering a cover always shows its real colours.</small></div><div class="seg2" id="optTint"><button class="cmd" data-tint="1">[ AMBER TINT ]</button><button class="cmd" data-tint="0">[ ORIGINAL COLOURS ]</button></div></div>
             <div class="opt" data-find="layout panels arrange"><div class="k">NOW PLAYING<small>Album art, oscilloscope, aperture, cassette, song info, lyrics and up next are panels you arrange yourself, as many as you like next to each other. [ LAYOUT ] on the NOW PLAYING screen, or right-click a panel there.</small></div><div class="seg2"><button class="cmd" id="optNpArrange">[ ARRANGE NOW PLAYING ]</button></div></div>
             <div class="opt" data-find="start up startup animation intro"><div class="k">BOOT SCREEN<small>The terminal start-up when you open the app. Any key or click skips it.</small></div><div class="seg2" id="optBoot"><button class="cmd" data-boot="1">[ ON ]</button><button class="cmd" data-boot="0">[ OFF ]</button></div></div>
@@ -456,6 +457,7 @@
   </template>
 
   <script src="app.js"></script>
+  <script src="sakura.js"></script>
   <script src="options.js"></script>
   <script src="boot.js"></script>
   <script src="player.js"></script>

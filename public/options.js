@@ -63,6 +63,7 @@ const FX = [
   ['type', 'TYPED TITLES', "A new song's name gets typed in letter by letter.", 1],
   ['boot', 'START-UP ANIMATION', 'The terminal and the rolling logo when the app opens.', 0],
   ['wrap', 'WRAPPED', 'The animations in the Wrapped show.', 0],
+  ['petals', 'CHERRY BLOSSOMS', 'The swaying tree, opening flowers and falling petals of the CHERRY BLOSSOM screen colour.', 1],
 ];
 const FX_WORK = ["Only works while it's on the screen", 'Little work', 'Some work, all the time', 'A lot of work, all the time'];
 function fxDraw() {

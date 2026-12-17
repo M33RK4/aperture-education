@@ -40,6 +40,12 @@ const THEMES = {
     panel: '#08131f', mid: '#0b1828', deep: '#040a12', deeper: '#040910', deepest: '#03070d', dark2: '#050d17', dark3: '#050e18', dark4: '#061019', tape: '#12304f',
     rgb: '64,160,255', glow: '80,170,255', lamp: '90,175,255', hi2: '140,205,255', hi3: '150,210,255', hi4: '154,212,255',
   },
+  // cherry blossom: soft blossom pinks on a dark plum night
+  pink: {
+    main: '#f4a6c6', hi: '#ffd3e4', dim: '#9a5577', word: '#ffc9de', lit: '#fff0f6', on: '#1f0a16', red: '#ff5a3c',
+    panel: '#2a0d1f', mid: '#33122a', deep: '#1c0712', deeper: '#1a0611', deepest: '#150510', dark2: '#200917', dark3: '#210a18', dark4: '#230a19', tape: '#5a2442',
+    rgb: '244,166,198', glow: '248,160,196', lamp: '250,170,205', hi2: '255,205,224', hi3: '255,214,229', hi4: '255,211,228',
+  },
 };
 let C = THEMES.amber;
 const rgba = (k, a) => `rgba(${C[k]},${a})`;
@@ -321,14 +327,15 @@ function applyLayout() {
 // the player bar can be put away (HIDE on the bar, the PLAYER tab at the bottom brings it back). whatever plays goes on
 const barDraw = () => document.documentElement.classList.toggle('nobar', !!profile.barAway);
 for (const [id, away] of [['#pbHide', true], ['#pbShow', false]]) $(id).addEventListener('click', () => { saveProfile({ barAway: away }); barDraw(); });
-// amber or blue. everything drawn in css follows the class on <html>, the canvases and svgs read C
+// amber, blue or pink (cherry blossom). everything drawn in css follows the class on <html>, the canvases and svgs read C
 function applyTheme() {
-  const blue = profile.theme === 'blue';
+  const theme = THEMES[profile.theme] ? profile.theme : 'amber';
   const was = C;
-  C = blue ? THEMES.blue : THEMES.amber;
-  document.documentElement.classList.toggle('blue', blue);
-  $$('#optTheme [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === (blue ? 'blue' : 'amber')));
-  $('#optTint [data-tint="1"]').textContent = blue ? '[ BLUE TINT ]' : '[ AMBER TINT ]';
+  C = THEMES[theme];
+  document.documentElement.classList.toggle('blue', theme === 'blue');
+  document.documentElement.classList.toggle('pink', theme === 'pink');
+  $$('#optTheme [data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === theme));
+  $('#optTint [data-tint="1"]').textContent = `[ ${theme.toUpperCase()} TINT ]`;
   if (was !== C) document.dispatchEvent(new CustomEvent('theme'));
 }
 $('#btnOpts').addEventListener('click', () => {

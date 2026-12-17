@@ -16,6 +16,7 @@ async function load() {
   const [s, p] = await Promise.all([api.study('state').catch(() => null), api.getProfile().catch(() => null)]);
   end = s?.brk?.end || 0;
   document.documentElement.classList.toggle('blue', p?.theme === 'blue');
+  document.documentElement.classList.toggle('pink', p?.theme === 'pink');
   document.documentElement.classList.toggle('lightfx', !!p?.lightFx);
   document.documentElement.classList.toggle('keep-blink', !!p?.fxKeep?.blink);
   draw();

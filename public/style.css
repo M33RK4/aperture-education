@@ -804,6 +804,19 @@ html.blue {
   --tint: sepia(1) saturate(2.6) hue-rotate(172deg) brightness(.82) contrast(1.15);
 }
 
+/* the cherry blossom theme: soft blossom pinks on a dark plum night (#331326). the tree and the falling petals that
+   go with it are in sakura.css / sakura.js */
+html.pink {
+  --bg: #331326; --amber: #f4a6c6; --amber-hi: #ffd3e4; --amber-dim: #9a5577;
+  --cream: #f6dde8; --word: #ffc9de; --word-2: #f7a8c8; --blue: #a8e0bc;
+  --rgb: 244, 166, 198; --rgb-hi: 255, 205, 224; --rgb-hi2: 255, 218, 232; --rgb-hi3: 255, 214, 229; --rgb-hi4: 255, 211, 228;
+  --rgb-glow: 248, 160, 196; --rgb-glow2: 240, 140, 185; --rgb-lamp: 250, 170, 205; --rgb-dim: 120, 50, 85;
+  --rgb-ink: 18, 5, 12; --rgb-ink2: 34, 10, 25;
+  --on: #1f0a16; --on-dim: #5a2440; --panel: #2a0d1f; --panel2: #290d1e; --panel3: #331326; --panel4: #5a2442;
+  --panel5: #44193a; --panel6: #3d1631; --stripe1: #3f1730; --stripe2: #26091a; --deep: #1c0712; --deeper: #1f0a17;
+  --tint: sepia(1) saturate(1.8) hue-rotate(-50deg) brightness(.88) contrast(1.05);
+}
+
 /* ---- 2.1 ---- */
 /* a new song types itself in: the cursor sits at the end while it is typing */
 .typing::after { content: '_'; }
