@@ -1,10 +1,10 @@
-/* ===== CHERRY BLOSSOM: the tree, the faint branches and the falling petals (sakura.js). only in html.pink ===== */
-.sakura { display: none; }
-html.pink .sakura { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* ===== CHERRY BLOSSOM: the tree, the faint branches and the falling petals (sakura.js). only in html.sakura ===== */
+.sk-layer { display: none; }
+html.sakura .sk-layer { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 /* the tree and branches sit just over the background, under the panels (z-index 3), so they show softly through them */
-html.pink .sakura:not(.sk-wind) { z-index: 1; }
+html.sakura .sk-layer:not(.sk-wind) { z-index: 1; }
 /* the petals blow over the panels, under any popup */
-html.pink .sk-wind { z-index: 4; }
+html.sakura .sk-wind { z-index: 4; }
 
 .sk-right { position: absolute; right: 0; bottom: 0; height: 100%; width: min(56vw, 70vh); opacity: .85; }
 .sk-left { position: absolute; left: 0; top: 0; width: min(40vw, 62vh); opacity: .42; }
@@ -49,10 +49,10 @@ html.pink .sk-wind { z-index: 4; }
 
 /* SCREEN EFFECTS: LIGHT stops it all: the tree stands still in full bloom and the petals are gone. ticking CHERRY
    BLOSSOMS in the list (keep-petals) keeps it moving. app-wide, LIGHT squashes every animation to one quick go
-   (style.css), so here the length, wait and repeats are put back (#sakura / .sk-wind outweigh that rule) */
-html.lightfx:not(.keep-petals) .sakura :is(.sk-sway, .sk-open) { animation-name: none !important; }
+   (style.css), so here the length, wait and repeats are put back (#skTree / .sk-wind outweigh that rule) */
+html.lightfx:not(.keep-petals) .sk-layer :is(.sk-sway, .sk-open) { animation-name: none !important; }
 html.lightfx:not(.keep-petals) .sk-wind { display: none; }
-html.lightfx.keep-petals #sakura :is(.sk-sway, .sk-open),
+html.lightfx.keep-petals #skTree :is(.sk-sway, .sk-open),
 html.lightfx.keep-petals #screen .sk-wind :is(.sk-petal, .sk-petal i) {
   animation-duration: var(--ad) !important; animation-delay: var(--adl) !important; animation-iteration-count: infinite !important;
 }

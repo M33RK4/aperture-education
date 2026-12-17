@@ -1,6 +1,6 @@
 {
   "name": "aperture-education",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Aperture Tunes customized into an education app: study tools, maths, a C++ course and the music player",
   "main": "main.js",
   "desktopName": "aperture-education.desktop",
@@ -24,13 +24,16 @@
     "node-id3": "^0.2.9"
   },
   "devDependencies": {
-    "electron": "^45.1.0",
+    "electron": "github:castlabs/electron-releases#v45.5.0+wvcus",
     "electron-builder": "^26.18.0"
   },
   "productName": "Aperture Education",
   "build": {
     "appId": "local.aperture.tunes.personalized",
     "productName": "Aperture Education",
+    "electronDownload": {
+      "mirror": "https://github.com/castlabs/electron-releases/releases/download/"
+    },
     "files": [
       "main.js",
       "preload.cjs",

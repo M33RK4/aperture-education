@@ -5,10 +5,12 @@
 // and each song's last 200 play times
 const WR = { show: null };
 const WR_DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
-// each slide gets its own colour, the background follows it. [amber theme, blue theme, cherry blossom theme] where they
-// differ (without a third the cherry blossom theme uses the amber one)
-const WR_COLS = [['#ffc93c', '#9ad4ff', '#ffc4dc'], ['#40a0ff', '#ffa020'], '#ff8fb8', '#6be675', '#d78cff', '#3fe0d0', '#ff5a3c', ['#e9dcc0', '#d6e8f7']];
-const wrCol = (i) => { const c = WR_COLS[i % WR_COLS.length]; return Array.isArray(c) ? c[profile.theme === 'blue' ? 1 : profile.theme === 'pink' && c.length > 2 ? 2 : 0] : c; };
+// each slide gets its own colour, the background follows it. one per screen colour where they differ
+const WR_COLS = [
+  { amber: '#ffc93c', blue: '#9ad4ff', pink: '#ff8cc0', purple: '#f590ff', sakura: '#ffc4dc' }, { amber: '#40a0ff', blue: '#ffa020', pink: '#40a0ff', purple: '#40a0ff', sakura: '#40a0ff' },
+  '#ff8fb8', '#6be675', '#d78cff', '#3fe0d0', '#ff5a3c', { amber: '#e9dcc0', blue: '#d6e8f7', pink: '#f7dce8', purple: '#f0dcf7', sakura: '#f6dde8' },
+];
+const wrCol = (i) => { const c = WR_COLS[i % WR_COLS.length]; return typeof c === 'object' ? c[themeOf()] : c; };
 
 // ---- the numbers ----
 function wrRange(kind, key) {

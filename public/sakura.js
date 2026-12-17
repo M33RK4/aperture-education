@@ -1,7 +1,7 @@
-// ===== CHERRY BLOSSOM: the tree, the faint branches and the petals in the wind (only in that screen colour) =====
+// ===== CHERRY BLOSSOM: the tree, the faint branches and the petals in the wind (only in that screen colour, html.sakura) =====
 // half a cherry tree grows in from the right edge, faint branches reach in from the left, a few flowers keep opening
 // and closing, and petals blow off the tree and drift left across the screen. it all sits behind the panels apart
-// from the petals. it gets built the first time the cherry blossom colour is on (html.pink), never in the others.
+// from the petals. it gets built the first time the cherry blossom colour is on (html.sakura), never in the others.
 // LIGHT mode stops it (sakura.css), unless CHERRY BLOSSOMS is ticked in its list (options.js, FX)
 (() => {
   // the same "random" tree every time: a seeded generator, so the drawing never jumps about between starts
@@ -84,20 +84,20 @@
 
   let built = false;
   function build() {
-    if (built || !document.documentElement.classList.contains('pink')) return;
+    if (built || !document.documentElement.classList.contains('sakura')) return;
     const screen = document.getElementById('screen');
     if (!screen) return;
     built = true;
     const layer = document.createElement('div');
-    layer.className = 'sakura';
-    layer.id = 'sakura';
+    layer.className = 'sk-layer';
+    layer.id = 'skTree';
     layer.setAttribute('aria-hidden', 'true');
     // right: half a tree, its trunk coming in from below the right edge. left: faint branches from the top corner
     layer.innerHTML = `<div class="sk-right">${drawTree(11, '0 0 700 1000', [760, 1040, -Math.PI / 2 - 0.5, 270, 44, 5], false)}</div>`
       + `<div class="sk-left">${drawTree(5, '0 0 520 420', [-30, 30, 0.32, 150, 13, 4], true)}</div>`
       + `<div class="sk-left2">${drawTree(23, '0 0 420 300', [-30, 260, -0.35, 120, 9, 3], true)}</div>`;
     const wind = document.createElement('div');
-    wind.className = 'sakura sk-wind';
+    wind.className = 'sk-layer sk-wind';
     wind.setAttribute('aria-hidden', 'true');
     wind.innerHTML = petals(18);
     // behind the panels, just over the background. the petals go over the panels
