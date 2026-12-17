@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, shell, Tray, Menu, nativeImage, screen, session, powerMonitor } from 'electron';
+import { app, BrowserWindow, ipcMain, shell, Tray, Menu, nativeImage, screen, session, powerMonitor, components } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -141,7 +141,7 @@ async function createWindow() {
     title: NAME,
     icon: ICON,
     show: false,
-    // keeps the music and crossfades going when the window is hidden in the tray. webviewTag is for the AI tab
+    // keeps the music and crossfades going when the window is hidden in the tray. webviewTag is for the AI and SPOTIFY tabs
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), backgroundThrottling: false, webviewTag: true },
   });
   win.once('ready-to-show', () => win.show());
@@ -612,15 +612,36 @@ const blockedKey = (i, wc) => i.type === 'keyDown' && ((i.alt && i.key === 'F4')
   || (i.control && ['w', 'q', 'r', 'n', 't'].includes(i.key.toLowerCase())) // not M: that's maths in notes (minimising is off anyway)
   || (i.control && i.shift && ['i', 'j', 'c'].includes(i.key.toLowerCase())));
 // the AI tab: each AI is its own website in its own storage (so each sign-in is remembered), and nothing else can be
-// put in a <webview>
+// put in a <webview>. the SPOTIFY tab (public/spotify.js) is one more of them
 const AIS = {
   'persist:claude': { page: /^https:\/\/claude\.ai\//, host: (h) => h === 'claude.ai' || h.endsWith('.claude.ai') },
   'persist:chatgpt': { page: /^https:\/\/chatgpt\.com\//, host: (h) => h === 'chatgpt.com' || h.endsWith('.chatgpt.com') },
   'persist:gemini': { page: /^https:\/\/gemini\.google\.com\//, host: (h) => h === 'gemini.google.com' },
+  'persist:spotify': { page: /^https:\/\/open\.spotify\.com\//, host: (h) => h === 'spotify.com' || h.endsWith('.spotify.com') },
 };
+// Spotify's page only ever goes to Spotify and the pages you can log in to it with. anything else opens in your browser
+const SPOTIFY_GO = /^https:\/\/(([a-z0-9-]+\.)*spotify\.com|accounts\.google\.com|(www\.|m\.)?facebook\.com|appleid\.apple\.com|idmsa\.apple\.com)\//;
+// Spotify's music is copy-protected with Widevine: this Electron is castLabs' version of it that can play that, and
+// it fetches Google's Widevine module the first time it's needed
+let widevine = null;
+ipcMain.handle('spotify-ready', async () => {
+  if (!components) return { ok: false, why: 'this Electron has no Widevine' };
+  try {
+    await (widevine ||= components.whenReady());
+    return { ok: true };
+  } catch (e) {
+    widevine = null;
+    return { ok: false, why: String(e?.message || e).slice(0, 80) };
+  }
+});
+// logging out: everything Spotify saved goes
+ipcMain.handle('spotify-forget', async () => {
+  await session.fromPartition('persist:spotify').clearStorageData();
+  return true;
+});
 const aiPartition = (ses) => Object.keys(AIS).find((p) => session.fromPartition(p) === ses);
 // signing in can open a popup on these
-const SIGN_IN = /^https:\/\/(accounts\.google\.com|appleid\.apple\.com|claude\.ai|[a-z0-9-]+\.claude\.ai|[a-z0-9-]+\.anthropic\.com|chatgpt\.com|[a-z0-9-]+\.chatgpt\.com|auth\.openai\.com|auth0\.openai\.com|[a-z0-9-]+\.openai\.com|login\.live\.com|login\.microsoftonline\.com|gemini\.google\.com)\//;
+const SIGN_IN = /^https:\/\/(accounts\.google\.com|appleid\.apple\.com|idmsa\.apple\.com|([a-z0-9-]+\.)*spotify\.com|(www\.|m\.)?facebook\.com|claude\.ai|[a-z0-9-]+\.claude\.ai|[a-z0-9-]+\.anthropic\.com|chatgpt\.com|[a-z0-9-]+\.chatgpt\.com|auth\.openai\.com|auth0\.openai\.com|[a-z0-9-]+\.openai\.com|login\.live\.com|login\.microsoftonline\.com|gemini\.google\.com)\//;
 app.on('web-contents-created', (e, wc) => {
   wc.on('before-input-event', (ev, input) => { if (studyLocked() && blockedKey(input, wc)) ev.preventDefault(); });
   // a <webview> only ever gets one of the AIs, in its own storage, with no access to the app
@@ -634,6 +655,14 @@ app.on('web-contents-created', (e, wc) => {
   // the AI pages and their sign-in popups (those get the same rules, so a popup can't open windows of its own)
   const part = aiPartition(wc.session);
   if (wc.getType() !== 'webview' && !part) return;
+  if (part === 'persist:spotify') {
+    wc.on('will-navigate', (ev, url) => {
+      if (SPOTIFY_GO.test(url)) return;
+      ev.preventDefault();
+      if (studyLocked()) send('study-note', 'link');
+      else if (/^https?:\/\//.test(url)) shell.openExternal(url);
+    });
+  }
   wc.setWindowOpenHandler(({ url }) => {
     if (SIGN_IN.test(url)) {
       return { action: 'allow', overrideBrowserWindowOptions: { parent: win, width: 520, height: 720, autoHideMenuBar: true, backgroundColor: '#ffffff', webPreferences: { partition: part || 'persist:claude', sandbox: true } } };
@@ -717,7 +746,8 @@ app.whenReady().then(() => {
         return false;
       }
     };
-    const permOk = (perm, url) => perm === 'clipboard-sanitized-write' || ((perm === 'clipboard-read' || perm === 'media') && own(url));
+    // Spotify needs the copy protection (mediaKeySystem) for its music
+    const permOk = (perm, url) => perm === 'clipboard-sanitized-write' || ((perm === 'clipboard-read' || perm === 'media' || perm === 'mediaKeySystem') && own(url));
     s.setPermissionRequestHandler((wc, perm, cb, details) => cb(permOk(perm, details?.requestingUrl || wc?.getURL())));
     s.setPermissionCheckHandler((wc, perm, origin) => permOk(perm, origin || wc?.getURL()));
   }

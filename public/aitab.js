@@ -104,6 +104,6 @@ async function aiAsk(text) {
 // the scanlines make long text hard to read, so they go away on this screen
 // (the same for the code and the lessons)
 document.addEventListener('view', (e) => {
-  document.documentElement.classList.toggle('noscan', ['ai', 'vs', 'course'].includes(e.detail));
+  document.documentElement.classList.toggle('noscan', ['ai', 'vs', 'course', 'spotify'].includes(e.detail));
   if (e.detail === 'ai') aiShow(aiPick());
 });

@@ -11,21 +11,22 @@ const G = {
   cv: null, ctx: null, W: 0, H: 0, dpr: 1, dirty: false, hover: null, drag: null,
   vars: {}, fns: new Map(), samples: new Map(), pois: [],
 };
-// ---- one set of colours for the graph's lines, the notes and the strings on the board. a few follow the theme:
-// the main colour and the other portal's (amber and blue, or in the blue theme light blue and orange) ----
+// ---- one set of colours for the graph's lines, the notes and the strings on the board. a few follow the screen
+// colour: the first one is always the screen's own, the second the other portal's. one that would look the same as the
+// screen's (pink on the pink screen, violet on the purple one) turns amber there ----
 const PALETTE = [
-  { k: 'amber', name: ['AMBER', 'LIGHT BLUE'], hex: ['#ffc93c', '#9ad4ff'] },
-  { k: 'blue', name: ['BLUE', 'ORANGE'], hex: ['#40a0ff', '#ffa020'] },
+  { k: 'amber', name: { amber: 'AMBER', blue: 'LIGHT BLUE', pink: 'HOT PINK', purple: 'MAGENTA' }, hex: { amber: '#ffc93c', blue: '#9ad4ff', pink: '#ff8cc0', purple: '#f590ff' } },
+  { k: 'blue', name: { amber: 'BLUE', blue: 'ORANGE', pink: 'BLUE', purple: 'BLUE' }, hex: { amber: '#40a0ff', blue: '#ffa020', pink: '#40a0ff', purple: '#40a0ff' } },
   { k: 'red', name: 'RED', hex: '#ff5a3c' },
   { k: 'green', name: 'GREEN', hex: '#6be675' },
-  { k: 'violet', name: 'VIOLET', hex: '#d78cff' },
-  { k: 'cream', name: ['CREAM', 'ICE'], hex: ['#e9dcc0', '#d6e8f7'] },
-  { k: 'pink', name: 'PINK', hex: '#ff8fb8' },
+  { k: 'violet', name: { amber: 'VIOLET', blue: 'VIOLET', pink: 'VIOLET', purple: 'AMBER' }, hex: { amber: '#d78cff', blue: '#d78cff', pink: '#d78cff', purple: '#ffc93c' } },
+  { k: 'cream', name: { amber: 'CREAM', blue: 'ICE', pink: 'BLUSH', purple: 'LILAC' }, hex: { amber: '#e9dcc0', blue: '#d6e8f7', pink: '#f7dce8', purple: '#f0dcf7' } },
+  { k: 'pink', name: { amber: 'PINK', blue: 'PINK', pink: 'AMBER', purple: 'PINK' }, hex: { amber: '#ff8fb8', blue: '#ff8fb8', pink: '#ffc93c', purple: '#ff8fb8' } },
   { k: 'teal', name: 'TEAL', hex: '#3fe0d0' },
 ];
 // a colour is its number in the palette, or its name (k)
 const palIdx = (c) => (typeof c === 'number' ? ((c % 8) + 8) % 8 : Math.max(0, PALETTE.findIndex((p) => p.k === c)));
-const palTheme = (v) => (Array.isArray(v) ? v[profile.theme === 'blue' ? 1 : 0] : v);
+const palTheme = (v) => (typeof v === 'object' ? v[themeOf()] : v);
 const palHex = (c) => palTheme(PALETTE[palIdx(c)].hex);
 const palName = (c) => palTheme(PALETTE[palIdx(c)].name);
 const palDots = (on) => PALETTE.map((p, i) => `<button type="button" class="pdot ${i === on ? 'on' : ''}" data-pc="${i}" style="--pc:${palHex(i)}" title="${palName(i)}"></button>`).join('');
