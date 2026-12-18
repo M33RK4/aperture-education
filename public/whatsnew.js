@@ -6,11 +6,9 @@
 // Spotify steps under it
 const NEWS = {
   items: [
-    ['FIVE NEW TEST CHAMBERS', 'PROGRAMMING 1 has six test chambers now, each one a real exam from 2025: 4 tasks, 2 hours, graded like the real thing. You don\'t have to finish the guide first, and ← → go from one chamber to the next. Once you pass one, its sign gets a check mark.'],
-    ['A TEST LOCKS THE APP', 'When a test starts, the app goes full screen and locks like a study session, with no breaks. FINISH TEST is the way out. With STRICT MODE on, its rules count too. The window before the test tells you all of it.'],
-    ['OPTIMIZATION', 'LIGHT MODE is now called OPTIMIZATION in ⚙ OPTIONS. Tick what keeps moving, everything else gets cut, and a new bar shows how much work you\'ve taken off your PC.'],
-    ['SPOTIFY TAKES OVER', 'With the SPOTIFY tab switched on, the music player here steps aside: Now Playing, Library, Queue, Equalizer, Statistics, Playlists and the play bar are put away until you hide Spotify again.'],
-    ['SMALLER THINGS', 'Only the logo at the top glows like neon now, the clock is back in the screen colour. The test screens get the whole window, and the play bar tucks itself away there.'],
+    ['CHERRY BLOSSOM', 'A new screen colour: a cherry tree in bloom behind everything, flowers opening and petals falling. Pick it right here, or any time in ⚙ OPTIONS > LOOK.', 'colours'],
+    ['SPOTIFY IN YOUR COLOURS', 'The SPOTIFY tab takes on the screen colour now, with the typewriter font and square corners, and changes along with it. To switch Spotify on:', 'spotify'],
+    ['OPTIMIZATION IS ONE LIST', 'The FULL and LIGHT buttons are gone. What you tick keeps moving, everything else gets cut. The cherry blossoms are on the list too: they\'re as much work for your PC as the heaviest things there.'],
   ],
   spotify: [
     'Open <b>⚙ OPTIONS</b> at the bottom of the side menu and go to <b>MUSIC</b>.',
@@ -18,7 +16,13 @@ const NEWS = {
     '<b>SPOTIFY</b> shows up in the side menu, in place of the music player here (that comes back when you hide Spotify). Click it and log in with your Spotify account. It gets the whole window, <b>[ ☰ MENU ]</b> at the top brings the side menu back.',
   ],
   // the button at the bottom: what it says, and where it takes you
-  go: ['TAKE ME TO THE NEW CHAMBERS', () => { if (!exOn()) exOpenPage('T2'); }],
+  go: ['TAKE ME TO OPTIMIZATION', () => {
+    showView('opts');
+    optsOpen('light');
+    const row = $('#optKeep').closest('.opt');
+    row.classList.add('flash');
+    setTimeout(() => row.classList.remove('flash'), 2400);
+  }],
 };
 const newsVersion = () => APP_VERSION.split('.').slice(0, 2).join('.');
 
