@@ -15,13 +15,13 @@ const G = {
 // colour: the first one is always the screen's own, the second the other portal's. one that would look the same as the
 // screen's (pink on the pink screen, violet on the purple one) turns amber there ----
 const PALETTE = [
-  { k: 'amber', name: { amber: 'AMBER', blue: 'LIGHT BLUE', pink: 'HOT PINK', purple: 'MAGENTA' }, hex: { amber: '#ffc93c', blue: '#9ad4ff', pink: '#ff8cc0', purple: '#f590ff' } },
-  { k: 'blue', name: { amber: 'BLUE', blue: 'ORANGE', pink: 'BLUE', purple: 'BLUE' }, hex: { amber: '#40a0ff', blue: '#ffa020', pink: '#40a0ff', purple: '#40a0ff' } },
+  { k: 'amber', name: { amber: 'AMBER', blue: 'LIGHT BLUE', pink: 'HOT PINK', purple: 'MAGENTA', sakura: 'BLOSSOM' }, hex: { amber: '#ffc93c', blue: '#9ad4ff', pink: '#ff8cc0', purple: '#f590ff', sakura: '#ffc4dc' } },
+  { k: 'blue', name: { amber: 'BLUE', blue: 'ORANGE', pink: 'BLUE', purple: 'BLUE', sakura: 'BLUE' }, hex: { amber: '#40a0ff', blue: '#ffa020', pink: '#40a0ff', purple: '#40a0ff', sakura: '#40a0ff' } },
   { k: 'red', name: 'RED', hex: '#ff5a3c' },
   { k: 'green', name: 'GREEN', hex: '#6be675' },
-  { k: 'violet', name: { amber: 'VIOLET', blue: 'VIOLET', pink: 'VIOLET', purple: 'AMBER' }, hex: { amber: '#d78cff', blue: '#d78cff', pink: '#d78cff', purple: '#ffc93c' } },
-  { k: 'cream', name: { amber: 'CREAM', blue: 'ICE', pink: 'BLUSH', purple: 'LILAC' }, hex: { amber: '#e9dcc0', blue: '#d6e8f7', pink: '#f7dce8', purple: '#f0dcf7' } },
-  { k: 'pink', name: { amber: 'PINK', blue: 'PINK', pink: 'AMBER', purple: 'PINK' }, hex: { amber: '#ff8fb8', blue: '#ff8fb8', pink: '#ffc93c', purple: '#ff8fb8' } },
+  { k: 'violet', name: { amber: 'VIOLET', blue: 'VIOLET', pink: 'VIOLET', purple: 'AMBER', sakura: 'VIOLET' }, hex: { amber: '#d78cff', blue: '#d78cff', pink: '#d78cff', purple: '#ffc93c', sakura: '#d78cff' } },
+  { k: 'cream', name: { amber: 'CREAM', blue: 'ICE', pink: 'BLUSH', purple: 'LILAC', sakura: 'PETAL' }, hex: { amber: '#e9dcc0', blue: '#d6e8f7', pink: '#f7dce8', purple: '#f0dcf7', sakura: '#f6dde8' } },
+  { k: 'pink', name: { amber: 'PINK', blue: 'PINK', pink: 'AMBER', purple: 'PINK', sakura: 'AMBER' }, hex: { amber: '#ff8fb8', blue: '#ff8fb8', pink: '#ffc93c', purple: '#ff8fb8', sakura: '#ffc93c' } },
   { k: 'teal', name: 'TEAL', hex: '#3fe0d0' },
 ];
 // a colour is its number in the palette, or its name (k)

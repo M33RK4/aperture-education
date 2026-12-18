@@ -7,8 +7,8 @@ const WR = { show: null };
 const WR_DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 // each slide gets its own colour, the background follows it. one per screen colour where they differ
 const WR_COLS = [
-  { amber: '#ffc93c', blue: '#9ad4ff', pink: '#ff8cc0', purple: '#f590ff' }, { amber: '#40a0ff', blue: '#ffa020', pink: '#40a0ff', purple: '#40a0ff' },
-  '#ff8fb8', '#6be675', '#d78cff', '#3fe0d0', '#ff5a3c', { amber: '#e9dcc0', blue: '#d6e8f7', pink: '#f7dce8', purple: '#f0dcf7' },
+  { amber: '#ffc93c', blue: '#9ad4ff', pink: '#ff8cc0', purple: '#f590ff', sakura: '#ffc4dc' }, { amber: '#40a0ff', blue: '#ffa020', pink: '#40a0ff', purple: '#40a0ff', sakura: '#40a0ff' },
+  '#ff8fb8', '#6be675', '#d78cff', '#3fe0d0', '#ff5a3c', { amber: '#e9dcc0', blue: '#d6e8f7', pink: '#f7dce8', purple: '#f0dcf7', sakura: '#f6dde8' },
 ];
 const wrCol = (i) => { const c = WR_COLS[i % WR_COLS.length]; return typeof c === 'object' ? c[themeOf()] : c; };
 

@@ -25,7 +25,7 @@ const newsVersion = () => APP_VERSION.split('.').slice(0, 2).join('.');
 function newsShow() {
   $('.dlg.pop')?.remove();
   const item = ([title, text, extra]) => `<div class="nwitem"><div class="nwh">&gt; ${esc(title)}</div><div class="nwt">${esc(text)}</div>${
-    extra === 'colours' ? `<div class="nwcol">${Object.keys(THEMES).map((k) => `<button class="cmd nwsw" data-theme="${k}" style="--sw:${THEMES[k].main}"><i></i>${k.toUpperCase()}</button>`).join('')}</div>` : ''}${
+    extra === 'colours' ? `<div class="nwcol">${Object.keys(THEMES).map((k) => `<button class="cmd nwsw" data-theme="${k}" style="--sw:${THEMES[k].main}"><i></i>${k === 'sakura' ? 'CHERRY BLOSSOM' : k.toUpperCase()}</button>`).join('')}</div>` : ''}${
     extra === 'spotify' ? `<ol class="nwsteps">${NEWS.spotify.map((s) => `<li>${s}</li>`).join('')}</ol>
       <div class="nwnote">The first time, the app fetches Widevine, the copy protection Spotify's music uses. That takes a few seconds and needs the internet.</div>` : ''}</div>`;
   screen.insertAdjacentHTML('beforeend', `<div class="dlg pop newsdlg" id="newsDlg"><div class="dlgbox xwide"><div class="t">APERTURE EDUCATION ${esc(newsVersion())} // WHAT'S NEW<button class="cmd" id="newsX">[ X ]</button></div>

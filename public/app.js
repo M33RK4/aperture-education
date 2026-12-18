@@ -52,6 +52,12 @@ const THEMES = {
     panel: '#1a0a22', mid: '#24102e', deep: '#10061a', deeper: '#0d0515', deepest: '#0a0411', dark2: '#15081c', dark3: '#16091e', dark4: '#180a20', tape: '#3e1752',
     rgb: '220,90,240', glow: '225,100,245', lamp: '232,110,250', hi2: '245,144,255', hi3: '248,160,255', hi4: '246,150,255',
   },
+  // sakura, the cherry blossom: soft blossom pinks on a dark plum night, with a tree and falling petals (sakura.js)
+  sakura: {
+    main: '#f4a6c6', hi: '#ffd3e4', dim: '#9a5577', word: '#ffc9de', lit: '#fff0f6', on: '#1f0a16', red: '#ff5a3c',
+    panel: '#2a0d1f', mid: '#33122a', deep: '#1c0712', deeper: '#1a0611', deepest: '#150510', dark2: '#200917', dark3: '#210a18', dark4: '#230a19', tape: '#5a2442',
+    rgb: '244,166,198', glow: '248,160,196', lamp: '250,170,205', hi2: '255,205,224', hi3: '255,214,229', hi4: '255,211,228',
+  },
 };
 // the colour you picked (options: SCREEN COLOUR)
 const themeOf = () => (THEMES[profile?.theme] ? profile.theme : 'amber');
@@ -362,7 +368,7 @@ function applyTheme() {
   C = THEMES[t];
   for (const k of Object.keys(THEMES)) document.documentElement.classList.toggle(k, k === t && k !== 'amber');
   $$('[data-theme]').forEach((b) => b.classList.toggle('on', b.dataset.theme === t));
-  $('#optTint [data-tint="1"]').textContent = `[ ${t.toUpperCase()} TINT ]`;
+  $('#optTint [data-tint="1"]').textContent = `[ ${t === 'sakura' ? 'BLOSSOM' : t.toUpperCase()} TINT ]`;
   if (was !== C) document.dispatchEvent(new CustomEvent('theme'));
 }
 $('#btnOpts').addEventListener('click', () => {

@@ -1,0 +1,58 @@
+/* ===== CHERRY BLOSSOM: the tree, the faint branches and the falling petals (sakura.js). only in html.sakura ===== */
+.sk-layer { display: none; }
+html.sakura .sk-layer { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* the tree and branches sit just over the background, under the panels (z-index 3), so they show softly through them */
+html.sakura .sk-layer:not(.sk-wind) { z-index: 1; }
+/* the petals blow over the panels, under any popup */
+html.sakura .sk-wind { z-index: 4; }
+
+.sk-right { position: absolute; right: 0; bottom: 0; height: 100%; width: min(56vw, 70vh); opacity: .85; }
+.sk-left { position: absolute; left: 0; top: 0; width: min(40vw, 62vh); opacity: .42; }
+.sk-left2 { position: absolute; left: 0; bottom: 4vh; width: min(30vw, 44vh); opacity: .3; }
+.sk-tree { display: block; width: 100%; height: 100%; overflow: visible; }
+.sk-left .sk-tree, .sk-left2 .sk-tree { height: auto; }
+.sk-wood { fill: none; stroke: #6e3553; stroke-linecap: round; opacity: .85; }
+
+/* the whole tree leans in the wind, from its foot (bottom right). the faint branches from where they come in */
+.sk-sway { transform-box: view-box; transform-origin: 100% 100%; animation: skSway var(--ad) ease-in-out var(--adl) infinite alternate; }
+.sk-left .sk-sway, .sk-left2 .sk-sway { transform-origin: 0 10%; animation-name: skSwayL; }
+@keyframes skSway { from { transform: rotate(-.5deg); } to { transform: rotate(.7deg); } }
+@keyframes skSwayL { from { transform: rotate(.6deg); } to { transform: rotate(-.5deg); } }
+
+/* a few flowers open, stay a while, and close again (as if their petals blew away) */
+.sk-open { transform-box: fill-box; transform-origin: center; animation: skOpen var(--ad) ease-in-out var(--adl) infinite; }
+@keyframes skOpen {
+  0% { transform: scale(.15) rotate(-40deg); opacity: 0; }
+  18%, 78% { transform: scale(1) rotate(0); opacity: 1; }
+  100% { transform: scale(.15) rotate(25deg); opacity: 0; }
+}
+
+/* a petal falls and is blown left (the outside), and flutters and turns over as it goes (the inside) */
+.sk-petal { position: absolute; width: 0; height: 0; animation: skFall var(--ad) linear var(--adl) infinite; will-change: transform; }
+.sk-petal i {
+  position: absolute; width: calc(13px * var(--s)); height: calc(10px * var(--s));
+  border-radius: 0 70% 0 70%;
+  background: radial-gradient(circle at 30% 30%, #ffe3ee, #f4a6c6 55%, #e889b0);
+  box-shadow: 0 0 4px rgba(255, 190, 215, .35);
+  animation: skFlutter var(--ad) ease-in-out var(--adl) infinite alternate;
+}
+@keyframes skFall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: .9; }
+  85% { opacity: .75; }
+  100% { transform: translate(var(--dx), 115vh); opacity: 0; }
+}
+@keyframes skFlutter {
+  from { transform: translateX(-14px) rotate(var(--r0)) rotateX(10deg); }
+  to { transform: translateX(16px) rotate(calc(var(--r0) + 160deg)) rotateX(55deg); }
+}
+
+/* SCREEN EFFECTS: LIGHT stops it all: the tree stands still in full bloom and the petals are gone. ticking CHERRY
+   BLOSSOMS in the list (keep-petals) keeps it moving. app-wide, LIGHT squashes every animation to one quick go
+   (style.css), so here the length, wait and repeats are put back (#skTree / .sk-wind outweigh that rule) */
+html.lightfx:not(.keep-petals) .sk-layer :is(.sk-sway, .sk-open) { animation-name: none !important; }
+html.lightfx:not(.keep-petals) .sk-wind { display: none; }
+html.lightfx.keep-petals #skTree :is(.sk-sway, .sk-open),
+html.lightfx.keep-petals #screen .sk-wind :is(.sk-petal, .sk-petal i) {
+  animation-duration: var(--ad) !important; animation-delay: var(--adl) !important; animation-iteration-count: infinite !important;
+}
