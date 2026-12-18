@@ -6,8 +6,11 @@
 // STRICT STUDY MODE (options, or right in the setup) takes away the way out: no END IT EARLY, and closing the app
 // from Task Manager just opens it again.
 // TAKE A BREAK lifts the lock for as long as you pick, two hours altogether per session (main.js keeps count). it
-// warns you before it's over, and then it goes full screen and locks again by itself. a strict session has no breaks
-const STUDY = { locked: false, strict: false, until: 0, tick: 0, brk: null, brkUsed: 0, warns: [], tm: null };
+// warns you before it's over, and then it goes full screen and locks again by itself. a strict session has no breaks.
+// a test (Programming 1, exam.js) locks the app too, until it's handed in: STUDY.test is when it ends at the latest.
+// no breaks and no END IT EARLY then, and strict mode makes it a strict lock. a session from before carries on after
+// it (STUDY.prev, main.js keeps all of this)
+const STUDY = { locked: false, strict: false, until: 0, tick: 0, brk: null, brkUsed: 0, warns: [], tm: null, test: 0, prev: null };
 const BREAK_MAX = 2 * 3600000;
 // typed exactly to end a session early. long on purpose
 const STUDY_PHRASE = 'I AM ABANDONING THE TEST AND I ACCEPT THE CONSEQUENCES';
@@ -147,6 +150,7 @@ function studyDialog(extend) {
 function studySession() {
   $('.dlg.pop')?.remove();
   const b = STUDY.brk;
+  if (STUDY.test) return studyTestSession();
   screen.insertAdjacentHTML('beforeend', `<div class="dlg pop studydlg" id="stSes"><div class="dlgbox${STUDY.strict && !b ? ' strict' : ''}"><div class="t">APERTURE EDUCATION // ${b ? 'ON A BREAK' : 'STUDY PROTOCOL IN PROGRESS'}</div><div class="b">
     <div class="ringbig" id="stSesLeft">${b ? brkLeft() : studyLeft(STUDY.until - Date.now())}</div>
     <div class="ringsmall">${b ? `IT LOCKS AGAIN AT ${hhmm(b.end)} // THE SESSION ENDS AT ${hhmm(STUDY.until)}` : `LOCKED UNTIL ${hhmm(STUDY.until)}`}</div>
@@ -163,10 +167,60 @@ function studySession() {
   $('#stSesBack')?.addEventListener('click', () => { $('#stSes').remove(); studyBreakBack(); });
 }
 
+// ---- a test (exam.js) ----
+// it begins: the app locks until the test is over. false if the lock didn't engage (then there's no test)
+async function studyTestLock(end) {
+  const strict = strictOn();
+  if (desktop && window.aperture.study) {
+    const r = await window.aperture.study('test', { end, strict }).catch(() => null);
+    if (!r?.ok) return false;
+    if (STUDY.locked) studyApply(r);
+    else studyEnter(r.until, r.strict, true, r);
+    return true;
+  }
+  // in a plain browser this page does it all itself, and full screen is the best it can do
+  if (!STUDY.locked) studyEnter(end, strict, true, { test: end });
+  else {
+    if (STUDY.brk) await studyBreakBack();
+    if (!STUDY.test) STUDY.prev = { until: STUDY.until, strict: STUDY.strict };
+    Object.assign(STUDY, { test: end, until: Math.max(STUDY.until, end), strict: STUDY.strict || strict });
+    studyClasses();
+    studyTick();
+  }
+  return true;
+}
+// it was handed in, or the time ran out: the lock comes off, or the session from before carries on. (the desktop app
+// gets asked every time: the page may not know yet about a lock from before it started)
+async function studyTestDone() {
+  if (desktop && window.aperture.study) {
+    const r = await window.aperture.study('test-done').catch(() => null);
+    if (r?.until && STUDY.locked) studyApply(r);
+    return;
+  }
+  if (!STUDY.test) return;
+  const p = STUDY.prev;
+  if (!(p?.until > Date.now() + 30000)) return studyFinished('test');
+  Object.assign(STUDY, { test: 0, prev: null, until: p.until, strict: p.strict });
+  studyClasses();
+  studyTick();
+}
+// the study button during a test: how long it has left, and that handing it in is the way out
+function studyTestSession() {
+  screen.insertAdjacentHTML('beforeend', `<div class="dlg pop studydlg" id="stSes"><div class="dlgbox${STUDY.strict ? ' strict' : ''}"><div class="t">APERTURE EDUCATION // TEST IN PROGRESS</div><div class="b">
+    <div class="ringbig" id="stSesLeft">${studyLeft(STUDY.test - Date.now())}</div>
+    <div class="ringsmall">LOCKED UNTIL THE TEST IS HANDED IN // AT ${hhmm(STUDY.test)} AT THE LATEST</div>
+    ${STUDY.strict ? '<div class="strictwarn">&gt; STRICT MODE. ITS RULES APPLY UNTIL THE TEST IS OVER.</div><div class="sttm" data-tm="always" hidden></div>' : ''}
+    <div class="note">No breaks during a test. FINISH TEST (in the COMPILER) hands it in, and then the lock comes off${STUDY.prev?.until > STUDY.test ? ` and your study session carries on until ${hhmm(STUDY.prev.until)}` : ''}.</div>
+    <div class="act"><button class="cmd hot bx" id="stSesNo">[ BACK TO THE TEST ]</button></div>
+  </div></div></div>`);
+  $('#stSesNo').addEventListener('click', () => $('#stSes').remove());
+  if (STUDY.strict) tmCheck();
+}
+
 // ---- breaks ----
 // how long one could be right now: what's left of the two hours, and it has to be over a minute before the session is.
 // a strict session has none
-const brkRoom = () => (STUDY.strict ? 0 : Math.max(0, Math.min(BREAK_MAX - STUDY.brkUsed, STUDY.until - Date.now() - 60000)));
+const brkRoom = () => (STUDY.strict || STUDY.test ? 0 : Math.max(0, Math.min(BREAK_MAX - STUDY.brkUsed, STUDY.until - Date.now() - 60000)));
 const brkLeft = () => { const s = Math.max(0, Math.ceil((STUDY.brk.end - Date.now()) / 1000)); return s >= 3600 ? studyLeft(s * 1000) : `${Math.floor(s / 60)}:${p2(s % 60)}`; };
 // 45 MIN, 1 H, 1 H 30 MIN
 const brkMin = (ms) => { const m = Math.floor(ms / 60000), h = Math.floor(m / 60); return h ? `${h} H${m % 60 ? ` ${m % 60} MIN` : ''}` : `${m} MIN`; };
@@ -249,6 +303,7 @@ function studyApply(s) {
   STUDY.until = s.until;
   STUDY.brk = s.brk || null;
   STUDY.brkUsed = s.brkUsed || 0;
+  if ('test' in s) Object.assign(STUDY, { test: s.test || 0, prev: s.prev || null, strict: !!s.strict });
   studyClasses();
   studyTick();
   if (!was && STUDY.brk) {
@@ -305,7 +360,7 @@ function studyClasses() {
   c.toggle('strict', STUDY.locked && STUDY.strict);
 }
 function studyEnter(until, strict, fresh, s = null) {
-  Object.assign(STUDY, { locked: true, strict: !!strict, until, brk: s?.brk || null, brkUsed: s?.brkUsed || 0 });
+  Object.assign(STUDY, { locked: true, strict: !!strict, until, brk: s?.brk || null, brkUsed: s?.brkUsed || 0, test: s?.test || 0, prev: s?.prev || null });
   STUDY.warns = STUDY.brk ? brkWarns(STUDY.brk) : [];
   studyClasses();
   clearInterval(STUDY.tick);
@@ -313,7 +368,7 @@ function studyEnter(until, strict, fresh, s = null) {
   studyTick();
   // the app was closed in the middle of a break
   if (STUDY.brk) return toast(`> STILL ON A BREAK UNTIL ${hhmm(STUDY.brk.end)}.`);
-  if (fresh) {
+  if (fresh && !STUDY.test) {
     showView('calc');
     toast(strict ? '> STRICT STUDY PROTOCOL ENGAGED. THERE IS NO WAY OUT.' : '> STUDY PROTOCOL ENGAGED. GOOD LUCK.');
   }
@@ -323,9 +378,10 @@ function studyEnter(until, strict, fresh, s = null) {
   if (!desktop) document.documentElement.requestFullscreen?.().catch(() => {});
 }
 function studyTick() {
-  const left = STUDY.until - Date.now();
   // the desktop app's main process ends the session itself, a browser has only this page
-  if (STUDY.locked && left <= 0 && !desktop) return studyFinished('time');
+  if (STUDY.locked && STUDY.until <= Date.now() && !desktop) return studyFinished('time');
+  // in a test, what counts is how long the test has left
+  const left = (STUDY.test || STUDY.until) - Date.now();
   const b = STUDY.brk;
   // a break in a plain browser: main.js does this in the app
   if (b && !desktop) {
@@ -333,13 +389,14 @@ function studyTick() {
     if (bl <= 0) return studyBreakBack();
     if (STUDY.warns.some((w) => bl <= w)) { STUDY.warns = STUDY.warns.filter((w) => bl > w); studyWarned(bl); }
   }
-  $('#studyGo .stlabel').textContent = !STUDY.locked ? 'BEGIN STUDYING' : b ? 'ON A BREAK // LEFT' : STUDY.strict ? 'STRICT // LEFT' : 'STUDYING // LEFT';
+  $('#studyGo .stlabel').textContent = !STUDY.locked ? 'BEGIN STUDYING' : STUDY.test ? (STUDY.strict ? 'STRICT TEST // LEFT' : 'TEST // LEFT') : b ? 'ON A BREAK // LEFT' : STUDY.strict ? 'STRICT // LEFT' : 'STUDYING // LEFT';
   $('#studyLeft').textContent = !STUDY.locked ? '' : b ? brkLeft() : studyLeft(left);
   // the compiler hides the side menu, so it says the time that's left itself
-  $('#vsLeft').textContent = !STUDY.locked ? '' : `${b ? 'BREAK' : 'STUDYING'} // ${$('#studyLeft').textContent}`;
+  // (a test has its own clock up there)
+  $('#vsLeft').textContent = !STUDY.locked || STUDY.test ? '' : `${b ? 'BREAK' : 'STUDYING'} // ${$('#studyLeft').textContent}`;
   $('#studyGo').classList.toggle('on', STUDY.locked);
   $('#studyGo').classList.toggle('soon', STUDY.locked && (b ? b.end - Date.now() < 60000 : left < 5 * 60000));
-  $('#studyGo').title = !STUDY.locked ? 'Start a locked study session' : b ? `On a break. It locks again at ${hhmm(b.end)}` : `Locked until ${hhmm(STUDY.until)}`;
+  $('#studyGo').title = !STUDY.locked ? 'Start a locked study session' : STUDY.test ? 'A test is going on. The lock comes off when it\'s handed in' : b ? `On a break. It locks again at ${hhmm(b.end)}` : `Locked until ${hhmm(STUDY.until)}`;
   const ses = $('#stSesLeft');
   if (ses) ses.textContent = b ? brkLeft() : studyLeft(left);
 }
@@ -348,6 +405,9 @@ function studyFinished(reason) {
   if (!STUDY.locked) return;
   STUDY.locked = false;
   clearInterval(STUDY.tick);
+  // a test lock ends quietly: the test shows its own result
+  const test = !!STUDY.test || reason === 'test';
+  Object.assign(STUDY, { test: 0, prev: null });
   // it ended during a break (END IT EARLY): its last stretch is already written down, so only how it ended changes
   if (!desktop && STUDY.brk) {
     const log = [...(profile.studyLog || [])], i = log.findLastIndex((g) => g.sid === profile.studySid);
@@ -362,7 +422,7 @@ function studyFinished(reason) {
   studyTick();
   if (!desktop && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   $('.dlg.pop.studydlg')?.remove();
-  if (reason === 'shutdown') return;
+  if (reason === 'shutdown' || test) return;
   screen.insertAdjacentHTML('beforeend', `<div class="dlg pop studydlg" id="stDone"><div class="dlgbox"><div class="t">APERTURE EDUCATION // ${reason === 'time' ? 'STUDY PROTOCOL COMPLETE' : 'STUDY PROTOCOL ABORTED'}</div><div class="b">
     <div class="ringbig">${reason === 'time' ? 'TIME\'S UP.' : 'YOU LEFT EARLY.'}</div>
     <div class="note">${reason === 'time' ? 'The test is over and the doors are unlocked.' : 'The lock is off. This will be noted in your file.'}</div>
@@ -426,7 +486,7 @@ async function renderStudyStats() {
   const chart = Array.from({ length: 30 }, (_, i) => { const t = now - (29 - i) * dayMs; return { t, min: Math.round((perDay.get(studyDayKey(t)) || 0) / 60000) }; });
   const maxMin = Math.max(1, ...chart.map((c) => c.min)), maxHour = Math.max(1, ...perHour);
   const peak = perHour.indexOf(Math.max(...perHour));
-  const how = (x) => (x.r === 'now' ? '<b class="now">IN PROGRESS</b>' : x.r === 'break' ? (STUDY.locked && STUDY.brk && x === sessions[0] ? '<b class="now">ON A BREAK</b>' : 'ENDED ON A BREAK') : x.r === 'early' ? '<b class="bad">ENDED EARLY</b>' : x.r === 'closed' ? '<b class="bad">APP CLOSED</b>' : x.r === 'paused' ? 'PAUSED' : 'FINISHED');
+  const how = (x) => (x.r === 'now' ? '<b class="now">IN PROGRESS</b>' : x.r === 'break' ? (STUDY.locked && STUDY.brk && x === sessions[0] ? '<b class="now">ON A BREAK</b>' : 'ENDED ON A BREAK') : x.r === 'early' ? '<b class="bad">ENDED EARLY</b>' : x.r === 'closed' ? '<b class="bad">APP CLOSED</b>' : x.r === 'paused' ? 'PAUSED' : x.r === 'test' ? 'TEST HANDED IN' : 'FINISHED');
   body.innerHTML = `
     <div class="tiles">
       <div class="tile2"><span>TODAY</span><b>${studyDur(today)}</b><small>${streak ? `${plural(streak, 'DAY').toUpperCase()} IN A ROW` : 'NO STREAK YET'}</small></div>
@@ -439,7 +499,7 @@ async function renderStudyStats() {
     <div class="rep-charts">
       <div class="rep-box"><div class="ch">RECENT SESSIONS</div><div class="stlog">${sessions.slice(0, 12).map((x) => `<div class="sl">
         <span class="d">${fmtDay(x.s)}</span><span class="t">${hhmm(x.s)}–${hhmm(x.e)}</span><span class="m">${studyDur(x.ms)}</span>
-        <span class="h">${x.st ? '<b class="st">STRICT</b> ' : ''}${how(x)}${x.brk > 30000 ? ` <i>// ${studyDur(x.brk)} OF BREAKS</i>` : ''}${x.p && x.r !== 'now' && x.r !== 'break' && Math.abs(x.p - x.e) > 60000 && x.r !== 'time' ? ` <i>// PLANNED ${hhmm(x.p)}</i>` : ''}</span></div>`).join('')}</div></div>
+        <span class="h">${x.st ? '<b class="st">STRICT</b> ' : ''}${how(x)}${x.brk > 30000 ? ` <i>// ${studyDur(x.brk)} OF BREAKS</i>` : ''}${x.p && x.r !== 'now' && x.r !== 'break' && Math.abs(x.p - x.e) > 60000 && x.r !== 'time' && x.r !== 'test' ? ` <i>// PLANNED ${hhmm(x.p)}</i>` : ''}</span></div>`).join('')}</div></div>
       <div class="rep-box"><div class="ch">WHEN YOU STUDY${perHour.some(Boolean) ? ` // MOSTLY AROUND ${dayHour(peak)}` : ''}</div>
         <div class="hours">${perHour.map((ms, h) => `<i style="height:${Math.max(ms ? 4 : 0, (ms / maxHour) * 100)}%" class="${h === peak && ms ? 'hi' : ''}" title="${dayHour(h)}: ${Math.round(ms / 60000)} min"></i>`).join('')}</div>
         <div class="hlab">${dayAxis()}</div></div>
@@ -462,8 +522,8 @@ async function initStudy() {
   });
   // (a strict session has no breaks to wait for)
   window.aperture.onNote?.((n) => toast({
-    link: `> LINKS STAY CLOSED UNTIL THE TEST IS OVER${STUDY.strict ? '' : ' (OR YOU TAKE A BREAK)'}.`,
-    folder: `> FOLDERS STAY CLOSED UNTIL THE TEST IS OVER${STUDY.strict ? '' : ' (OR YOU TAKE A BREAK)'}.`,
+    link: `> LINKS STAY CLOSED UNTIL THE TEST IS OVER${STUDY.strict || STUDY.test ? '' : ' (OR YOU TAKE A BREAK)'}.`,
+    folder: `> FOLDERS STAY CLOSED UNTIL THE TEST IS OVER${STUDY.strict || STUDY.test ? '' : ' (OR YOU TAKE A BREAK)'}.`,
     close: '> STILL ON A BREAK. THE APP STAYS OPEN SO IT CAN LOCK AGAIN AFTER.',
   }[n]));
   const s = await window.aperture.study('state').catch(() => null);

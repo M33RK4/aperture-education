@@ -133,6 +133,12 @@ async function p1Show() {
   $$('[data-p1lang]').forEach((b) => b.classList.toggle('on', b.dataset.p1lang === p1Lang()));
   // while a test is going on, its page is all there is here
   const exam = EX.data && (exOn() || P1.page === 'exam'), lesson = !exam && P1.page === 'lesson' && P1.lesson;
+  // the test screens get the whole window, like the compiler (MENU brings the side menu back)
+  if (view === 'course') {
+    if (!exam) vsMenu(false);
+    document.documentElement.classList.toggle('wide', !!exam);
+    barAuto(!!exam); // and the player bar tucks itself away (app.js)
+  }
   $('#p1Map').hidden = !!(lesson || exam);
   $('#p1Page').hidden = !(lesson || exam);
   $('#p1Up').hidden = true;
@@ -156,9 +162,9 @@ function p1MapHead(id) {
   const d = P1.data, done = p1Done(), test = id === 'TEST';
   const t = test ? null : d.tracks.find((x) => x.id === id) || d.tracks[0];
   const count = (tr) => { const ls = d.lessons.filter((l) => l.track === tr.id); return [ls.filter((l) => done[l.id]).length, ls.length]; };
-  const [n, all] = t ? count(t) : [exReady().n, exReady().all];
+  const [n, all] = t ? count(t) : [exPassed(), EX.data?.tracks.length || 1];
   p1Head(`${test ? exMapHead() : `<div class="p1hl"><div class="sm">${p1W('course')} <i>›</i> ${p1W('track')} ${esc(t.exam)} <i>›</i> ${p1Pts(t.id)}</div><div class="big">${esc(p1T(t.name))}</div></div>`}`
-    + `<div class="p1jump">${d.tracks.map((x) => { const [a, b] = count(x); return `<button class="p1j${x === t ? ' on' : ''}${a === b ? ' done' : ''}" data-jump="${x.id}" title="${esc(p1T(x.name))}"><b>${esc(x.exam)}</b><span>${a === b ? '✓' : `${a}/${b}`}</span></button>`; }).join('')}${EX.data ? exJump(test) : ''}</div>`
+    + `<div class="p1jump">${d.tracks.map((x) => { const [a, b] = count(x); return `<button class="p1j${x === t ? ' on' : ''}${a === b ? ' done' : ''}" data-jump="${x.id}" title="${esc(p1T(x.name))}"><b>${esc(x.exam)}</b><span>${a === b ? '✓' : `${a}/${b}`}</span></button>`; }).join('')}${EX.data ? exJump() : ''}</div>`
     + `<div class="p1bar"><i style="width:${(n / all) * 100}%"></i></div>`);
 }
 

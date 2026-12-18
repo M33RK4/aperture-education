@@ -1,6 +1,6 @@
 {
   "name": "aperture-education",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Aperture Tunes customized into an education app: study tools, maths, a C++ course and the music player",
   "main": "main.js",
   "desktopName": "aperture-education.desktop",

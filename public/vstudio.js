@@ -301,20 +301,20 @@ $$('[data-goto]').forEach((b) => b.addEventListener('click', () => {
   if (to === 'course' && p1Cur()) return p1Lesson(p1Cur().id);
   showView(to);
 }));
-// the app's side menu is out of the way in here, MENU brings it back over the code until you pick something.
-// gives back whether it changed anything (Esc uses that, see app.js)
+// the app's side menu is out of the way in here (and on the test screens, course.js), MENU brings it back over the code
+// until you pick something. gives back whether it changed anything (Esc uses that, see app.js)
 function vsMenu(on) {
   const r = document.documentElement.classList;
   if (r.contains('sidemenu') === on) return false;
   r.toggle('sidemenu', on);
-  $('#vsMenu').classList.toggle('on', on);
+  $$('#vsMenu, #p1Menu').forEach((b) => b.classList.toggle('on', on));
   return true;
 }
-$('#vsMenu').addEventListener('click', (e) => {
+$$('#vsMenu, #p1Menu').forEach((b) => b.addEventListener('click', (e) => {
   e.stopPropagation();
   vsMenu(!document.documentElement.classList.contains('sidemenu'));
-});
-document.addEventListener('mousedown', (e) => { if (!e.target.closest('#side, #vsMenu, .ctx, .dlg')) vsMenu(false); });
+}));
+document.addEventListener('mousedown', (e) => { if (!e.target.closest('#side, #vsMenu, #p1Menu, .ctx, .dlg')) vsMenu(false); });
 
 // ---- the console ----
 function vsPanel(p) {

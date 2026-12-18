@@ -5,7 +5,7 @@ Everything the app can do, in detail. Just looking around? The [README](README.m
 - **[Installing](#installing)**: [On Windows](#on-windows), [On Linux](#on-linux), [On a Mac](#on-a-mac), [What's different on Linux and Mac](#whats-different-on-linux-and-mac)
 - **[Studying](#studying)**: [The locked study mode](#the-locked-study-mode), [Calculator](#calculator), [Graph](#graph), [Workspace](#workspace), [Timers](#timers), [AI](#ai)
 - **[Programming 1](#programming-1)**: [The course](#the-course), [The test simulator](#the-test-simulator), [The compiler](#the-compiler)
-- **[Options](#options)**: [Light mode](#light-mode)
+- **[Options](#options)**: [Optimization](#optimization)
 - **[The music player](#the-music-player)**: [Finding and picking songs](#finding-and-picking-songs), [Looking at tags](#looking-at-tags), [Editing tags yourself](#editing-tags-yourself), [Queue and playlists](#queue-and-playlists), [Now playing](#now-playing), [Controls](#controls), [Equalizer](#equalizer), [Statistics](#statistics)
 - **[The tagger](#the-tagger)**
 - **[Good to know](#good-to-know)**
@@ -187,10 +187,11 @@ Your code in each level saves as you type, and the app remembers which levels yo
 
 ### The test simulator
 
-Once all 30 levels are finished (or checked off), the **TEST** at the end of the path opens. It's as close to the real thing as I could get it:
+**[ START TESTING ]** at the top of the course (or the platform at the end of the path) opens the **test chambers**: six tests from real exams, open from the start, so you don't have to finish the guide first. Each chamber has a sign like the ones in Portal: its number, how many chambers you've passed, icons for what its four tasks are about and which rules it uses (hover one to see what it means), and a box in the corner that gets a check mark once you've passed it. **← →** go to the chamber before or after, in any order. Each test is as close to the real thing as I could get it:
 
-- **4 tasks** like the ones in the course, but not the same, worth 100 points together.
-- **2 hours** on the clock. It can't be paused, and it keeps going when you close the app. When the time runs out, the test finishes and gets graded by itself.
+- **4 tasks** from a real exam, worth 100 points together.
+- **2 hours** on the clock. It can't be paused, and it keeps going even if the app gets closed. When the time runs out, the test finishes and gets graded by itself.
+- **The app locks**, like a study session: full screen, no Alt+Tab, no Alt+F4, no Windows key, no closing it, and no breaks. **[ FINISH TEST ]** (or the time running out) is the way out. With **STRICT MODE** on, its rules apply as well: no Task Manager, and if the app gets closed anyway it opens straight back up. The window before the test begins says all of this, and strict mode can be switched on or off right there. A study session that was already on carries on after the test.
 - **You start from an empty file.** Every `#include` is yours to write.
 - **No help:** no hints, no solutions, no suggestions while you type. The guide, your own files and the AI tab are closed until you finish. Mistakes still get marked, like they do in Visual Studio.
 - **[ SUBMIT TASK ]** hands a task in, but you can go back and change it as often as you like until you press **[ FINISH TEST ]**. That's when it gets graded.
@@ -206,7 +207,7 @@ You earn points for each part of a task that works, so a task that's half right 
 | 85 – 94% | 9 |
 | 95 – 100% | 10 |
 
-The results show what worked and what didn't in every task, with your code and a model solution next to it. You can take it as often as you want, and all your tries stay on the list. There's one test for now, more are coming.
+The results show what worked and what didn't in every task, with your code and a model solution next to it. You can take each one as often as you want, and all your tries stay on the list.
 
 ### The compiler
 
@@ -231,24 +232,24 @@ The very first build takes a few seconds longer while it gets set up.
 
 Everything's under **⚙ OPTIONS** at the bottom of the side menu, sorted into seven sections. If you can't find something, type it into the search box at the top ("clock", "tray", "colour"...).
 
-- **MUSIC:** your music folders, lyrics, the automatic playlists, and the **Spotify tab**: switch it on and **SPOTIFY** shows up in the side menu, right above NOW PLAYING. Log in with your Spotify account once and listen right inside the app. It gets the whole window (Spotify has its own player bar), and **[ ☰ MENU ]** at the top brings the side menu back. The first time, the app fetches Widevine (the copy protection Spotify's music uses) from Google, which takes a few seconds. When Spotify starts playing the player here pauses, and the other way round. It keeps working in a study session and during a test. **[ LOG OUT OF SPOTIFY ]** removes everything Spotify saved on your PC.
+- **MUSIC:** your music folders, lyrics, the automatic playlists, and the **Spotify tab**: switch it on and **SPOTIFY** shows up in the side menu in place of the music player here: Now Playing, Library, Queue, Equalizer, Statistics, Playlists and the play bar are put away (and your own music stops) until you hide Spotify again. Log in with your Spotify account once and listen right inside the app. It gets the whole window (Spotify has its own player bar), and **[ ☰ MENU ]** at the top brings the side menu back. The first time, the app fetches Widevine (the copy protection Spotify's music uses) from Google, which takes a few seconds. It keeps working in a study session and during a test. **[ LOG OUT OF SPOTIFY ]** removes everything Spotify saved on your PC.
 - **SOUND:**
   - **Crossfade** fades one song into the next, anywhere from 0 to 12 seconds. Some songs are made to run straight into each other though, so you can tick **NO FADE BETWEEN SONGS OF AN ALBUM THAT PLAY IN ORDER**, or use **[ + ADD EXCEPTION ]** for any two songs that should always go straight from one to the other (like Parabol → Parabola). With crossfade off, every song goes straight into the next one with no gap at all.
   - **Same loudness** plays quiet and loud songs at about the same volume. Every song gets measured the first time it plays, and a song is never turned up so far that it would crackle.
   - **Sleep timer:** show or hide its button.
-- **LOOK:** four screen colours (amber like the old lab terminals, blue like the other portal, hot pink or purple), the logo and clock at the top glowing white like neon (or in the screen colour like before), covers in their real colours or tinted to match the screen, the Now Playing layout, and the boot screen.
-- **LIGHT MODE:** explained below.
+- **LOOK:** four screen colours (amber like the old lab terminals, blue like the other portal, hot pink or purple), the logo at the top glowing white like neon (or in the screen colour like before), covers in their real colours or tinted to match the screen, the Now Playing layout, and the boot screen.
+- **OPTIMIZATION:** explained below.
 - **WINDOW:** what happens when you close it (quit, keep playing in the tray, or switch to a **mini player** you can drag anywhere), the window buttons on the left or right, when the mouse pointer hides, whether the app checks for new versions, and **WHAT'S NEW**: after every update a window shows what changed, once, and this brings it back.
-- **ACCESSIBILITY:** **24-hour or 12-hour time** (14:05 or 2:05 PM) everywhere in the app, and a shortcut to light mode if things moving around bothers you.
+- **ACCESSIBILITY:** **24-hour or 12-hour time** (14:05 or 2:05 PM) everywhere in the app.
 - **STUDYING:** strict study mode.
 
-### Light mode
+### Optimization
 
-![What LIGHT keeps](screenshots/light.png)
+![What stays on](screenshots/light.png)
 
-Anything that moves makes your PC draw the whole screen again, and that's nearly all the work this app does. **LIGHT** looks the same, but nothing moves by itself, so it barely uses the processor and the graphics card.
+Anything that moves makes your PC draw the whole screen again, and that's nearly all the work this app does. **SCREEN EFFECTS** is either **FULL**, where everything moves, or **LIGHT**, which looks the same but cuts the movement, so the processor and the graphics card have far less to do.
 
-You choose what gets cut. Under **WHAT LIGHT KEEPS** there's a list of everything that moves (the rolling glow, the display of dots, the turning logo, the record and the cassette, the oscilloscope, blinking, sliding, typed titles, the start-up animation and Wrapped). Tick what you want to keep, everything without a tick stands still. The bars next to them show how much work each one is, and **[ CUT EVERYTHING ]** and **[ KEEP EVERYTHING ]** do it in one go.
+You choose what LIGHT cuts. Under **WHAT STAYS ON** there's a list of everything that moves (the rolling glow, the display of dots, the turning logo, the record and the cassette, the oscilloscope, blinking, sliding, typed titles, the start-up animation and Wrapped). Tick what you want to keep, everything without a tick stands still. The small bar next to each one shows how much work it is for your PC (up to three blocks), and the big bar above the list, **STRESS TAKEN OFF YOUR PC**, adds up the blocks of everything you've cut. **[ CUT EVERYTHING ]** and **[ KEEP EVERYTHING ]** do it in one go.
 
 While the app is in the tray or minimised it doesn't draw anything, in any mode.
 

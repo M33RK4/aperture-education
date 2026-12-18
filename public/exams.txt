@@ -1,6 +1,8 @@
 # TRACK T1
-name.bs: Test 1
-name.en: Test 1
+name.bs: Testna komora 01
+name.en: Test Chamber 01
+icons: digits dice sigma jersey
+rules: game rec nobr mem
 
 # LESSON T1Z1
 title.bs: Brojevi sa cifrom 4
@@ -531,6 +533,2702 @@ int main()
 
     Igrac* najbolji = getNajboljiIgrac(niz, n);
     cout << "Najbolji igrac: " << najbolji->imeIgraca << " (" << ukupnoGolova(najbolji) << ")" << endl;
+
+    for (int i = 0; i < n; i++)
+        (niz + i)->dealokacija();
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# TRACK T2
+name.bs: Testna komora 02
+name.en: Test Chamber 02
+icons: digits dice bars tv
+rules: game rec nobr mem
+
+# LESSON T2Z1
+title.bs: Prve cifre i njihov prosjek
+title.en: First digits and their average
+--- task.bs
+**Zadatak 1 (15 bodova).** Napišite program koji generiše nasumične brojeve od 1 do 9999 (i 1 i 9999 se mogu pojaviti) i svaki od njih ispiše. **Za generisanje brojeva obavezno koristiti rand() funkciju.**
+
+- Ako broj sadrži cifru 5, program se završava. Taj broj se ne računa (ni kad ima i cifru 3).
+- Ako broj sadrži cifru 3 (a nema cifru 5), ispišite "Uneseni broj se ne racuna." i nastavite dalje.
+- Inače ispišite prvu cifru broja i uračunajte je u prosjek.
+
+Na kraju ispišite prosjek (decimalni broj) svih uračunatih prvih cifara. Ako nijedan broj nije uračunat, prosjek je 0.
+
+Output aplikacije:
+
+```out
+Generisani broj: 1247
+Prva cifra broja je: 1
+Generisani broj: 8
+Prva cifra broja je: 8
+Generisani broj: 8801
+Prva cifra broja je: 8
+Generisani broj: 1234
+Uneseni broj se ne racuna.
+Generisani broj: 4
+Prva cifra broja je: 4
+Generisani broj: 1509
+==============================
+Ukupni prosjek svih prvih cifri je: 5.25
+```
+--- task.en
+**Task 1 (15 points).** Write a program that makes random numbers from 1 to 9999 (both 1 and 9999 can come up) and prints each of them. **The numbers must be made with the rand() function.**
+
+- If a number contains the digit 5, the program ends. That number isn't counted (not even when it also has a 3).
+- If a number contains the digit 3 (and no 5), print "Uneseni broj se ne racuna." and go on.
+- Otherwise print the number's first digit and count it in the average.
+
+At the end print the average (a decimal number) of all the first digits that were counted. If no number was counted, the average is 0.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Generisani broj: 1247
+Prva cifra broja je: 1
+Generisani broj: 8
+Prva cifra broja je: 8
+Generisani broj: 8801
+Prva cifra broja je: 8
+Generisani broj: 1234
+Uneseni broj se ne racuna.
+Generisani broj: 4
+Prva cifra broja je: 4
+Generisani broj: 1509
+==============================
+Ukupni prosjek svih prvih cifri je: 5.25
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+bool imaCifru(int broj, int cifra)
+{
+    while (broj > 0) {
+        if (broj % 10 == cifra)
+            return true;
+        broj /= 10;
+    }
+    return false;
+}
+
+int prvaCifra(int broj)
+{
+    while (broj >= 10)
+        broj /= 10;
+    return broj;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int suma = 0, brojac = 0;
+
+    while (true) {
+        int broj = rand() % 9999 + 1;
+        cout << "Generisani broj: " << broj << endl;
+        if (imaCifru(broj, 5))
+            break;
+        if (imaCifru(broj, 3)) {
+            cout << "Uneseni broj se ne racuna." << endl;
+            continue;
+        }
+        int prva = prvaCifra(broj);
+        cout << "Prva cifra broja je: " << prva << endl;
+        suma += prva;
+        brojac++;
+    }
+
+    float prosjek = 0;
+    if (brojac > 0)
+        prosjek = (float)suma / brojac;
+    cout << "==============================" << endl;
+    cout << "Ukupni prosjek svih prvih cifri je: " << prosjek << endl;
+    return 0;
+}
+
+# LESSON T2Z2
+title.bs: Kockica do 30
+title.en: Dice up to 30
+--- task.bs
+**Zadatak 2 (20 bodova).** Napišite igru sa kockicom. Igrač počinje sa 0 bodova. U svakom krugu program pita "Unesite y ako zelite igrati ili n ako ne zelite!":
+
+- **y**: baca se kockica (**rand() % 6 + 1**). Ispišite šta je palo, dodajte to na rezultat i ispišite novi rezultat.
+- **n**: igra se završava. Ako je rezultat od 28 do 30 (i 28 i 30), igrač je pobijedio, a ako je manji od 28, izgubio je.
+- Sve ostalo je pogrešan znak: ispišite "Ups, unijeli ste pogresni znak!" i pitajte ponovo (kockica se tada ne baca).
+
+Igra se završava i sama, odmah poslije bacanja:
+
+- ako tri puta zaredom padne 6, igrač je pobijedio, a ako tri puta zaredom padne 1, izgubio je (bez obzira na rezultat),
+- ako rezultat pređe 30, igrač je izgubio.
+
+Na kraju ispišite "Pobijedili ste!" ili "Izgubili ste!" i konačni rezultat.
+
+Output aplikacije:
+
+```out
+Unesite y ako zelite igrati ili n ako ne zelite!
+y
+Kocka je bacena... Kockica je pala na: 6
+Vas novi rezultat je: 6
+Unesite y ako zelite igrati ili n ako ne zelite!
+x
+Ups, unijeli ste pogresni znak!
+Unesite y ako zelite igrati ili n ako ne zelite!
+y
+Kocka je bacena... Kockica je pala na: 5
+Vas novi rezultat je: 11
+...
+Unesite y ako zelite igrati ili n ako ne zelite!
+n
+Pobijedili ste!
+Vas konacni rezultat je: 28
+```
+--- task.en
+**Task 2 (20 points).** Write a dice game. The player starts with 0 points. Every round the program asks "Unesite y ako zelite igrati ili n ako ne zelite!":
+
+- **y**: the dice is rolled (**rand() % 6 + 1**). Print what came up, add it to the score and print the new score.
+- **n**: the game ends. If the score is from 28 to 30 (both 28 and 30), the player won, and if it's under 28, they lost.
+- Anything else is a wrong key: print "Ups, unijeli ste pogresni znak!" and ask again (the dice isn't rolled then).
+
+The game also ends by itself, right after a roll:
+
+- if a 6 comes up three times in a row the player won, and if a 1 comes up three times in a row they lost (whatever the score),
+- if the score goes over 30, the player lost.
+
+At the end print "Pobijedili ste!" or "Izgubili ste!" and the final score.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Unesite y ako zelite igrati ili n ako ne zelite!
+y
+Kocka je bacena... Kockica je pala na: 6
+Vas novi rezultat je: 6
+Unesite y ako zelite igrati ili n ako ne zelite!
+x
+Ups, unijeli ste pogresni znak!
+Unesite y ako zelite igrati ili n ako ne zelite!
+y
+Kocka je bacena... Kockica je pala na: 5
+Vas novi rezultat je: 11
+...
+Unesite y ako zelite igrati ili n ako ne zelite!
+n
+Pobijedili ste!
+Vas konacni rezultat je: 28
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int rezultat = 0, sestice = 0, jedinice = 0;
+    bool pobjeda = false;
+    char znak;
+
+    while (true) {
+        cout << "Unesite y ako zelite igrati ili n ako ne zelite!" << endl;
+        cin >> znak;
+        if (znak == 'n') {
+            pobjeda = rezultat >= 28 && rezultat <= 30;
+            break;
+        }
+        if (znak != 'y') {
+            cout << "Ups, unijeli ste pogresni znak!" << endl;
+            continue;
+        }
+
+        int kockica = rand() % 6 + 1;
+        cout << "Kocka je bacena... Kockica je pala na: " << kockica << endl;
+        rezultat += kockica;
+        cout << "Vas novi rezultat je: " << rezultat << endl;
+
+        if (kockica == 6)
+            sestice++;
+        else
+            sestice = 0;
+        if (kockica == 1)
+            jedinice++;
+        else
+            jedinice = 0;
+
+        if (sestice == 3) {
+            pobjeda = true;
+            break;
+        }
+        if (jedinice == 3 || rezultat > 30) {
+            pobjeda = false;
+            break;
+        }
+    }
+
+    if (pobjeda)
+        cout << "Pobijedili ste!" << endl;
+    else
+        cout << "Izgubili ste!" << endl;
+    cout << "Vas konacni rezultat je: " << rezultat << endl;
+    return 0;
+}
+
+# LESSON T2Z3
+title.bs: Najmanji, najveći i prosjek rekurzijom
+title.en: Smallest, biggest and average with recursion
+--- task.bs
+**Zadatak 3 (25 bodova).** Napišite program koji od korisnika traži veličinu niza od 1 do 50 (sve dok ne unese ispravnu) i napravi dinamički niz te veličine. Niz se puni nasumičnim brojevima od -100 do 100 (**rand() % 201 - 100**).
+
+Rekurzivnim funkcijama:
+
+- napunite niz,
+- pronađite najmanji broj u nizu,
+- pronađite najveći broj u nizu,
+- izračunajte prosjek niza (decimalni broj).
+
+Ispišite elemente niza, najmanji broj, najveći broj i prosjek, pa obrišite niz.
+
+**OBAVEZNO KORISTITI REKURZIJU: PETLJE SU DOZVOLJENE SAMO U MAIN FUNKCIJI. ZABRANJENO JE KORISTITI UGLASTE ZAGRADE, OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u new i u delete[].)
+
+Output aplikacije:
+
+```out
+Unesite velicinu niza (1 do 50): 7
+Elementi niza: 8 -5 99 3 32 0 12
+Najmanji broj u nizu je: -5
+Najveci broj u nizu je: 99
+Prosjek niza je: 21.2857
+```
+--- task.en
+**Task 3 (25 points).** Write a program that asks the user for the size of an array, from 1 to 50 (until they enter a right one), and makes a dynamic array of that size. The array gets filled with random numbers from -100 to 100 (**rand() % 201 - 100**).
+
+With recursive functions:
+
+- fill the array,
+- find the smallest number in it,
+- find the biggest number in it,
+- work out the average of the array (a decimal number).
+
+Print the elements, the smallest number, the biggest number and the average, then delete the array.
+
+**RECURSION IS A MUST: LOOPS ARE ONLY ALLOWED IN THE MAIN FUNCTION. SQUARE BRACKETS ARE FORBIDDEN, USE POINTER ARITHMETIC.** (Square brackets are only allowed in new and in delete[].)
+
+The output (keep it in Bosnian):
+
+```out
+Unesite velicinu niza (1 do 50): 7
+Elementi niza: 8 -5 99 3 32 0 12
+Najmanji broj u nizu je: -5
+Najveci broj u nizu je: 99
+Prosjek niza je: 21.2857
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+void napuni(int* niz, int vel)
+{
+    if (vel == 0)
+        return;
+    *niz = rand() % 201 - 100;
+    napuni(niz + 1, vel - 1);
+}
+
+void ispisi(int* niz, int vel)
+{
+    if (vel == 0)
+        return;
+    cout << *niz << " ";
+    ispisi(niz + 1, vel - 1);
+}
+
+int najmanji(int* niz, int vel)
+{
+    if (vel == 1)
+        return *niz;
+    int ostali = najmanji(niz + 1, vel - 1);
+    return *niz < ostali ? *niz : ostali;
+}
+
+int najveci(int* niz, int vel)
+{
+    if (vel == 1)
+        return *niz;
+    int ostali = najveci(niz + 1, vel - 1);
+    return *niz > ostali ? *niz : ostali;
+}
+
+int suma(int* niz, int vel)
+{
+    if (vel == 0)
+        return 0;
+    return *niz + suma(niz + 1, vel - 1);
+}
+
+int main()
+{
+    srand(time(NULL));
+    int vel;
+    do {
+        cout << "Unesite velicinu niza (1 do 50): ";
+        cin >> vel;
+    } while (vel < 1 || vel > 50);
+
+    int* niz = new int[vel];
+    napuni(niz, vel);
+
+    cout << "Elementi niza: ";
+    ispisi(niz, vel);
+    cout << endl;
+    cout << "Najmanji broj u nizu je: " << najmanji(niz, vel) << endl;
+    cout << "Najveci broj u nizu je: " << najveci(niz, vel) << endl;
+    cout << "Prosjek niza je: " << (float)suma(niz, vel) / vel << endl;
+
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# LESSON T2Z4
+title.bs: Struktura Serija
+title.en: The struct Serija
+--- task.bs
+**Zadatak 4 (40 bodova).** Neka je dat sljedeći prototip strukture Serija:
+
+```cpp
+struct Serija {
+    char* imeSerije = nullptr;
+    char* zanrSerije = nullptr; //dozvoliti unos samo "Crime", "Romance", "Comedy"
+    char drzavaSnimanja[40] = "";
+    int brojEpizoda = 0;
+    int brojSezona = 0;
+    int** ocjene = nullptr; // matrica brojSezona * brojEpizoda
+};
+```
+
+Strukturi dodati i implementirati funkcije članice unos, ispis, dealokacija i `float* getAveragesBySeasons()`, a po potrebi definirati i implementirati pomoćne globalne funkcije.
+
+- "getAveragesBySeasons" vraća novi dinamički niz sa prosječnom ocjenom svake sezone (jedan element za svaku sezonu).
+
+Zatim, u main funkciji dodati sljedeće stavke:
+
+- Kreiranje dinamičkog niza objekata tipa Serija, veličine koju korisnik unese
+- Poziv funkcije članice unos za sve elemente niza. Unosi se ovim redom: ime serije, žanr, država snimanja, broj epizoda, broj sezona. Ime i država mogu imati razmak. Pogrešan žanr se unosi ponovo dok ne bude ispravan. **OCJENE MORAJU BITI RANDOM U VRIJEDNOSTIMA 1 DO 10** (rand() % 10 + 1), sezona po sezona.
+- Poziv funkcije članice ispis za sve elemente niza (svi podaci i cijela matrica ocjena)
+- Za svaku seriju: dohvaćanje i ispis niza prosječnih ocjena po sezonama, pa dealokacija tog niza
+- Poziv funkcije za dealokaciju i dealokacija dinamičkog niza
+
+**ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u deklaraciji, u new i u delete[].)
+
+Kraj outputa aplikacije:
+
+```out
+Prosjecne ocjene po sezonama (Breaking Bad):
+Sezona 1: 6.33333
+Sezona 2: 5
+Prosjecne ocjene po sezonama (Friends):
+Sezona 1: 5.5
+```
+--- task.en
+**Task 4 (40 points).** Here's the prototype of the struct Serija:
+
+```cpp
+struct Serija {
+    char* imeSerije = nullptr;
+    char* zanrSerije = nullptr; //dozvoliti unos samo "Crime", "Romance", "Comedy"
+    char drzavaSnimanja[40] = "";
+    int brojEpizoda = 0;
+    int brojSezona = 0;
+    int** ocjene = nullptr; // matrica brojSezona * brojEpizoda
+};
+```
+
+Add and write the member functions unos, ispis, dealokacija and `float* getAveragesBySeasons()`, and any global helper functions you need.
+
+- "getAveragesBySeasons" gives back a new dynamic array with the average rating of every season (one element for each season).
+
+Then in main:
+
+- Make a dynamic array of Serija objects, of a size the user enters
+- Call unos for every element. The order is: name, genre, country, number of episodes, number of seasons. The name and the country can have a space in them. A wrong genre gets entered again until it's right. **THE RATINGS HAVE TO BE RANDOM, FROM 1 TO 10** (rand() % 10 + 1), season by season.
+- Call ispis for every element (all the data and the whole ratings matrix)
+- For every series: get and print its array of average ratings by season, then delete that array
+- Call the dealocation function and delete the dynamic array
+
+**SQUARE BRACKETS ARE FORBIDDEN. USE POINTER ARITHMETIC.** (Square brackets are only allowed in a declaration, in new and in delete[].)
+
+The end of the output (keep it in Bosnian):
+
+```out
+Prosjecne ocjene po sezonama (Breaking Bad):
+Sezona 1: 6.33333
+Sezona 2: 5
+Prosjecne ocjene po sezonama (Friends):
+Sezona 1: 5.5
+```
+--- solution
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+const char* ZANROVI[3] = { "Crime", "Romance", "Comedy" };
+
+struct Serija {
+    char* imeSerije = nullptr;
+    char* zanrSerije = nullptr; //dozvoliti unos samo "Crime", "Romance", "Comedy"
+    char drzavaSnimanja[40] = "";
+    int brojEpizoda = 0;
+    int brojSezona = 0;
+    int** ocjene = nullptr; // matrica brojSezona * brojEpizoda
+
+    void unos();
+    void ispis();
+    float* getAveragesBySeasons();
+    void dealokacija();
+};
+
+// pomoćne globalne funkcije
+char* kopiraj(const char* tekst)
+{
+    int vel = strlen(tekst) + 1;
+    char* novi = new char[vel];
+    strcpy_s(novi, vel, tekst);
+    return novi;
+}
+
+bool dozvoljenZanr(const char* zanr)
+{
+    for (int i = 0; i < 3; i++)
+        if (strcmp(zanr, *(ZANROVI + i)) == 0)
+            return true;
+    return false;
+}
+
+void Serija::unos()
+{
+    char temp[100];
+    cout << "Ime serije: ";
+    cin.getline(temp, 100);
+    imeSerije = kopiraj(temp);
+
+    cout << "Zanr (Crime, Romance, Comedy): ";
+    cin.getline(temp, 100);
+    while (!dozvoljenZanr(temp)) {
+        cout << "Pogresan zanr! Unesite ponovo: ";
+        cin.getline(temp, 100);
+    }
+    zanrSerije = kopiraj(temp);
+
+    cout << "Drzava snimanja: ";
+    cin.getline(drzavaSnimanja, 40);
+    cout << "Broj epizoda: ";
+    cin >> brojEpizoda;
+    cout << "Broj sezona: ";
+    cin >> brojSezona;
+    cin.ignore();
+
+    ocjene = new int*[brojSezona];
+    for (int i = 0; i < brojSezona; i++) {
+        *(ocjene + i) = new int[brojEpizoda];
+        for (int j = 0; j < brojEpizoda; j++)
+            *(*(ocjene + i) + j) = rand() % 10 + 1;
+    }
+}
+
+void Serija::ispis()
+{
+    cout << "Serija: " << imeSerije << endl;
+    cout << "Zanr: " << zanrSerije << endl;
+    cout << "Drzava snimanja: " << drzavaSnimanja << endl;
+    cout << "Broj sezona: " << brojSezona << ", broj epizoda: " << brojEpizoda << endl;
+    for (int i = 0; i < brojSezona; i++) {
+        cout << "  Sezona " << i + 1 << ":";
+        for (int j = 0; j < brojEpizoda; j++)
+            cout << " " << *(*(ocjene + i) + j);
+        cout << endl;
+    }
+}
+
+float* Serija::getAveragesBySeasons()
+{
+    float* prosjeci = new float[brojSezona];
+    for (int i = 0; i < brojSezona; i++) {
+        int suma = 0;
+        for (int j = 0; j < brojEpizoda; j++)
+            suma += *(*(ocjene + i) + j);
+        *(prosjeci + i) = (float)suma / brojEpizoda;
+    }
+    return prosjeci;
+}
+
+void Serija::dealokacija()
+{
+    delete[] imeSerije;
+    imeSerije = nullptr;
+    delete[] zanrSerije;
+    zanrSerije = nullptr;
+    for (int i = 0; i < brojSezona; i++)
+        delete[] *(ocjene + i);
+    delete[] ocjene;
+    ocjene = nullptr;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int n;
+    cout << "Unesite broj serija: ";
+    cin >> n;
+    cin.ignore();
+
+    Serija* niz = new Serija[n];
+    for (int i = 0; i < n; i++) {
+        cout << "--- Serija " << i + 1 << " ---" << endl;
+        (niz + i)->unos();
+    }
+
+    cout << endl;
+    for (int i = 0; i < n; i++)
+        (niz + i)->ispis();
+
+    cout << endl;
+    for (int i = 0; i < n; i++) {
+        float* prosjeci = (niz + i)->getAveragesBySeasons();
+        cout << "Prosjecne ocjene po sezonama (" << (niz + i)->imeSerije << "):" << endl;
+        for (int j = 0; j < (niz + i)->brojSezona; j++)
+            cout << "Sezona " << j + 1 << ": " << *(prosjeci + j) << endl;
+        delete[] prosjeci;
+        prosjeci = nullptr;
+    }
+
+    for (int i = 0; i < n; i++)
+        (niz + i)->dealokacija();
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# TRACK T3
+name.bs: Testna komora 03
+name.en: Test Chamber 03
+icons: digits target bars cap
+rules: game rec nobr mem
+
+# LESSON T3Z1
+title.bs: Prosjek cifara i zadnje cifre
+title.en: Digit averages and last digits
+--- task.bs
+**Zadatak 1 (15 bodova).** Napišite program koji generiše nasumične brojeve od 0 do 9999 (i 0 i 9999 se mogu pojaviti). **Za generisanje brojeva obavezno koristiti rand() funkciju.** Za svaki broj, ovim redom:
+
+- Ako je prva cifra broja 5, ispišite "Broj X pocinje cifrom 5. Kraj programa." i program se završava. Taj broj se ne računa.
+- Ako je prosjek cifara broja veći od 4, ispišite "Preskacemo broj: X" i nastavite dalje.
+- Inače je broj prihvaćen: ispišite "Generisani broj: X" i liniju od znakova =, a zadnja cifra broja ulazi u prosjek.
+
+Na kraju ispišite prosjek (decimalni broj) zadnjih cifara svih prihvaćenih brojeva. Ako nijedan broj nije prihvaćen, prosjek je 0.
+
+Output aplikacije:
+
+```out
+Generisani broj: 1203
+==============================
+Preskacemo broj: 9999
+Generisani broj: 4000
+==============================
+Generisani broj: 12
+==============================
+Generisani broj: 80
+==============================
+Broj 5123 pocinje cifrom 5. Kraj programa.
+Prosjek zadnjih cifara je: 1.25
+```
+--- task.en
+**Task 1 (15 points).** Write a program that makes random numbers from 0 to 9999 (both 0 and 9999 can come up). **The numbers must be made with the rand() function.** For every number, in this order:
+
+- If its first digit is 5, print "Broj X pocinje cifrom 5. Kraj programa." and the program ends. That number isn't counted.
+- If the average of its digits is over 4, print "Preskacemo broj: X" and go on.
+- Otherwise the number is taken: print "Generisani broj: X" and a line of = signs, and its last digit goes into the average.
+
+At the end print the average (a decimal number) of the last digits of all the numbers that were taken. If no number was taken, the average is 0.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Generisani broj: 1203
+==============================
+Preskacemo broj: 9999
+Generisani broj: 4000
+==============================
+Generisani broj: 12
+==============================
+Generisani broj: 80
+==============================
+Broj 5123 pocinje cifrom 5. Kraj programa.
+Prosjek zadnjih cifara je: 1.25
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int prvaCifra(int broj)
+{
+    while (broj >= 10)
+        broj /= 10;
+    return broj;
+}
+
+float prosjekCifara(int broj)
+{
+    int suma = 0, koliko = 0;
+    do {
+        suma += broj % 10;
+        koliko++;
+        broj /= 10;
+    } while (broj > 0);
+    return (float)suma / koliko;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int suma = 0, brojac = 0;
+
+    while (true) {
+        int broj = rand() % 10000;
+        if (prvaCifra(broj) == 5) {
+            cout << "Broj " << broj << " pocinje cifrom 5. Kraj programa." << endl;
+            break;
+        }
+        if (prosjekCifara(broj) > 4) {
+            cout << "Preskacemo broj: " << broj << endl;
+            continue;
+        }
+        cout << "Generisani broj: " << broj << endl;
+        cout << "==============================" << endl;
+        suma += broj % 10;
+        brojac++;
+    }
+
+    float prosjek = 0;
+    if (brojac > 0)
+        prosjek = (float)suma / brojac;
+    cout << "Prosjek zadnjih cifara je: " << prosjek << endl;
+    return 0;
+}
+
+# LESSON T3Z2
+title.bs: Pogodi broj od 1 do 50
+title.en: Guess the number from 1 to 50
+--- task.bs
+**Zadatak 2 (20 bodova).** Napišite igru pogađanja. Program zamisli nasumičan broj od 1 do 50 (**rand() % 50 + 1**), a igrač počinje sa 0 bodova. Igrač pogađa, i za svaki pokušaj dobija bodove po tome koliko je bio blizu:
+
+- razlika do 3 (i tačan broj): **3 boda**
+- razlika od 4 do 7: **2 boda**
+- razlika od 8 do 10: **1 bod**
+- razlika veća od 10: **0 bodova**
+
+Poslije svakog pokušaja ispišite koliko je dobio i "Trenutni rezultat: N bodova."
+
+- Ako pogodi tačan broj, ispišite "Pogodili ste broj!" i igra se završava.
+- Ako tri puta zaredom ne pogodi, ispišite "Tri puta zaredom niste pogodili! Igra je zavrsena."
+- Unos -1 odmah završava igru.
+- Broj manji od 1 ili veći od 50 (osim -1) nije pokušaj: ispišite "Broj mora biti od 1 do 50!" i pitajte ponovo.
+
+Na kraju ispišite "Broj osvojenih bodova: N".
+
+Output aplikacije:
+
+```out
+Pogodi broj (1 do 50), ili unesi -1 da zavrsis: 30
+Razlika je izmedju 4 i 7! Dobili ste 2 boda!
+Trenutni rezultat: 2 bodova.
+Pogodi broj (1 do 50), ili unesi -1 da zavrsis: 22
+Razlika je manja ili jednaka 3! Dobili ste 3 boda!
+Trenutni rezultat: 5 bodova.
+Pogodi broj (1 do 50), ili unesi -1 da zavrsis: 40
+Razlika je veca od 10! Dobili ste 0 bodova!
+Trenutni rezultat: 5 bodova.
+Tri puta zaredom niste pogodili! Igra je zavrsena.
+Broj osvojenih bodova: 5
+```
+--- task.en
+**Task 2 (20 points).** Write a guessing game. The program picks a random number from 1 to 50 (**rand() % 50 + 1**), and the player starts with 0 points. The player guesses, and every guess earns points by how close it was:
+
+- a difference of up to 3 (and the right number): **3 points**
+- a difference from 4 to 7: **2 points**
+- a difference from 8 to 10: **1 point**
+- a difference over 10: **0 points**
+
+After every guess print what it earned and "Trenutni rezultat: N bodova."
+
+- If the guess is the right number, print "Pogodili ste broj!" and the game ends.
+- If they miss three times in a row, print "Tri puta zaredom niste pogodili! Igra je zavrsena."
+- Entering -1 ends the game straight away.
+- A number under 1 or over 50 (other than -1) isn't a guess: print "Broj mora biti od 1 do 50!" and ask again.
+
+At the end print "Broj osvojenih bodova: N".
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Pogodi broj (1 do 50), ili unesi -1 da zavrsis: 30
+Razlika je izmedju 4 i 7! Dobili ste 2 boda!
+Trenutni rezultat: 2 bodova.
+Pogodi broj (1 do 50), ili unesi -1 da zavrsis: 22
+Razlika je manja ili jednaka 3! Dobili ste 3 boda!
+Trenutni rezultat: 5 bodova.
+Pogodi broj (1 do 50), ili unesi -1 da zavrsis: 40
+Razlika je veca od 10! Dobili ste 0 bodova!
+Trenutni rezultat: 5 bodova.
+Tri puta zaredom niste pogodili! Igra je zavrsena.
+Broj osvojenih bodova: 5
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int trazeni = rand() % 50 + 1;
+    int bodovi = 0, promasaji = 0, unos;
+
+    while (true) {
+        cout << "Pogodi broj (1 do 50), ili unesi -1 da zavrsis: ";
+        cin >> unos;
+        if (unos == -1)
+            break;
+        if (unos < 1 || unos > 50) {
+            cout << "Broj mora biti od 1 do 50!" << endl;
+            continue;
+        }
+
+        int razlika = abs(unos - trazeni);
+        if (razlika <= 3) {
+            bodovi += 3;
+            cout << "Razlika je manja ili jednaka 3! Dobili ste 3 boda!" << endl;
+        }
+        else if (razlika <= 7) {
+            bodovi += 2;
+            cout << "Razlika je izmedju 4 i 7! Dobili ste 2 boda!" << endl;
+        }
+        else if (razlika <= 10) {
+            bodovi += 1;
+            cout << "Razlika je izmedju 8 i 10! Dobili ste 1 bod!" << endl;
+        }
+        else
+            cout << "Razlika je veca od 10! Dobili ste 0 bodova!" << endl;
+        cout << "Trenutni rezultat: " << bodovi << " bodova." << endl;
+
+        if (razlika == 0) {
+            cout << "Pogodili ste broj!" << endl;
+            break;
+        }
+        promasaji++;
+        if (promasaji == 3) {
+            cout << "Tri puta zaredom niste pogodili! Igra je zavrsena." << endl;
+            break;
+        }
+    }
+
+    cout << "Broj osvojenih bodova: " << bodovi << endl;
+    return 0;
+}
+
+# LESSON T3Z3
+title.bs: Najveći neparni i broj parnih rekurzijom
+title.en: The biggest odd one and the even count, with recursion
+--- task.bs
+**Zadatak 3 (25 bodova).** Napišite program koji od korisnika traži veličinu niza od 5 do 100 (sve dok ne unese ispravnu) i napravi dinamički niz te veličine. Niz se puni nasumičnim brojevima od 1 do 40 (**rand() % 40 + 1**).
+
+Rekurzivnim funkcijama:
+
+- napunite niz,
+- pronađite najveći neparni broj u nizu (ako nema neparnih, to je 0),
+- prebrojite parne brojeve u nizu.
+
+Ispišite elemente niza, najveći neparni broj i broj parnih, pa obrišite niz.
+
+**OBAVEZNO KORISTITI REKURZIJU: PETLJE SU DOZVOLJENE SAMO U MAIN FUNKCIJI. ZABRANJENO JE KORISTITI UGLASTE ZAGRADE, OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u new i u delete[].)
+
+Output aplikacije:
+
+```out
+Unesite velicinu niza (5 do 100): 10
+Elementi niza: 22 5 12 36 7 37 17 11 3 27
+Najveci neparan broj je: 37
+Broj parnih elemenata je: 3
+```
+--- task.en
+**Task 3 (25 points).** Write a program that asks the user for the size of an array, from 5 to 100 (until they enter a right one), and makes a dynamic array of that size. The array gets filled with random numbers from 1 to 40 (**rand() % 40 + 1**).
+
+With recursive functions:
+
+- fill the array,
+- find the biggest odd number in it (0 if there are no odd ones),
+- count the even numbers in it.
+
+Print the elements, the biggest odd number and how many are even, then delete the array.
+
+**RECURSION IS A MUST: LOOPS ARE ONLY ALLOWED IN THE MAIN FUNCTION. SQUARE BRACKETS ARE FORBIDDEN, USE POINTER ARITHMETIC.** (Square brackets are only allowed in new and in delete[].)
+
+The output (keep it in Bosnian):
+
+```out
+Unesite velicinu niza (5 do 100): 10
+Elementi niza: 22 5 12 36 7 37 17 11 3 27
+Najveci neparan broj je: 37
+Broj parnih elemenata je: 3
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+void napuni(int* niz, int vel)
+{
+    if (vel == 0)
+        return;
+    *niz = rand() % 40 + 1;
+    napuni(niz + 1, vel - 1);
+}
+
+void ispisi(int* niz, int vel)
+{
+    if (vel == 0)
+        return;
+    cout << *niz << " ";
+    ispisi(niz + 1, vel - 1);
+}
+
+int najveciNeparan(int* niz, int vel)
+{
+    if (vel == 0)
+        return 0;
+    int ostali = najveciNeparan(niz + 1, vel - 1);
+    if (*niz % 2 != 0 && *niz > ostali)
+        return *niz;
+    return ostali;
+}
+
+int brojParnih(int* niz, int vel)
+{
+    if (vel == 0)
+        return 0;
+    return (*niz % 2 == 0 ? 1 : 0) + brojParnih(niz + 1, vel - 1);
+}
+
+int main()
+{
+    srand(time(NULL));
+    int vel;
+    do {
+        cout << "Unesite velicinu niza (5 do 100): ";
+        cin >> vel;
+    } while (vel < 5 || vel > 100);
+
+    int* niz = new int[vel];
+    napuni(niz, vel);
+
+    cout << "Elementi niza: ";
+    ispisi(niz, vel);
+    cout << endl;
+    cout << "Najveci neparan broj je: " << najveciNeparan(niz, vel) << endl;
+    cout << "Broj parnih elemenata je: " << brojParnih(niz, vel) << endl;
+
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# LESSON T3Z4
+title.bs: Struktura Student
+title.en: The struct Student
+--- task.bs
+**Zadatak 4 (40 bodova).** Neka je dat sljedeći prototip strukture Student:
+
+```cpp
+struct Student {
+    char* imeStudenta = nullptr;
+    char* prezimeStudenta = nullptr;
+    int brojIndeksa = 0;
+    char skola[40] = "";
+    int brojSemestara = 0;
+    int brojUplata = 0;
+    int** uplate = nullptr; // matrica brojSemestara * brojUplata
+};
+```
+
+Strukturi dodati i implementirati funkcije članice unos, ispis, dealokacija i `float* izracunajProsjekPoSemestrima()`, a po potrebi definirati i implementirati pomoćne globalne funkcije.
+
+- U funkciji unos se sve unosi sa tastature, ovim redom: ime, prezime, broj indeksa, škola (može imati razmak), broj semestara, broj uplata. **UPLATE SE NE UNOSE: MORAJU BITI RANDOM U VRIJEDNOSTIMA 100 DO 1000** (rand() % 901 + 100), semestar po semestar.
+- "izracunajProsjekPoSemestrima" vraća novi dinamički niz sa prosjekom uplata za svaki semestar.
+
+Zatim, u main funkciji dodati sljedeće stavke:
+
+- Kreiranje **jednog** dinamičkog objekta tipa Student (new Student)
+- Poziv funkcija unos i ispis (ispis ispisuje sve podatke i cijelu matricu uplata)
+- Dohvaćanje i ispis niza prosjeka po semestrima, pa dealokacija tog niza
+- Poziv funkcije za dealokaciju i brisanje objekta
+
+**ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u deklaraciji, u new i u delete[].)
+
+Kraj outputa aplikacije:
+
+```out
+Prosjek uplata po semestrima:
+Semestar 1: 489.667
+Semestar 2: 533.333
+```
+--- task.en
+**Task 4 (40 points).** Here's the prototype of the struct Student:
+
+```cpp
+struct Student {
+    char* imeStudenta = nullptr;
+    char* prezimeStudenta = nullptr;
+    int brojIndeksa = 0;
+    char skola[40] = "";
+    int brojSemestara = 0;
+    int brojUplata = 0;
+    int** uplate = nullptr; // matrica brojSemestara * brojUplata
+};
+```
+
+Add and write the member functions unos, ispis, dealokacija and `float* izracunajProsjekPoSemestrima()`, and any global helper functions you need.
+
+- In unos everything comes from the keyboard, in this order: first name, last name, index number, school (it can have a space), number of semesters, number of payments. **THE PAYMENTS AREN'T ENTERED: THEY HAVE TO BE RANDOM, FROM 100 TO 1000** (rand() % 901 + 100), semester by semester.
+- "izracunajProsjekPoSemestrima" gives back a new dynamic array with the average payment of every semester.
+
+Then in main:
+
+- Make **one** dynamic Student object (new Student)
+- Call unos and ispis (ispis prints all the data and the whole payments matrix)
+- Get and print the array of averages by semester, then delete that array
+- Call the dealocation function and delete the object
+
+**SQUARE BRACKETS ARE FORBIDDEN. USE POINTER ARITHMETIC.** (Square brackets are only allowed in a declaration, in new and in delete[].)
+
+The end of the output (keep it in Bosnian):
+
+```out
+Prosjek uplata po semestrima:
+Semestar 1: 489.667
+Semestar 2: 533.333
+```
+--- solution
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+struct Student {
+    char* imeStudenta = nullptr;
+    char* prezimeStudenta = nullptr;
+    int brojIndeksa = 0;
+    char skola[40] = "";
+    int brojSemestara = 0;
+    int brojUplata = 0;
+    int** uplate = nullptr; // matrica brojSemestara * brojUplata
+
+    void unos();
+    void ispis();
+    float* izracunajProsjekPoSemestrima();
+    void dealokacija();
+};
+
+// pomoćna globalna funkcija
+char* kopiraj(const char* tekst)
+{
+    int vel = strlen(tekst) + 1;
+    char* novi = new char[vel];
+    strcpy_s(novi, vel, tekst);
+    return novi;
+}
+
+void Student::unos()
+{
+    char temp[100];
+    cout << "Ime: ";
+    cin.getline(temp, 100);
+    imeStudenta = kopiraj(temp);
+    cout << "Prezime: ";
+    cin.getline(temp, 100);
+    prezimeStudenta = kopiraj(temp);
+    cout << "Broj indeksa: ";
+    cin >> brojIndeksa;
+    cin.ignore();
+    cout << "Skola: ";
+    cin.getline(skola, 40);
+    cout << "Broj semestara: ";
+    cin >> brojSemestara;
+    cout << "Broj uplata po semestru: ";
+    cin >> brojUplata;
+
+    uplate = new int*[brojSemestara];
+    for (int i = 0; i < brojSemestara; i++) {
+        *(uplate + i) = new int[brojUplata];
+        for (int j = 0; j < brojUplata; j++)
+            *(*(uplate + i) + j) = rand() % 901 + 100;
+    }
+}
+
+void Student::ispis()
+{
+    cout << "Student: " << imeStudenta << " " << prezimeStudenta << endl;
+    cout << "Broj indeksa: " << brojIndeksa << endl;
+    cout << "Skola: " << skola << endl;
+    cout << "Uplate:" << endl;
+    for (int i = 0; i < brojSemestara; i++) {
+        cout << "  Semestar " << i + 1 << ":";
+        for (int j = 0; j < brojUplata; j++)
+            cout << " " << *(*(uplate + i) + j);
+        cout << endl;
+    }
+}
+
+float* Student::izracunajProsjekPoSemestrima()
+{
+    float* prosjeci = new float[brojSemestara];
+    for (int i = 0; i < brojSemestara; i++) {
+        int suma = 0;
+        for (int j = 0; j < brojUplata; j++)
+            suma += *(*(uplate + i) + j);
+        *(prosjeci + i) = (float)suma / brojUplata;
+    }
+    return prosjeci;
+}
+
+void Student::dealokacija()
+{
+    delete[] imeStudenta;
+    imeStudenta = nullptr;
+    delete[] prezimeStudenta;
+    prezimeStudenta = nullptr;
+    for (int i = 0; i < brojSemestara; i++)
+        delete[] *(uplate + i);
+    delete[] uplate;
+    uplate = nullptr;
+}
+
+int main()
+{
+    srand(time(NULL));
+    Student* student = new Student;
+    student->unos();
+
+    cout << endl;
+    student->ispis();
+
+    float* prosjeci = student->izracunajProsjekPoSemestrima();
+    cout << endl << "Prosjek uplata po semestrima:" << endl;
+    for (int i = 0; i < student->brojSemestara; i++)
+        cout << "Semestar " << i + 1 << ": " << *(prosjeci + i) << endl;
+    delete[] prosjeci;
+    prosjeci = nullptr;
+
+    student->dealokacija();
+    delete student;
+    student = nullptr;
+    return 0;
+}
+
+# TRACK T4
+name.bs: Testna komora 04
+name.en: Test Chamber 04
+icons: dice2 grid prime clapper
+rules: rec nobr mem
+
+# LESSON T4Z1
+title.bs: Dvije trojke u šest kockica
+title.en: Two triples in six dice
+--- task.bs
+**Zadatak 1 (15 bodova).** Napišite program koji baca šest kockica odjednom (svaka je **rand() % 6 + 1**) i ispiše svako bacanje. Program baca sve dok u jednom bacanju **dva različita broja ne padnu tačno po tri puta** (npr. 4 1 4 1 4 1). Bacanje 2 2 2 2 5 5 ili šest istih brojeva se ne računa.
+
+Na kraju ispišite koliko je ukupno bilo bacanja i dobitnu kombinaciju.
+
+Output aplikacije:
+
+```out
+Bacanje 1: 1 2 3 4 5 6
+Bacanje 2: 2 2 2 2 5 5
+Bacanje 3: 3 3 3 6 6 1
+Bacanje 4: 4 1 4 1 4 1
+Ukupan broj bacanja je 4, a dobitna kombinacija je: 4 1 4 1 4 1
+```
+--- task.en
+**Task 1 (15 points).** Write a program that throws six dice at once (each one is **rand() % 6 + 1**) and prints every throw. It keeps throwing until in one throw **two different numbers come up exactly three times each** (e.g. 4 1 4 1 4 1). A throw of 2 2 2 2 5 5, or six of the same, doesn't count.
+
+At the end print how many throws there were and the winning combination.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Bacanje 1: 1 2 3 4 5 6
+Bacanje 2: 2 2 2 2 5 5
+Bacanje 3: 3 3 3 6 6 1
+Bacanje 4: 4 1 4 1 4 1
+Ukupan broj bacanja je 4, a dobitna kombinacija je: 4 1 4 1 4 1
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// koliko se puta broj pojavio u bacanju
+int koliko(int* kocke, int broj)
+{
+    int n = 0;
+    for (int i = 0; i < 6; i++)
+        if (*(kocke + i) == broj)
+            n++;
+    return n;
+}
+
+bool dobitna(int* kocke)
+{
+    int trojke = 0;
+    for (int broj = 1; broj <= 6; broj++)
+        if (koliko(kocke, broj) == 3)
+            trojke++;
+    return trojke == 2;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int kocke[6];
+    int bacanja = 0;
+
+    do {
+        bacanja++;
+        cout << "Bacanje " << bacanja << ":";
+        for (int i = 0; i < 6; i++) {
+            *(kocke + i) = rand() % 6 + 1;
+            cout << " " << *(kocke + i);
+        }
+        cout << endl;
+    } while (!dobitna(kocke));
+
+    cout << "Ukupan broj bacanja je " << bacanja << ", a dobitna kombinacija je:";
+    for (int i = 0; i < 6; i++)
+        cout << " " << *(kocke + i);
+    cout << endl;
+    return 0;
+}
+
+# LESSON T4Z2
+title.bs: Najveći po kolonama i druga matrica
+title.en: Column maximums and a second matrix
+--- task.bs
+**Zadatak 2 (20 bodova).** Napišite program koji od korisnika traži broj redova i broj kolona matrice (oba bar 1, i pita ponovo dok ne budu ispravni) i napravi dinamičku matricu te veličine, napunjenu nasumičnim brojevima od 0 do 9 (**rand() % 10**).
+
+- Ispišite matricu.
+- Pronađite najveći broj u svakoj koloni i ispišite te brojeve.
+- Napravite drugu dinamičku matricu iste veličine u kojoj je svaka kolona popunjena najvećim brojem te kolone iz prve matrice, i ispišite je.
+- Ispišite prosjek (decimalni broj) druge matrice.
+
+Na kraju obrišite sve što je napravljeno sa new.
+
+Output aplikacije:
+
+```out
+Unesite broj redova: 2
+Unesite broj kolona: 3
+Prva matrica:
+3 7 1
+9 2 4
+Najvece vrijednosti po kolonama: 9 7 4
+Druga matrica:
+9 7 4
+9 7 4
+Prosjek druge matrice je: 6.66667
+```
+--- task.en
+**Task 2 (20 points).** Write a program that asks the user for the number of rows and columns of a matrix (both at least 1, asking again until they're right) and makes a dynamic matrix of that size, filled with random numbers from 0 to 9 (**rand() % 10**).
+
+- Print the matrix.
+- Find the biggest number in every column and print those numbers.
+- Make a second dynamic matrix of the same size where every column is filled with that column's biggest number from the first matrix, and print it.
+- Print the average (a decimal number) of the second matrix.
+
+At the end delete everything that was made with new.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Unesite broj redova: 2
+Unesite broj kolona: 3
+Prva matrica:
+3 7 1
+9 2 4
+Najvece vrijednosti po kolonama: 9 7 4
+Druga matrica:
+9 7 4
+9 7 4
+Prosjek druge matrice je: 6.66667
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int** napravi(int redovi, int kolone)
+{
+    int** m = new int*[redovi];
+    for (int i = 0; i < redovi; i++)
+        *(m + i) = new int[kolone];
+    return m;
+}
+
+void ispisi(int** m, int redovi, int kolone)
+{
+    for (int i = 0; i < redovi; i++) {
+        for (int j = 0; j < kolone; j++)
+            cout << *(*(m + i) + j) << " ";
+        cout << endl;
+    }
+}
+
+void obrisi(int** m, int redovi)
+{
+    for (int i = 0; i < redovi; i++)
+        delete[] *(m + i);
+    delete[] m;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int redovi, kolone;
+    do {
+        cout << "Unesite broj redova: ";
+        cin >> redovi;
+        cout << "Unesite broj kolona: ";
+        cin >> kolone;
+    } while (redovi < 1 || kolone < 1);
+
+    int** prva = napravi(redovi, kolone);
+    for (int i = 0; i < redovi; i++)
+        for (int j = 0; j < kolone; j++)
+            *(*(prva + i) + j) = rand() % 10;
+    cout << "Prva matrica:" << endl;
+    ispisi(prva, redovi, kolone);
+
+    int* najvece = new int[kolone];
+    for (int j = 0; j < kolone; j++) {
+        *(najvece + j) = *(*prva + j);
+        for (int i = 1; i < redovi; i++)
+            if (*(*(prva + i) + j) > *(najvece + j))
+                *(najvece + j) = *(*(prva + i) + j);
+    }
+    cout << "Najvece vrijednosti po kolonama:";
+    for (int j = 0; j < kolone; j++)
+        cout << " " << *(najvece + j);
+    cout << endl;
+
+    int** druga = napravi(redovi, kolone);
+    int suma = 0;
+    for (int i = 0; i < redovi; i++)
+        for (int j = 0; j < kolone; j++) {
+            *(*(druga + i) + j) = *(najvece + j);
+            suma += *(najvece + j);
+        }
+    cout << "Druga matrica:" << endl;
+    ispisi(druga, redovi, kolone);
+    cout << "Prosjek druge matrice je: " << (float)suma / (redovi * kolone) << endl;
+
+    delete[] najvece;
+    obrisi(prva, redovi);
+    obrisi(druga, redovi);
+    return 0;
+}
+
+# LESSON T4Z3
+title.bs: Najmanji i najveći prost broj rekurzijom
+title.en: The smallest and biggest prime, with recursion
+--- task.bs
+**Zadatak 3 (25 bodova).** Napišite program koji od korisnika traži veličinu niza (bar 1, sve dok ne unese ispravnu) i napravi dinamički niz te veličine. Elemente niza unosi korisnik.
+
+Rekurzivnim funkcijama:
+
+- unesite elemente niza,
+- ispišite niz,
+- pronađite najmanji prost broj u nizu,
+- pronađite najveći prost broj u nizu.
+
+Ako u nizu nema nijednog prostog broja, umjesto najmanjeg i najvećeg ispišite "U nizu nema prostih brojeva." Na kraju obrišite niz.
+
+**OBAVEZNO KORISTITI REKURZIJU: PETLJE SU DOZVOLJENE SAMO U MAIN FUNKCIJI I U FUNKCIJI KOJA PROVJERAVA DA LI JE JEDAN BROJ PROST. ZABRANJENO JE KORISTITI UGLASTE ZAGRADE, OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u new i u delete[].)
+
+Output aplikacije:
+
+```out
+Unesite velicinu niza: 6
+Unesite elemente niza: 4 7 -3 13 2 9
+Elementi niza: 4 7 -3 13 2 9
+Najmanji prost broj je: 2
+Najveci prost broj je: 13
+```
+--- task.en
+**Task 3 (25 points).** Write a program that asks the user for the size of an array (at least 1, until they enter a right one) and makes a dynamic array of that size. The user types in the elements.
+
+With recursive functions:
+
+- enter the elements,
+- print the array,
+- find the smallest prime number in it,
+- find the biggest prime number in it.
+
+If there's no prime number in the array at all, print "U nizu nema prostih brojeva." instead of the smallest and the biggest. At the end delete the array.
+
+**RECURSION IS A MUST: LOOPS ARE ONLY ALLOWED IN THE MAIN FUNCTION AND IN THE FUNCTION THAT CHECKS WHETHER ONE NUMBER IS PRIME. SQUARE BRACKETS ARE FORBIDDEN, USE POINTER ARITHMETIC.** (Square brackets are only allowed in new and in delete[].)
+
+The output (keep it in Bosnian):
+
+```out
+Unesite velicinu niza: 6
+Unesite elemente niza: 4 7 -3 13 2 9
+Elementi niza: 4 7 -3 13 2 9
+Najmanji prost broj je: 2
+Najveci prost broj je: 13
+```
+--- solution
+#include <iostream>
+using namespace std;
+
+void unesi(int* niz, int vel)
+{
+    if (vel == 0)
+        return;
+    cin >> *niz;
+    unesi(niz + 1, vel - 1);
+}
+
+void ispisi(int* niz, int vel)
+{
+    if (vel == 0)
+        return;
+    cout << *niz << " ";
+    ispisi(niz + 1, vel - 1);
+}
+
+bool prost(int broj)
+{
+    if (broj < 2)
+        return false;
+    for (int d = 2; d * d <= broj; d++)
+        if (broj % d == 0)
+            return false;
+    return true;
+}
+
+// najmanji prost broj u nizu, ili 0 kad ga nema
+int najmanjiProst(int* niz, int vel)
+{
+    if (vel == 0)
+        return 0;
+    int ostali = najmanjiProst(niz + 1, vel - 1);
+    if (prost(*niz) && (ostali == 0 || *niz < ostali))
+        return *niz;
+    return ostali;
+}
+
+// najveći prost broj u nizu, ili 0 kad ga nema
+int najveciProst(int* niz, int vel)
+{
+    if (vel == 0)
+        return 0;
+    int ostali = najveciProst(niz + 1, vel - 1);
+    if (prost(*niz) && *niz > ostali)
+        return *niz;
+    return ostali;
+}
+
+int main()
+{
+    int vel;
+    do {
+        cout << "Unesite velicinu niza: ";
+        cin >> vel;
+    } while (vel < 1);
+
+    int* niz = new int[vel];
+    cout << "Unesite elemente niza: ";
+    unesi(niz, vel);
+
+    cout << "Elementi niza: ";
+    ispisi(niz, vel);
+    cout << endl;
+
+    int najmanji = najmanjiProst(niz, vel);
+    if (najmanji == 0)
+        cout << "U nizu nema prostih brojeva." << endl;
+    else {
+        cout << "Najmanji prost broj je: " << najmanji << endl;
+        cout << "Najveci prost broj je: " << najveciProst(niz, vel) << endl;
+    }
+
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# LESSON T4Z4
+title.bs: Struktura Glumac
+title.en: The struct Glumac
+--- task.bs
+**Zadatak 4 (40 bodova).** Neka je dat sljedeći prototip strukture Glumac:
+
+```cpp
+struct Glumac {
+    char* ime = nullptr;
+    char* prezime = nullptr;
+    char drzava[40] = "";
+    int brojFilmova = 0;
+    int brojKorisnika = 0;
+    int** ocjene = nullptr; // matrica brojFilmova * brojKorisnika
+};
+```
+
+Strukturi dodati i implementirati funkcije članice unos, ispis, dealokacija i `float* getAveragesByUsers()`, a po potrebi definirati i implementirati pomoćne globalne funkcije.
+
+- U funkciji unos se unosi ovim redom: ime, prezime, država (ime, prezime i država mogu imati razmak), broj filmova, broj korisnika, pa ocjene, film po film. **Ocjena mora biti od 1 do 10**: pogrešna se unosi ponovo dok ne bude ispravna.
+- "getAveragesByUsers" vraća novi dinamički niz sa prosječnom ocjenom koju je dao svaki korisnik (prosjek svake kolone).
+
+Zatim, u main funkciji dodati sljedeće stavke:
+
+- Kreiranje dinamičkog niza objekata tipa Glumac, veličine koju korisnik unese
+- Poziv funkcija unos i ispis za sve elemente niza (ispis ispisuje sve podatke i cijelu matricu ocjena)
+- Za svakog glumca: dohvaćanje i ispis niza prosjeka po korisnicima, pa dealokacija tog niza
+- Poziv funkcije za dealokaciju i dealokacija dinamičkog niza
+
+**ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u deklaraciji, u new i u delete[].)
+
+Kraj outputa aplikacije:
+
+```out
+Prosjecne ocjene po korisnicima (Brad Pitt):
+Korisnik 1: 6
+Korisnik 2: 6
+Korisnik 3: 8.5
+```
+--- task.en
+**Task 4 (40 points).** Here's the prototype of the struct Glumac:
+
+```cpp
+struct Glumac {
+    char* ime = nullptr;
+    char* prezime = nullptr;
+    char drzava[40] = "";
+    int brojFilmova = 0;
+    int brojKorisnika = 0;
+    int** ocjene = nullptr; // matrica brojFilmova * brojKorisnika
+};
+```
+
+Add and write the member functions unos, ispis, dealokacija and `float* getAveragesByUsers()`, and any global helper functions you need.
+
+- In unos the order is: first name, last name, country (all three can have a space), number of films, number of users, then the ratings, film by film. **A rating has to be from 1 to 10**: a wrong one gets entered again until it's right.
+- "getAveragesByUsers" gives back a new dynamic array with the average rating every user gave (the average of every column).
+
+Then in main:
+
+- Make a dynamic array of Glumac objects, of a size the user enters
+- Call unos and ispis for every element (ispis prints all the data and the whole ratings matrix)
+- For every actor: get and print the array of averages by user, then delete that array
+- Call the dealocation function and delete the dynamic array
+
+**SQUARE BRACKETS ARE FORBIDDEN. USE POINTER ARITHMETIC.** (Square brackets are only allowed in a declaration, in new and in delete[].)
+
+The end of the output (keep it in Bosnian):
+
+```out
+Prosjecne ocjene po korisnicima (Brad Pitt):
+Korisnik 1: 6
+Korisnik 2: 6
+Korisnik 3: 8.5
+```
+--- solution
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+struct Glumac {
+    char* ime = nullptr;
+    char* prezime = nullptr;
+    char drzava[40] = "";
+    int brojFilmova = 0;
+    int brojKorisnika = 0;
+    int** ocjene = nullptr; // matrica brojFilmova * brojKorisnika
+
+    void unos();
+    void ispis();
+    float* getAveragesByUsers();
+    void dealokacija();
+};
+
+// pomoćna globalna funkcija
+char* kopiraj(const char* tekst)
+{
+    int vel = strlen(tekst) + 1;
+    char* novi = new char[vel];
+    strcpy_s(novi, vel, tekst);
+    return novi;
+}
+
+void Glumac::unos()
+{
+    char temp[100];
+    cout << "Ime: ";
+    cin.getline(temp, 100);
+    ime = kopiraj(temp);
+    cout << "Prezime: ";
+    cin.getline(temp, 100);
+    prezime = kopiraj(temp);
+    cout << "Drzava: ";
+    cin.getline(drzava, 40);
+    cout << "Broj filmova: ";
+    cin >> brojFilmova;
+    cout << "Broj korisnika: ";
+    cin >> brojKorisnika;
+
+    ocjene = new int*[brojFilmova];
+    for (int i = 0; i < brojFilmova; i++) {
+        *(ocjene + i) = new int[brojKorisnika];
+        cout << "Ocjene za film " << i + 1 << ": ";
+        for (int j = 0; j < brojKorisnika; j++) {
+            int ocjena;
+            cin >> ocjena;
+            while (ocjena < 1 || ocjena > 10) {
+                cout << "Ocjena mora biti od 1 do 10! Unesite ponovo: ";
+                cin >> ocjena;
+            }
+            *(*(ocjene + i) + j) = ocjena;
+        }
+    }
+    cin.ignore(1000, '\n');
+}
+
+void Glumac::ispis()
+{
+    cout << "Glumac: " << ime << " " << prezime << endl;
+    cout << "Drzava: " << drzava << endl;
+    cout << "Broj filmova: " << brojFilmova << ", broj korisnika: " << brojKorisnika << endl;
+    for (int i = 0; i < brojFilmova; i++) {
+        cout << "  Film " << i + 1 << ":";
+        for (int j = 0; j < brojKorisnika; j++)
+            cout << " " << *(*(ocjene + i) + j);
+        cout << endl;
+    }
+}
+
+float* Glumac::getAveragesByUsers()
+{
+    float* prosjeci = new float[brojKorisnika];
+    for (int j = 0; j < brojKorisnika; j++) {
+        int suma = 0;
+        for (int i = 0; i < brojFilmova; i++)
+            suma += *(*(ocjene + i) + j);
+        *(prosjeci + j) = (float)suma / brojFilmova;
+    }
+    return prosjeci;
+}
+
+void Glumac::dealokacija()
+{
+    delete[] ime;
+    ime = nullptr;
+    delete[] prezime;
+    prezime = nullptr;
+    for (int i = 0; i < brojFilmova; i++)
+        delete[] *(ocjene + i);
+    delete[] ocjene;
+    ocjene = nullptr;
+}
+
+int main()
+{
+    int n;
+    cout << "Unesite broj glumaca: ";
+    cin >> n;
+    cin.ignore();
+
+    Glumac* niz = new Glumac[n];
+    for (int i = 0; i < n; i++) {
+        cout << "--- Glumac " << i + 1 << " ---" << endl;
+        (niz + i)->unos();
+    }
+
+    cout << endl;
+    for (int i = 0; i < n; i++)
+        (niz + i)->ispis();
+
+    cout << endl;
+    for (int i = 0; i < n; i++) {
+        float* prosjeci = (niz + i)->getAveragesByUsers();
+        cout << "Prosjecne ocjene po korisnicima (" << (niz + i)->ime << " " << (niz + i)->prezime << "):" << endl;
+        for (int j = 0; j < (niz + i)->brojKorisnika; j++)
+            cout << "Korisnik " << j + 1 << ": " << *(prosjeci + j) << endl;
+        delete[] prosjeci;
+        prosjeci = nullptr;
+    }
+
+    for (int i = 0; i < n; i++)
+        (niz + i)->dealokacija();
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# TRACK T5
+name.bs: Testna komora 05
+name.en: Test Chamber 05
+icons: digits coin sigma gamepad
+rules: game rec nobr mem
+
+# LESSON T5Z1
+title.bs: Različite cifre i srednja cifra
+title.en: Different digits and the middle digit
+--- task.bs
+**Zadatak 1 (15 bodova).** Napišite program koji generiše nasumične brojeve od 100 do 1000 (i 100 i 1000 se mogu pojaviti). **Za generisanje brojeva obavezno koristiti rand() funkciju.**
+
+- Ako su sve cifre broja različite (npr. 253), ispišite ga (u jednom redu, odvojene razmakom) i dodajte ga u sumu.
+- Čim se pojavi broj u kojem se neka cifra ponavlja (npr. 343), program se završava. Taj broj se ne dodaje u sumu.
+
+Prebrojite i dodane brojeve kojima je srednja cifra veća od posljednje (154 da, 216 ne). Na kraju u jednom redu ispišite broj na kojem je program stao, koliko je takvih brojeva bilo i ukupnu sumu.
+
+Output aplikacije:
+
+```out
+502 734 364 751 165
+Program se je zavrsio sa brojem: 777 a ukupan zbroj brojeva koji su imali srednju cifru vecu od posljednje cifre je: 3 dok je ukupna suma: 2516
+```
+--- task.en
+**Task 1 (15 points).** Write a program that makes random numbers from 100 to 1000 (both 100 and 1000 can come up). **The numbers must be made with the rand() function.**
+
+- If all the digits of a number are different (e.g. 253), print it (on one line, separated by spaces) and add it to the sum.
+- As soon as a number with a repeated digit comes up (e.g. 343), the program ends. That number isn't added to the sum.
+
+Also count the added numbers whose middle digit is bigger than the last one (154 yes, 216 no). At the end print, on one line, the number the program stopped at, how many numbers like that there were, and the total sum.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+502 734 364 751 165
+Program se je zavrsio sa brojem: 777 a ukupan zbroj brojeva koji su imali srednju cifru vecu od posljednje cifre je: 3 dok je ukupna suma: 2516
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+bool razliciteCifre(int broj)
+{
+    // koliko se puta pojavila koja cifra
+    int koliko[10] = {};
+    while (broj > 0) {
+        int cifra = broj % 10;
+        if (*(koliko + cifra) > 0)
+            return false;
+        *(koliko + cifra) += 1;
+        broj /= 10;
+    }
+    return true;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int suma = 0, brojac = 0, broj;
+
+    while (true) {
+        broj = rand() % 901 + 100;
+        if (!razliciteCifre(broj))
+            break;
+        cout << broj << " ";
+        suma += broj;
+        int srednja = broj / 10 % 10, posljednja = broj % 10;
+        if (srednja > posljednja)
+            brojac++;
+    }
+
+    cout << endl;
+    cout << "Program se je zavrsio sa brojem: " << broj << " a ukupan zbroj brojeva koji su imali srednju cifru vecu od posljednje cifre je: "
+         << brojac << " dok je ukupna suma: " << suma << endl;
+    return 0;
+}
+
+# LESSON T5Z2
+title.bs: Glava ili pismo
+title.en: Heads or tails
+--- task.bs
+**Zadatak 2 (20 bodova).** Napišite igru bacanja novčića. Igrač počinje sa **3 boda**. U svakom krugu program pita "Zelite li baciti novcic? (y/n): ":
+
+- **y**: baca se novčić (**rand() % 2**: 0 je glava **G**, 1 je pismo **P**). Ispišite na šta je pao i novi rezultat. Glava donosi +1 bod, pismo oduzima 1 bod.
+- **n**: igra se prekida i igrač je izgubio.
+- Sve ostalo je pogrešan unos: ispišite "Pogresan unos!" i pitajte ponovo (novčić se tada ne baca).
+
+Igra se završava i sama, odmah poslije bacanja:
+
+- tri glave zaredom ili 10 i više bodova: pobjeda,
+- tri pisma zaredom ili 0 bodova: poraz.
+
+Output aplikacije:
+
+```out
+Dobrodosli u igru bacanja novcica!
+Pocetni rezultat: 3
+Zelite li baciti novcic? (y/n): y
+Novcic je pao na: G
+Vas trenutni rezultat: 4
+Zelite li baciti novcic? (y/n): y
+Novcic je pao na: P
+Vas trenutni rezultat: 3
+Zelite li baciti novcic? (y/n): x
+Pogresan unos!
+Zelite li baciti novcic? (y/n): n
+Igra je prekinuta. Izgubili ste. Vas rezultat: 3
+```
+
+Ostali krajevi igre: "Pobjeda! Dobijene su 3 Glave zaredom!", "Pobjeda! Vas rezultat: 10", "Izgubili ste! Dobijena su 3 Pisma zaredom - automatski poraz!" i "Izgubili ste! Vas rezultat je pao na 0."
+--- task.en
+**Task 2 (20 points).** Write a coin game. The player starts with **3 points**. Every round the program asks "Zelite li baciti novcic? (y/n): ":
+
+- **y**: the coin is tossed (**rand() % 2**: 0 is heads **G**, 1 is tails **P**). Print what it landed on and the new score. Heads gives +1 point, tails takes 1 point away.
+- **n**: the game stops and the player has lost.
+- Anything else is wrong input: print "Pogresan unos!" and ask again (the coin isn't tossed then).
+
+The game also ends by itself, right after a toss:
+
+- three heads in a row, or 10 points or more: a win,
+- three tails in a row, or 0 points: a loss.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Dobrodosli u igru bacanja novcica!
+Pocetni rezultat: 3
+Zelite li baciti novcic? (y/n): y
+Novcic je pao na: G
+Vas trenutni rezultat: 4
+Zelite li baciti novcic? (y/n): y
+Novcic je pao na: P
+Vas trenutni rezultat: 3
+Zelite li baciti novcic? (y/n): x
+Pogresan unos!
+Zelite li baciti novcic? (y/n): n
+Igra je prekinuta. Izgubili ste. Vas rezultat: 3
+```
+
+The other ways it ends: "Pobjeda! Dobijene su 3 Glave zaredom!", "Pobjeda! Vas rezultat: 10", "Izgubili ste! Dobijena su 3 Pisma zaredom - automatski poraz!" and "Izgubili ste! Vas rezultat je pao na 0."
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int rezultat = 3, glave = 0, pisma = 0;
+    char znak;
+
+    cout << "Dobrodosli u igru bacanja novcica!" << endl;
+    cout << "Pocetni rezultat: " << rezultat << endl;
+
+    while (true) {
+        cout << "Zelite li baciti novcic? (y/n): ";
+        cin >> znak;
+        if (znak == 'n') {
+            cout << "Igra je prekinuta. Izgubili ste. Vas rezultat: " << rezultat << endl;
+            break;
+        }
+        if (znak != 'y') {
+            cout << "Pogresan unos!" << endl;
+            continue;
+        }
+
+        if (rand() % 2 == 0) {
+            cout << "Novcic je pao na: G" << endl;
+            rezultat++;
+            glave++;
+            pisma = 0;
+        }
+        else {
+            cout << "Novcic je pao na: P" << endl;
+            rezultat--;
+            pisma++;
+            glave = 0;
+        }
+        cout << "Vas trenutni rezultat: " << rezultat << endl;
+
+        if (glave == 3) {
+            cout << "Pobjeda! Dobijene su 3 Glave zaredom!" << endl;
+            break;
+        }
+        if (pisma == 3) {
+            cout << "Izgubili ste! Dobijena su 3 Pisma zaredom - automatski poraz!" << endl;
+            break;
+        }
+        if (rezultat >= 10) {
+            cout << "Pobjeda! Vas rezultat: " << rezultat << endl;
+            break;
+        }
+        if (rezultat <= 0) {
+            cout << "Izgubili ste! Vas rezultat je pao na 0." << endl;
+            break;
+        }
+    }
+    return 0;
+}
+
+# LESSON T5Z3
+title.bs: Suma znamenki dok ne bude najviše 10
+title.en: The digit sum until it's 10 or less
+--- task.bs
+**Zadatak 3 (25 bodova).** Napišite program koji od korisnika traži broj od 100 do 100 000 (i pita ponovo dok ne unese ispravan). Rekurzivnom funkcijom saberite cifre broja i ispišite rezultat. Dok god je rezultat veći od 10, ponovo saberite njegove cifre (546 → 15 → 6). Na kraju ispišite konačnu sumu.
+
+**OBAVEZNO KORISTITI REKURZIJU: PETLJE SU DOZVOLJENE SAMO U MAIN FUNKCIJI.**
+
+Output aplikacije:
+
+```out
+Unesite broj u opsegu od 100 do 100 000
+68999
+Rezultat sume znamenki je: 41
+Rezultat sume znamenki je: 5
+Finalna suma znamenki je: 5
+```
+--- task.en
+**Task 3 (25 points).** Write a program that asks the user for a number from 100 to 100 000 (and asks again until it's right). Add up its digits with a recursive function and print the result. As long as the result is over 10, add up its digits again (546 → 15 → 6). At the end print the final sum.
+
+**RECURSION IS A MUST: LOOPS ARE ONLY ALLOWED IN THE MAIN FUNCTION.**
+
+The output (keep it in Bosnian):
+
+```out
+Unesite broj u opsegu od 100 do 100 000
+68999
+Rezultat sume znamenki je: 41
+Rezultat sume znamenki je: 5
+Finalna suma znamenki je: 5
+```
+--- solution
+#include <iostream>
+using namespace std;
+
+int sumaZnamenki(int broj)
+{
+    if (broj == 0)
+        return 0;
+    return broj % 10 + sumaZnamenki(broj / 10);
+}
+
+int main()
+{
+    int broj;
+    do {
+        cout << "Unesite broj u opsegu od 100 do 100 000" << endl;
+        cin >> broj;
+    } while (broj < 100 || broj > 100000);
+
+    int suma = broj;
+    do {
+        suma = sumaZnamenki(suma);
+        cout << "Rezultat sume znamenki je: " << suma << endl;
+    } while (suma > 10);
+
+    cout << "Finalna suma znamenki je: " << suma << endl;
+    return 0;
+}
+
+# LESSON T5Z4
+title.bs: Struktura Igrica
+title.en: The struct Igrica
+--- task.bs
+**Zadatak 4 (40 bodova).** Neka je dat sljedeći prototip strukture Igrica i globalne funkcije:
+
+```cpp
+struct Igrica {
+    char* imeIgrice = nullptr;
+    char* zanrIgrice = nullptr; //dozvoliti unos samo "War", "Strategy", "Open World"
+    char izdavac[40] = "";
+    int brojDijelova = 0;
+    int brojKriticara = 0;
+    int** ocjene = nullptr; // matrica brojDijelova * brojKriticara
+};
+
+float* getAverageByGenre(Igrica* niz, int velNiza);
+```
+
+Strukturi dodati i implementirati funkcije članice unos, ispis i dealokacija, implementirati globalnu funkciju i po potrebi definirati i implementirati pomoćne globalne funkcije.
+
+- U funkciji unos se unosi ovim redom: ime igrice, žanr, izdavač (ime i izdavač mogu imati razmak), broj dijelova, broj kritičara. Pogrešan žanr se unosi ponovo dok ne bude ispravan. **OCJENE MORAJU BITI RANDOM U VRIJEDNOSTIMA 1 DO 10** (rand() % 10 + 1), dio po dio.
+- "getAverageByGenre" vraća novi dinamički niz od 3 elementa: prosječnu ocjenu za War, Strategy i Open World, tim redom. Prosjek žanra je **prosjek prosječnih ocjena igrica** tog žanra (prvo prosjek svake igrice, pa prosjek tih prosjeka). Žanr bez igrica ima prosjek 0.
+
+Zatim, u main funkciji dodati sljedeće stavke:
+
+- Kreiranje dinamičkog niza objekata tipa Igrica, veličine koju korisnik unese
+- Poziv funkcija unos i ispis za sve elemente niza (ispis ispisuje sve podatke i cijelu matricu ocjena)
+- Dohvaćanje i ispis prosjeka po žanrovima, pa dealokacija tog niza
+- Poziv funkcije za dealokaciju i dealokacija dinamičkog niza
+
+**ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u deklaraciji, u new i u delete[].)
+
+Unos za primjer ispod: Call of Duty / War / EA / 12 dijelova / 1 kritičar, Grand Theft Auto / Open World / Rockstar / 5 / 2 i Red Dead Redemption / Open World / Rockstar / 2 / 2. Kraj outputa aplikacije:
+
+```out
+Prosjecne ocjene po zanrovima:
+War: 5.33333
+Strategy: 0
+Open World: 5.175
+```
+--- task.en
+**Task 4 (40 points).** Here's the prototype of the struct Igrica and of a global function:
+
+```cpp
+struct Igrica {
+    char* imeIgrice = nullptr;
+    char* zanrIgrice = nullptr; //dozvoliti unos samo "War", "Strategy", "Open World"
+    char izdavac[40] = "";
+    int brojDijelova = 0;
+    int brojKriticara = 0;
+    int** ocjene = nullptr; // matrica brojDijelova * brojKriticara
+};
+
+float* getAverageByGenre(Igrica* niz, int velNiza);
+```
+
+Add and write the member functions unos, ispis and dealokacija, write the global function, and any global helper functions you need.
+
+- In unos the order is: game name, genre, publisher (the name and the publisher can have a space), number of parts, number of critics. A wrong genre gets entered again until it's right. **THE RATINGS HAVE TO BE RANDOM, FROM 1 TO 10** (rand() % 10 + 1), part by part.
+- "getAverageByGenre" gives back a new dynamic array of 3 elements: the average rating for War, Strategy and Open World, in that order. A genre's average is **the average of the games' own averages** (first every game's average, then the average of those). A genre with no games has an average of 0.
+
+Then in main:
+
+- Make a dynamic array of Igrica objects, of a size the user enters
+- Call unos and ispis for every element (ispis prints all the data and the whole ratings matrix)
+- Get and print the averages by genre, then delete that array
+- Call the dealocation function and delete the dynamic array
+
+**SQUARE BRACKETS ARE FORBIDDEN. USE POINTER ARITHMETIC.** (Square brackets are only allowed in a declaration, in new and in delete[].)
+
+The input for the example below: Call of Duty / War / EA / 12 parts / 1 critic, Grand Theft Auto / Open World / Rockstar / 5 / 2 and Red Dead Redemption / Open World / Rockstar / 2 / 2. The end of the output (keep it in Bosnian):
+
+```out
+Prosjecne ocjene po zanrovima:
+War: 5.33333
+Strategy: 0
+Open World: 5.175
+```
+--- solution
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+const char* ZANROVI[3] = { "War", "Strategy", "Open World" };
+
+struct Igrica {
+    char* imeIgrice = nullptr;
+    char* zanrIgrice = nullptr; //dozvoliti unos samo "War", "Strategy", "Open World"
+    char izdavac[40] = "";
+    int brojDijelova = 0;
+    int brojKriticara = 0;
+    int** ocjene = nullptr; // matrica brojDijelova * brojKriticara
+
+    void unos();
+    void ispis();
+    void dealokacija();
+};
+
+float* getAverageByGenre(Igrica* niz, int velNiza);
+
+// pomoćne globalne funkcije
+char* kopiraj(const char* tekst)
+{
+    int vel = strlen(tekst) + 1;
+    char* novi = new char[vel];
+    strcpy_s(novi, vel, tekst);
+    return novi;
+}
+
+bool dozvoljenZanr(const char* zanr)
+{
+    for (int i = 0; i < 3; i++)
+        if (strcmp(zanr, *(ZANROVI + i)) == 0)
+            return true;
+    return false;
+}
+
+float prosjekIgrice(Igrica* igrica)
+{
+    int suma = 0;
+    for (int i = 0; i < igrica->brojDijelova; i++)
+        for (int j = 0; j < igrica->brojKriticara; j++)
+            suma += *(*(igrica->ocjene + i) + j);
+    return (float)suma / (igrica->brojDijelova * igrica->brojKriticara);
+}
+
+void Igrica::unos()
+{
+    char temp[100];
+    cout << "Unesite ime igrice: ";
+    cin.getline(temp, 100);
+    imeIgrice = kopiraj(temp);
+
+    cout << "Unesite zanr igrice: ";
+    cin.getline(temp, 100);
+    while (!dozvoljenZanr(temp)) {
+        cout << "Pogresan zanr (War, Strategy, Open World)! Unesite ponovo: ";
+        cin.getline(temp, 100);
+    }
+    zanrIgrice = kopiraj(temp);
+
+    cout << "Unesite ime izdavaca: ";
+    cin.getline(izdavac, 40);
+    cout << "Unesite broj dijelova igrice: ";
+    cin >> brojDijelova;
+    cout << "Unesite broj recenzenata igrice: ";
+    cin >> brojKriticara;
+    cin.ignore();
+
+    ocjene = new int*[brojDijelova];
+    for (int i = 0; i < brojDijelova; i++) {
+        *(ocjene + i) = new int[brojKriticara];
+        for (int j = 0; j < brojKriticara; j++)
+            *(*(ocjene + i) + j) = rand() % 10 + 1;
+    }
+}
+
+void Igrica::ispis()
+{
+    cout << "Ime igrice: " << imeIgrice << endl;
+    cout << "Zanr igrice: " << zanrIgrice << endl;
+    cout << "Izdavac igrice: " << izdavac << endl;
+    cout << "Broj dijelova: " << brojDijelova << ", broj kriticara: " << brojKriticara << endl;
+    for (int i = 0; i < brojDijelova; i++) {
+        cout << "  Dio " << i + 1 << ":";
+        for (int j = 0; j < brojKriticara; j++)
+            cout << " " << *(*(ocjene + i) + j);
+        cout << endl;
+    }
+}
+
+void Igrica::dealokacija()
+{
+    delete[] imeIgrice;
+    imeIgrice = nullptr;
+    delete[] zanrIgrice;
+    zanrIgrice = nullptr;
+    for (int i = 0; i < brojDijelova; i++)
+        delete[] *(ocjene + i);
+    delete[] ocjene;
+    ocjene = nullptr;
+}
+
+float* getAverageByGenre(Igrica* niz, int velNiza)
+{
+    float* prosjeci = new float[3];
+    for (int z = 0; z < 3; z++) {
+        float suma = 0;
+        int koliko = 0;
+        for (int i = 0; i < velNiza; i++)
+            if (strcmp((niz + i)->zanrIgrice, *(ZANROVI + z)) == 0) {
+                suma += prosjekIgrice(niz + i);
+                koliko++;
+            }
+        *(prosjeci + z) = koliko > 0 ? suma / koliko : 0;
+    }
+    return prosjeci;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int n;
+    cout << "Unesite broj Igrica: ";
+    cin >> n;
+    cin.ignore();
+
+    Igrica* niz = new Igrica[n];
+    for (int i = 0; i < n; i++)
+        (niz + i)->unos();
+
+    cout << endl;
+    for (int i = 0; i < n; i++)
+        (niz + i)->ispis();
+
+    float* prosjeci = getAverageByGenre(niz, n);
+    cout << endl << "Prosjecne ocjene po zanrovima:" << endl;
+    for (int z = 0; z < 3; z++)
+        cout << *(ZANROVI + z) << ": " << *(prosjeci + z) << endl;
+    delete[] prosjeci;
+    prosjeci = nullptr;
+
+    for (int i = 0; i < n; i++)
+        (niz + i)->dealokacija();
+    delete[] niz;
+    niz = nullptr;
+    return 0;
+}
+
+# TRACK T6
+name.bs: Testna komora 06
+name.en: Test Chamber 06
+icons: digits cards divide book
+rules: game rec nobr mem
+
+# LESSON T6Z1
+title.bs: Samo parne i samo neparne cifre
+title.en: Only even and only odd digits
+--- task.bs
+**Zadatak 1 (15 bodova).** Napišite program koji generiše nasumične brojeve od 200 do 900 (i 200 i 900 se mogu pojaviti) i za svaki ispiše "Generisani broj: X" i šta se s njim dešava. **Za generisanje brojeva obavezno koristiti rand() funkciju.**
+
+- Broj koji ima samo parne cifre (npr. 424) ulazi u sumu.
+- Broj koji ima samo neparne cifre (npr. 571) prekida program i ne ulazi u sumu.
+- Svi ostali ne ulaze u sumu.
+
+Na kraju ispišite ukupnu sumu i koliko je generisanih brojeva (bez onog na kojem je program stao) imalo prvu cifru veću od posljednje (731 da, 137 ne).
+
+Output aplikacije:
+
+```out
+Generisani broj: 592 - Ne ulazi u sumu
+Generisani broj: 644 - Ulazi u sumu
+Generisani broj: 424 - Ulazi u sumu
+Generisani broj: 260 - Ulazi u sumu
+Generisani broj: 593 - Prekid programa (broj sadrzi samo neparne cifre)
+Ukupna suma: 1328
+Brojeva kojima je prva cifra veca od posljednje: 3
+```
+--- task.en
+**Task 1 (15 points).** Write a program that makes random numbers from 200 to 900 (both 200 and 900 can come up), and for every one prints "Generisani broj: X" and what happens to it. **The numbers must be made with the rand() function.**
+
+- A number with only even digits (e.g. 424) goes into the sum.
+- A number with only odd digits (e.g. 571) stops the program and doesn't go into the sum.
+- All the others don't go into the sum.
+
+At the end print the total sum, and how many of the numbers (not counting the one the program stopped at) had a first digit bigger than the last one (731 yes, 137 no).
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Generisani broj: 592 - Ne ulazi u sumu
+Generisani broj: 644 - Ulazi u sumu
+Generisani broj: 424 - Ulazi u sumu
+Generisani broj: 260 - Ulazi u sumu
+Generisani broj: 593 - Prekid programa (broj sadrzi samo neparne cifre)
+Ukupna suma: 1328
+Brojeva kojima je prva cifra veca od posljednje: 3
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+bool samoParne(int broj)
+{
+    while (broj > 0) {
+        if (broj % 10 % 2 != 0)
+            return false;
+        broj /= 10;
+    }
+    return true;
+}
+
+bool samoNeparne(int broj)
+{
+    while (broj > 0) {
+        if (broj % 10 % 2 == 0)
+            return false;
+        broj /= 10;
+    }
+    return true;
+}
+
+int prvaCifra(int broj)
+{
+    while (broj >= 10)
+        broj /= 10;
+    return broj;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int suma = 0, brojac = 0;
+
+    while (true) {
+        int broj = rand() % 701 + 200;
+        cout << "Generisani broj: " << broj;
+        if (samoNeparne(broj)) {
+            cout << " - Prekid programa (broj sadrzi samo neparne cifre)" << endl;
+            break;
+        }
+        if (samoParne(broj)) {
+            cout << " - Ulazi u sumu" << endl;
+            suma += broj;
+        }
+        else
+            cout << " - Ne ulazi u sumu" << endl;
+        if (prvaCifra(broj) > broj % 10)
+            brojac++;
+    }
+
+    cout << "Ukupna suma: " << suma << endl;
+    cout << "Brojeva kojima je prva cifra veca od posljednje: " << brojac << endl;
+    return 0;
+}
+
+# LESSON T6Z2
+title.bs: Karte od 20 do 23
+title.en: Cards from 20 to 23
+--- task.bs
+**Zadatak 2 (20 bodova).** Napišite igru s kartama. Igrač počinje sa **10 bodova**. Prva karta se izvlači odmah, a poslije svake karte program pita "Zelite li nastaviti (y/n)? ". Karta je nasumičan broj od 1 do 14 (**rand() % 14 + 1**):
+
+- karte od 1 do 10 donose onoliko bodova koliki im je broj,
+- 11 (Žandar), 12 (Dama) i 13 (Kralj) oduzimaju 1 bod,
+- 14 (Džoker) ne donosi ništa (0 bodova).
+
+Poslije svake karte ispišite kartu, njene bodove i trenutni rezultat. Igra se završava odmah poslije karte:
+
+- rezultat od 20 do 23 (i 20 i 23): pobjeda ("Pobijedili ste! Cestitamo!"),
+- rezultat veći od 23 ili manji od 5: poraz,
+- 4 Kralja zaredom: "Automatski gubitak! 4 Kralja zaredom!"
+
+Na **n** igra staje i igrač je izgubio. Sve osim y i n je pogrešan unos: ispišite "Pogresan unos!" i pitajte ponovo.
+
+Output aplikacije:
+
+```out
+Trenutni rezultat: 10 bodova
+Izvucena karta: 5 (Bodovi: 5)
+Trenutni rezultat: 15 bodova
+Zelite li nastaviti (y/n)? y
+Izvucena karta: 12 (Bodovi: -1)
+Trenutni rezultat: 14 bodova
+Zelite li nastaviti (y/n)? y
+Izvucena karta: 7 (Bodovi: 7)
+Trenutni rezultat: 21 bodova
+Pobijedili ste! Cestitamo!
+```
+--- task.en
+**Task 2 (20 points).** Write a card game. The player starts with **10 points**. The first card is drawn straight away, and after every card the program asks "Zelite li nastaviti (y/n)? ". A card is a random number from 1 to 14 (**rand() % 14 + 1**):
+
+- cards 1 to 10 give as many points as their number,
+- 11 (Jack), 12 (Queen) and 13 (King) take 1 point away,
+- 14 (Joker) gives nothing (0 points).
+
+After every card print the card, its points and the score. The game ends right after a card:
+
+- a score from 20 to 23 (both 20 and 23): a win ("Pobijedili ste! Cestitamo!"),
+- a score over 23 or under 5: a loss,
+- 4 Kings in a row: "Automatski gubitak! 4 Kralja zaredom!"
+
+On **n** the game stops and the player has lost. Anything other than y and n is wrong input: print "Pogresan unos!" and ask again.
+
+The output (keep it in Bosnian, like the exam):
+
+```out
+Trenutni rezultat: 10 bodova
+Izvucena karta: 5 (Bodovi: 5)
+Trenutni rezultat: 15 bodova
+Zelite li nastaviti (y/n)? y
+Izvucena karta: 12 (Bodovi: -1)
+Trenutni rezultat: 14 bodova
+Zelite li nastaviti (y/n)? y
+Izvucena karta: 7 (Bodovi: 7)
+Trenutni rezultat: 21 bodova
+Pobijedili ste! Cestitamo!
+```
+--- solution
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    srand(time(NULL));
+    int rezultat = 10, kraljevi = 0;
+    char znak;
+
+    cout << "Trenutni rezultat: " << rezultat << " bodova" << endl;
+    while (true) {
+        int karta = rand() % 14 + 1;
+        int bodovi = 0;
+        if (karta <= 10)
+            bodovi = karta;
+        else if (karta <= 13)
+            bodovi = -1;
+        cout << "Izvucena karta: " << karta << " (Bodovi: " << bodovi << ")" << endl;
+        rezultat += bodovi;
+        cout << "Trenutni rezultat: " << rezultat << " bodova" << endl;
+
+        if (karta == 13)
+            kraljevi++;
+        else
+            kraljevi = 0;
+
+        if (kraljevi == 4) {
+            cout << "Automatski gubitak! 4 Kralja zaredom!" << endl;
+            break;
+        }
+        if (rezultat >= 20 && rezultat <= 23) {
+            cout << "Pobijedili ste! Cestitamo!" << endl;
+            break;
+        }
+        if (rezultat > 23) {
+            cout << "Izgubili ste! Presli ste 23 boda." << endl;
+            break;
+        }
+        if (rezultat < 5) {
+            cout << "Izgubili ste! Pali ste ispod 5 bodova." << endl;
+            break;
+        }
+
+        do {
+            cout << "Zelite li nastaviti (y/n)? ";
+            cin >> znak;
+            if (znak != 'y' && znak != 'n')
+                cout << "Pogresan unos!" << endl;
+        } while (znak != 'y' && znak != 'n');
+
+        if (znak == 'n') {
+            cout << "Izgubili ste! Vas rezultat: " << rezultat << " bodova" << endl;
+            break;
+        }
+    }
+    return 0;
+}
+
+# LESSON T6Z3
+title.bs: Djelioci dok zbir nije djeljiv sa 4
+title.en: Divisors until the sum divides by 4
+--- task.bs
+**Zadatak 3 (25 bodova).** Napišite program koji od korisnika traži broj od 6 do 100 (i pita ponovo dok ne unese ispravan). Rekurzivnom funkcijom ispišite sve djelioce broja i izračunajte njihov zbir. Ako zbir nije djeljiv sa 4, isto ponovite za zbir, i tako sve dok zbir ne bude djeljiv sa 4.
+
+**OBAVEZNO KORISTITI REKURZIJU: PETLJE SU DOZVOLJENE SAMO U MAIN FUNKCIJI.**
+
+Output aplikacije:
+
+```out
+Unesite broj (6 do 100): 17
+Djelioci broja 17: 1 17
+Zbir: 18
+Broj 18 nije djeljiv sa 4, pa racunamo djelioce broja 18.
+Djelioci broja 18: 1 2 3 6 9 18
+Zbir: 39
+Broj 39 nije djeljiv sa 4, pa racunamo djelioce broja 39.
+Djelioci broja 39: 1 3 13 39
+Zbir: 56
+Broj 56 je djeljiv sa 4. Kraj programa.
+```
+--- task.en
+**Task 3 (25 points).** Write a program that asks the user for a number from 6 to 100 (and asks again until it's right). With a recursive function print all the divisors of the number and add them up. If the sum doesn't divide by 4, do the same for the sum, and so on until the sum divides by 4.
+
+**RECURSION IS A MUST: LOOPS ARE ONLY ALLOWED IN THE MAIN FUNCTION.**
+
+The output (keep it in Bosnian):
+
+```out
+Unesite broj (6 do 100): 17
+Djelioci broja 17: 1 17
+Zbir: 18
+Broj 18 nije djeljiv sa 4, pa racunamo djelioce broja 18.
+Djelioci broja 18: 1 2 3 6 9 18
+Zbir: 39
+Broj 39 nije djeljiv sa 4, pa racunamo djelioce broja 39.
+Djelioci broja 39: 1 3 13 39
+Zbir: 56
+Broj 56 je djeljiv sa 4. Kraj programa.
+```
+--- solution
+#include <iostream>
+using namespace std;
+
+// ispisuje djelioce broja od d do samog broja i vraća njihov zbir
+int djelioci(int broj, int d)
+{
+    if (d > broj)
+        return 0;
+    if (broj % d == 0) {
+        cout << " " << d;
+        return d + djelioci(broj, d + 1);
+    }
+    return djelioci(broj, d + 1);
+}
+
+int main()
+{
+    int broj;
+    do {
+        cout << "Unesite broj (6 do 100): ";
+        cin >> broj;
+    } while (broj < 6 || broj > 100);
+
+    while (true) {
+        cout << "Djelioci broja " << broj << ":";
+        int zbir = djelioci(broj, 1);
+        cout << endl << "Zbir: " << zbir << endl;
+        if (zbir % 4 == 0) {
+            cout << "Broj " << zbir << " je djeljiv sa 4. Kraj programa." << endl;
+            break;
+        }
+        cout << "Broj " << zbir << " nije djeljiv sa 4, pa racunamo djelioce broja " << zbir << "." << endl;
+        broj = zbir;
+    }
+    return 0;
+}
+
+# LESSON T6Z4
+title.bs: Struktura Knjiga
+title.en: The struct Knjiga
+--- task.bs
+**Zadatak 4 (40 bodova).** Neka je dat sljedeći prototip strukture Knjiga i globalne funkcije:
+
+```cpp
+struct Knjiga {
+    char* imeKnjige = nullptr;
+    char* kategorijaKnjige = nullptr; //dozvoliti unos samo "Fiction", "Non-Fiction", "Mystery"
+    char izdavac[40] = "";
+    int brojDijelova = 0;
+    int brojCitatelja = 0;
+    int** ocjene = nullptr; // matrica brojDijelova * brojCitatelja
+};
+
+float* getAverageByCategory(Knjiga* niz, int velNiza);
+```
+
+Strukturi dodati i implementirati funkcije članice unos, ispis i dealokacija, implementirati globalnu funkciju i po potrebi definirati i implementirati pomoćne globalne funkcije.
+
+- U funkciji unos se unosi ovim redom: ime knjige, kategorija, izdavač (ime i izdavač mogu imati razmak), broj dijelova, broj čitatelja. Pogrešna kategorija se unosi ponovo dok ne bude ispravna. **OCJENE MORAJU BITI RANDOM U VRIJEDNOSTIMA 1 DO 5** (rand() % 5 + 1), dio po dio.
+- "getAverageByCategory" vraća novi dinamički niz od 3 elementa: prosječnu ocjenu za Fiction, Non-Fiction i Mystery, tim redom. Prosjek kategorije je **prosjek prosječnih ocjena knjiga** te kategorije (prvo prosjek svake knjige, pa prosjek tih prosjeka). Kategorija bez knjiga ima prosjek 0.
+
+Zatim, u main funkciji dodati sljedeće stavke:
+
+- Kreiranje dinamičkog niza objekata tipa Knjiga, veličine koju korisnik unese
+- Poziv funkcija unos i ispis za sve elemente niza (ispis ispisuje sve podatke i cijelu matricu ocjena)
+- Dohvaćanje i ispis prosjeka po kategorijama, pa dealokacija tog niza
+- Poziv funkcije za dealokaciju i dealokacija dinamičkog niza
+
+**ZABRANJENO JE KORISTITI UGLASTE ZAGRADE. OBAVEZNO KORISTITI ARITMETIKU POKAZIVAČA.** (Uglaste zagrade su dozvoljene samo u deklaraciji, u new i u delete[].)
+
+Kraj outputa aplikacije:
+
+```out
+Prosjecne ocjene po kategorijama:
+Fiction: 4
+Non-Fiction: 3.33333
+Mystery: 0
+```
+--- task.en
+**Task 4 (40 points).** Here's the prototype of the struct Knjiga and of a global function:
+
+```cpp
+struct Knjiga {
+    char* imeKnjige = nullptr;
+    char* kategorijaKnjige = nullptr; //dozvoliti unos samo "Fiction", "Non-Fiction", "Mystery"
+    char izdavac[40] = "";
+    int brojDijelova = 0;
+    int brojCitatelja = 0;
+    int** ocjene = nullptr; // matrica brojDijelova * brojCitatelja
+};
+
+float* getAverageByCategory(Knjiga* niz, int velNiza);
+```
+
+Add and write the member functions unos, ispis and dealokacija, write the global function, and any global helper functions you need.
+
+- In unos the order is: book name, category, publisher (the name and the publisher can have a space), number of parts, number of readers. A wrong category gets entered again until it's right. **THE RATINGS HAVE TO BE RANDOM, FROM 1 TO 5** (rand() % 5 + 1), part by part.
+- "getAverageByCategory" gives back a new dynamic array of 3 elements: the average rating for Fiction, Non-Fiction and Mystery, in that order. A category's average is **the average of the books' own averages** (first every book's average, then the average of those). A category with no books has an average of 0.
+
+Then in main:
+
+- Make a dynamic array of Knjiga objects, of a size the user enters
+- Call unos and ispis for every element (ispis prints all the data and the whole ratings matrix)
+- Get and print the averages by category, then delete that array
+- Call the dealocation function and delete the dynamic array
+
+**SQUARE BRACKETS ARE FORBIDDEN. USE POINTER ARITHMETIC.** (Square brackets are only allowed in a declaration, in new and in delete[].)
+
+The end of the output (keep it in Bosnian):
+
+```out
+Prosjecne ocjene po kategorijama:
+Fiction: 4
+Non-Fiction: 3.33333
+Mystery: 0
+```
+--- solution
+#include <iostream>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+const char* KATEGORIJE[3] = { "Fiction", "Non-Fiction", "Mystery" };
+
+struct Knjiga {
+    char* imeKnjige = nullptr;
+    char* kategorijaKnjige = nullptr; //dozvoliti unos samo "Fiction", "Non-Fiction", "Mystery"
+    char izdavac[40] = "";
+    int brojDijelova = 0;
+    int brojCitatelja = 0;
+    int** ocjene = nullptr; // matrica brojDijelova * brojCitatelja
+
+    void unos();
+    void ispis();
+    void dealokacija();
+};
+
+float* getAverageByCategory(Knjiga* niz, int velNiza);
+
+// pomoćne globalne funkcije
+char* kopiraj(const char* tekst)
+{
+    int vel = strlen(tekst) + 1;
+    char* novi = new char[vel];
+    strcpy_s(novi, vel, tekst);
+    return novi;
+}
+
+bool dozvoljenaKategorija(const char* kategorija)
+{
+    for (int i = 0; i < 3; i++)
+        if (strcmp(kategorija, *(KATEGORIJE + i)) == 0)
+            return true;
+    return false;
+}
+
+float prosjekKnjige(Knjiga* knjiga)
+{
+    int suma = 0;
+    for (int i = 0; i < knjiga->brojDijelova; i++)
+        for (int j = 0; j < knjiga->brojCitatelja; j++)
+            suma += *(*(knjiga->ocjene + i) + j);
+    return (float)suma / (knjiga->brojDijelova * knjiga->brojCitatelja);
+}
+
+void Knjiga::unos()
+{
+    char temp[100];
+    cout << "Unesite ime knjige: ";
+    cin.getline(temp, 100);
+    imeKnjige = kopiraj(temp);
+
+    cout << "Unesite kategoriju knjige: ";
+    cin.getline(temp, 100);
+    while (!dozvoljenaKategorija(temp)) {
+        cout << "Pogresna kategorija (Fiction, Non-Fiction, Mystery)! Unesite ponovo: ";
+        cin.getline(temp, 100);
+    }
+    kategorijaKnjige = kopiraj(temp);
+
+    cout << "Unesite ime izdavaca: ";
+    cin.getline(izdavac, 40);
+    cout << "Unesite broj dijelova knjige: ";
+    cin >> brojDijelova;
+    cout << "Unesite broj citatelja knjige: ";
+    cin >> brojCitatelja;
+    cin.ignore();
+
+    ocjene = new int*[brojDijelova];
+    for (int i = 0; i < brojDijelova; i++) {
+        *(ocjene + i) = new int[brojCitatelja];
+        for (int j = 0; j < brojCitatelja; j++)
+            *(*(ocjene + i) + j) = rand() % 5 + 1;
+    }
+}
+
+void Knjiga::ispis()
+{
+    cout << "Ime knjige: " << imeKnjige << endl;
+    cout << "Kategorija knjige: " << kategorijaKnjige << endl;
+    cout << "Izdavac: " << izdavac << endl;
+    cout << "Broj dijelova: " << brojDijelova << ", broj citatelja: " << brojCitatelja << endl;
+    for (int i = 0; i < brojDijelova; i++) {
+        cout << "  Dio " << i + 1 << ":";
+        for (int j = 0; j < brojCitatelja; j++)
+            cout << " " << *(*(ocjene + i) + j);
+        cout << endl;
+    }
+}
+
+void Knjiga::dealokacija()
+{
+    delete[] imeKnjige;
+    imeKnjige = nullptr;
+    delete[] kategorijaKnjige;
+    kategorijaKnjige = nullptr;
+    for (int i = 0; i < brojDijelova; i++)
+        delete[] *(ocjene + i);
+    delete[] ocjene;
+    ocjene = nullptr;
+}
+
+float* getAverageByCategory(Knjiga* niz, int velNiza)
+{
+    float* prosjeci = new float[3];
+    for (int k = 0; k < 3; k++) {
+        float suma = 0;
+        int koliko = 0;
+        for (int i = 0; i < velNiza; i++)
+            if (strcmp((niz + i)->kategorijaKnjige, *(KATEGORIJE + k)) == 0) {
+                suma += prosjekKnjige(niz + i);
+                koliko++;
+            }
+        *(prosjeci + k) = koliko > 0 ? suma / koliko : 0;
+    }
+    return prosjeci;
+}
+
+int main()
+{
+    srand(time(NULL));
+    int n;
+    cout << "Unesite broj knjiga: ";
+    cin >> n;
+    cin.ignore();
+
+    Knjiga* niz = new Knjiga[n];
+    for (int i = 0; i < n; i++)
+        (niz + i)->unos();
+
+    cout << endl;
+    for (int i = 0; i < n; i++)
+        (niz + i)->ispis();
+
+    float* prosjeci = getAverageByCategory(niz, n);
+    cout << endl << "Prosjecne ocjene po kategorijama:" << endl;
+    for (int k = 0; k < 3; k++)
+        cout << *(KATEGORIJE + k) << ": " << *(prosjeci + k) << endl;
+    delete[] prosjeci;
+    prosjeci = nullptr;
 
     for (int i = 0; i < n; i++)
         (niz + i)->dealokacija();

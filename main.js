@@ -153,7 +153,7 @@ async function createWindow() {
   } else if (readProfile().studySegStart || until) {
     // it ran out while the app was closed: what was studied before that still counts
     studyLogLeftover('closed');
-    writeProfile({ studyUntil: 0, studySessionStrict: false, studySid: 0, studyBreakUsed: 0, studyBreakStart: 0, studyBreakEnd: 0 });
+    writeProfile({ studyUntil: 0, studySessionStrict: false, studySid: 0, studyBreakUsed: 0, studyBreakStart: 0, studyBreakEnd: 0, studyTest: 0, studyPrev: null });
   }
   // Task Manager left switched off (the app was killed after a strict session ran out): back on
   if (!(until > Date.now() + 5000 && strict)) taskMgr(true);
@@ -292,8 +292,11 @@ function openMini() {
 // and opening the app again just carries on. Ctrl+Alt+Del still works, and END IT EARLY (the study button) is the
 // way out. a strict session has no END IT EARLY, and if the app gets killed the key watcher opens it again.
 // a break lifts all of that for a while (two hours altogether per session) and then puts it back by itself. a strict
-// session has no breaks
-let study = null; // { until, strict, timer, watch, keys, covers, brk: { start, end, warns } while on a break }
+// session has no breaks.
+// a test (Programming 1, public/exam.js) locks the app the same way, for as long as it runs: study.test is when it
+// ends at the latest. a test has no breaks and no END IT EARLY, handing it in (FINISH TEST) is the way out, strict or
+// not. a study session that was already on when the test began carries on after it, the way it was (study.prev)
+let study = null; // { until, strict, timer, watch, keys, covers, brk: { start, end, warns } while on a break, test, prev: { until, strict } }
 let pop = null; // the little "your break is nearly over" window
 const STUDY_MAX = 24 * 3600000;
 const BREAK_MAX = 2 * 3600000; // breaks, altogether, in one session
@@ -315,7 +318,7 @@ function studyCovers() {
 // ---- the study log, for STATISTICS > STUDY TIME: every stretch of time the lock was on ----
 // { sid: when the session began, s / e: start and end of the stretch, p: the planned end, st: strict, r: how it ended:
 // time, early, break (a break started, it carries on after), paused (Windows shut down in the middle, it carries on
-// next time), closed (the app was killed) }
+// next time), closed (the app was killed), test (a test was handed in) }
 function studyLog(seg) {
   if (!(seg.e > seg.s)) return;
   writeProfile({ studyLog: [...(readProfile().studyLog || []), seg].slice(-3000) });
@@ -460,7 +463,7 @@ function studyUnlock(s) {
   win.setMinimizable(true);
   win.setClosable(true);
 }
-function studyStart(until, strict, resumed = false) {
+function studyStart(until, strict, resumed = false, test = 0) {
   study = { ...(study || {}), until, strict: !!strict, beat: Date.now() };
   // carrying on after the app was killed: the stretch before that gets written down first
   if (resumed) studyLogLeftover('closed');
@@ -469,12 +472,14 @@ function studyStart(until, strict, resumed = false) {
   // (a strict session has no breaks: one from before that rule locks straight up again)
   let used = resumed ? p.studyBreakUsed || 0 : 0;
   study.brk = null;
-  if (resumed && !strict && p.studyBreakEnd > p.studyBreakStart) {
+  study.test = resumed ? p.studyTest || 0 : test;
+  study.prev = resumed ? p.studyPrev || null : null;
+  if (resumed && !strict && !study.test && p.studyBreakEnd > p.studyBreakStart) {
     if (p.studyBreakEnd > now + 1500) study.brk = breakOf(p.studyBreakStart, p.studyBreakEnd);
     else used += p.studyBreakEnd - p.studyBreakStart;
   }
   writeProfile({ studyUntil: until, studySessionStrict: !!strict, studySid: sid, studySegStart: study.brk ? 0 : now, studyBeat: now,
-    studyBreakUsed: Math.min(BREAK_MAX, used), studyBreakStart: study.brk?.start || 0, studyBreakEnd: study.brk?.end || 0 });
+    studyBreakUsed: Math.min(BREAK_MAX, used), studyBreakStart: study.brk?.start || 0, studyBreakEnd: study.brk?.end || 0, studyTest: study.test, studyPrev: study.prev });
   // strict: no Task Manager for the whole session
   taskMgr(!study.strict);
   if (study.brk) { showMain(); studyKeys(); } else studyLock();
@@ -483,13 +488,23 @@ function studyStart(until, strict, resumed = false) {
   clearTimeout(study.timer);
   study.timer = setTimeout(() => studyEnd('time'), Math.min(until - Date.now(), 2 ** 31 - 1));
 }
+// a session that's on gets a new end (and maybe becomes strict, or stops being strict)
+function studyRetime(until, strict) {
+  const was = study.strict;
+  Object.assign(study, { until, strict: !!strict });
+  writeProfile({ studyUntil: until, studySessionStrict: !!strict, studyTest: study.test || 0, studyPrev: study.prev || null });
+  clearTimeout(study.timer);
+  study.timer = setTimeout(() => studyEnd('time'), Math.min(until - Date.now(), 2 ** 31 - 1));
+  if (was !== study.strict) taskMgr(!study.strict);
+  if (was || study.strict) studyKeys(); // the watcher needs the new end time (and whether to open the app again)
+}
 // ---- breaks ----
 // when to say it's nearly over: long breaks 5 minutes and 1 minute before, short ones just at the end
 const breakOf = (start, end) => ({ start, end, warns: end - start >= 8 * 60000 ? [300000, 60000] : end - start >= 2 * 60000 ? [60000] : [20000] });
 // how long a break can be right now: what's left of the two hours, and it has to be over before the session is.
 // none at all in a strict session
 function studyBreakRoom() {
-  if (!study || study.brk || study.strict) return 0;
+  if (!study || study.brk || study.strict || study.test) return 0;
   return Math.max(0, Math.min(BREAK_MAX - (readProfile().studyBreakUsed || 0), study.until - Date.now() - 60000));
 }
 function studyBreakStart(ms) {
@@ -542,7 +557,7 @@ function studyPopClose() {
 // everything the page needs to know
 function studyState() {
   const p = readProfile();
-  return { until: study?.until || 0, strict: !!study?.strict, sid: p.studySid || 0, segStart: study ? p.studySegStart || 0 : 0,
+  return { until: study?.until || 0, strict: !!study?.strict, test: study?.test || 0, prev: study?.prev || null, sid: p.studySid || 0, segStart: study ? p.studySegStart || 0 : 0,
     brk: study?.brk ? { start: study.brk.start, end: study.brk.end } : null, brkUsed: study ? p.studyBreakUsed || 0 : 0 };
 }
 function studyEnd(reason) {
@@ -558,7 +573,7 @@ function studyEnd(reason) {
   else if (s.brk && reason !== 'shutdown') studyLogMark(p.studySid, reason);
   // a shutdown only pauses it: the session (and a break it was on) carries on when the app opens again
   writeProfile({ studyUntil: 0, studySessionStrict: false, studySegStart: 0, studySid: reason === 'shutdown' ? p.studySid : 0,
-    ...(reason === 'shutdown' ? {} : { studyBreakUsed: 0, studyBreakStart: 0, studyBreakEnd: 0 }) });
+    ...(reason === 'shutdown' ? {} : { studyBreakUsed: 0, studyBreakStart: 0, studyBreakEnd: 0, studyTest: 0, studyPrev: null }) });
   studyUnlock(s);
   taskMgr(true);
   send('study', { until: 0, reason });
@@ -587,20 +602,43 @@ ipcMain.handle('study', (e, action, data) => {
     });
   }
   if (action === 'end') {
-    if (study?.strict) return { ok: false }; // strict: no way out but the clock
+    if (study?.strict || study?.test) return { ok: false }; // strict: no way out but the clock. a test: hand it in
     studyEnd('early');
     return { ok: true };
+  }
+  // a test begins: the app locks until it's over (or longer, if a session that's on lasts longer). a break gets cut
+  // short, and strict mode (when it's on) makes the lock strict
+  if (action === 'test') {
+    const end = Math.round(+data?.end), now = Date.now();
+    if (!(end > now + 30000) || end > now + STUDY_MAX) return { ok: false };
+    if (!study) studyStart(end, !!data?.strict, false, end);
+    else {
+      if (!study.test) study.prev = { until: study.until, strict: study.strict };
+      study.test = end;
+      if (study.brk) studyBreakOver();
+      studyRetime(Math.max(study.until, end), study.strict || !!data?.strict);
+    }
+    return { ok: true, ...studyState() };
+  }
+  // ...and it was handed in (or the time ran out): the lock comes off, or the session from before carries on as it was
+  if (action === 'test-done') {
+    if (study?.test) {
+      const prev = study.prev;
+      if (!(prev?.until > Date.now() + 30000)) studyEnd('test');
+      else {
+        Object.assign(study, { test: 0, prev: null });
+        studyRetime(prev.until, prev.strict);
+        send('study', studyState());
+      }
+    }
+    return { ok: true, ...studyState() };
   }
   const until = Math.round(+data?.until);
   const now = Date.now();
   if (!(until > now + 30000) || until > now + STUDY_MAX) return { ok: false };
   if (action === 'begin' && !study) { studyStart(until, !!data?.strict); return { ok: true, until }; }
-  if (action === 'extend' && study && until > study.until) {
-    study.until = until;
-    writeProfile({ studyUntil: until });
-    clearTimeout(study.timer);
-    study.timer = setTimeout(() => studyEnd('time'), Math.min(until - now, 2 ** 31 - 1));
-    if (study.strict) studyKeys(); // the watcher needs the new end time
+  if (action === 'extend' && study && !study.test && until > study.until) {
+    studyRetime(until, study.strict);
     return { ok: true, until };
   }
   return { ok: false };
