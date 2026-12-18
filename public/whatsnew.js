@@ -8,7 +8,7 @@ const NEWS = {
   items: [
     ['FIVE NEW TEST CHAMBERS', 'PROGRAMMING 1 has six test chambers now, each one a real exam from 2025: 4 tasks, 2 hours, graded like the real thing. You don\'t have to finish the guide first, and ← → go from one chamber to the next. Once you pass one, its sign gets a check mark.'],
     ['A TEST LOCKS THE APP', 'When a test starts, the app goes full screen and locks like a study session, with no breaks. FINISH TEST is the way out. With STRICT MODE on, its rules count too. The window before the test tells you all of it.'],
-    ['OPTIMIZATION', 'LIGHT MODE is now called OPTIMIZATION in ⚙ OPTIONS. SCREEN EFFECTS is FULL or LIGHT, you tick what stays on, and a new bar shows how much work you\'ve taken off your PC.'],
+    ['OPTIMIZATION', 'LIGHT MODE is now called OPTIMIZATION in ⚙ OPTIONS. Tick what keeps moving, everything else gets cut, and a new bar shows how much work you\'ve taken off your PC.'],
     ['SPOTIFY TAKES OVER', 'With the SPOTIFY tab switched on, the music player here steps aside: Now Playing, Library, Queue, Equalizer, Statistics, Playlists and the play bar are put away until you hide Spotify again.'],
     ['SMALLER THINGS', 'Only the logo at the top glows like neon now, the clock is back in the screen colour. The test screens get the whole window, and the play bar tucks itself away there.'],
   ],

@@ -47,7 +47,7 @@ html.sakura .sk-wind { z-index: 4; }
   to { transform: translateX(16px) rotate(calc(var(--r0) + 160deg)) rotateX(55deg); }
 }
 
-/* SCREEN EFFECTS: LIGHT stops it all: the tree stands still in full bloom and the petals are gone. ticking CHERRY
+/* cut in OPTIMIZATION (LIGHT, without keep-petals) it all stops: the tree stands still in full bloom and the petals are gone. ticking CHERRY
    BLOSSOMS in the list (keep-petals) keeps it moving. app-wide, LIGHT squashes every animation to one quick go
    (style.css), so here the length, wait and repeats are put back (#skTree / .sk-wind outweigh that rule) */
 html.lightfx:not(.keep-petals) .sk-layer :is(.sk-sway, .sk-open) { animation-name: none !important; }
