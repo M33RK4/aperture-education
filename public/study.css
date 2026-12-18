@@ -313,8 +313,9 @@ html.wide .side { display: none; }
 html.wide.sidemenu .side { display: flex; top: 70px; left: 40px; z-index: 6; width: 190px; background: var(--panel); border-color: var(--amber); box-shadow: 0 10px 40px rgba(0, 0, 0, .7), 0 0 18px rgba(var(--rgb), .2); }
 .vsleft { color: var(--amber-hi); font-size: 11.5px; padding-left: 12px; }
 .ptitle .tab.vsck { color: var(--amber-hi); }
-.ptitle .tab[data-goto]:not(.on), #vsMenu:not(.on) { color: var(--amber); }
-.ptitle .tab[data-goto]:hover:not(.on), #vsMenu:hover:not(.on) { color: var(--amber-hi); }
+.ptitle .tab[data-goto]:not(.on), :is(#vsMenu, #p1Menu):not(.on) { color: var(--amber); }
+.ptitle .tab[data-goto]:hover:not(.on), :is(#vsMenu, #p1Menu):hover:not(.on) { color: var(--amber-hi); }
+html:not(.wide) :is(#p1Menu, #p1MenuSep) { display: none; }
 /* the solution explorer */
 .vsh { padding: 7px 12px 5px; color: var(--amber-dim); font-size: 11px; letter-spacing: 1.5px; }
 .vsproj { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 8px 5px 12px; color: var(--amber-hi); font-size: 12px; letter-spacing: 1px; border-bottom: 1px dashed rgba(var(--rgb), .2); }
@@ -772,8 +773,50 @@ html.intest .view[data-view="vs"] .ptitle :is([data-goto], #vsFilesTab, #vsCheck
 /* its platform at the end of the path */
 .p1node.ext .no { top: 10px; height: 64px; font-size: 34px; }
 .p1node.ext.ahead .no { font-size: 22px; opacity: .6; }
-.p1j.test { width: auto; min-width: 54px; padding-left: 7px; padding-right: 7px; }
-.p1j.test b { font-size: 13px; line-height: 17.6px; letter-spacing: .5px; }
+.p1node.ext .no { font-size: 28px; letter-spacing: -1px; }
+/* START TESTING on top of the guide. where there's little room it only says TESTS */
+.p1j.test { width: auto; min-width: 54px; padding-left: 9px; padding-right: 9px; border-color: var(--amber); }
+.p1j.test b { font-size: 13px; line-height: 17.6px; letter-spacing: .5px; white-space: nowrap; }
+.p1j.test .sh { display: none; }
+@media (max-width: 1250px) { .p1j.test .lg { display: none; } .p1j.test .sh { display: inline; } }
+/* the chamber screen: the sign on the left, the rules on the right */
+.p1read.exwide { max-width: 1120px; }
+.exch { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; align-items: start; }
+.exside { position: sticky; top: 0; }
+.exinfo > h4:first-child { margin-top: 2px; }
+.exinfo .exbegin { margin: 22px 0 6px; }
+.exinfo .exbegin .p1go { padding: 11px 28px; font-size: 14px; letter-spacing: 2px; }
+.exnav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.exnav span { color: var(--amber-dim); font: 11px var(--mono); letter-spacing: 1px; text-align: center; }
+.exnav .cmd { min-width: 64px; }
+/* the sign itself: white like the screens by the chamber doors, black on it, in a dark frame */
+.exsign { --ink: #151617; --dim: #c2c6c4; --sign: #e7eae8; position: relative; padding: 20px 22px 18px; background: var(--sign); color: var(--ink); border: 7px solid #2a2b2b; outline: 1px solid #000; box-shadow: 0 0 30px rgba(231, 234, 232, .09), inset 0 0 26px rgba(0, 0, 0, .07); }
+.exsign hr { height: 0; margin: 0 0 8px; border: 0; border-top: 2px solid #3b3c3c; }
+.exsign .num { height: 232px; margin: 12px 0 18px -9px; font: 480 252px/.8 'Archivo', sans-serif; font-stretch: 62%; letter-spacing: -8px; transform: scaleY(1.2); transform-origin: 0 0; }
+.exsign .of { margin-bottom: 8px; font: 700 15px/1.2 'Archivo', sans-serif; letter-spacing: .5px; }
+.exsign .bar { position: relative; height: 26px; margin-bottom: 26px; background: repeating-linear-gradient(90deg, var(--dim) 0 4px, transparent 4px 7px); }
+.exsign .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 7px); }
+.exsign .ics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
+.exsign .ics + .ics { margin-top: 7px; }
+.exic { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 2px solid currentColor; color: var(--ink); outline: none; cursor: help; }
+.exic.off { color: var(--dim); }
+.exic svg { width: 78%; height: 78%; overflow: visible; }
+.exic svg text { font-family: 'Archivo', sans-serif; font-weight: 800; font-stretch: 80%; }
+.exic svg .bg { fill: var(--sign); }
+.exic:hover, .exic:focus-visible { background: rgba(0, 0, 0, .06); }
+.exic.off:hover, .exic.off:focus-visible { color: #9a9f9c; }
+/* what an icon means, in the screen's own colours over the white sign */
+.exic .tip { position: absolute; left: 50%; bottom: calc(100% + 9px); z-index: 3; width: 230px; padding: 8px 11px 9px; background: var(--panel); border: 1px solid var(--amber-hi); color: var(--amber); font: 12px/1.45 var(--mono); text-align: left; transform: translateX(-50%); box-shadow: 0 0 14px rgba(0, 0, 0, .6); opacity: 0; visibility: hidden; transition: opacity .12s; pointer-events: none; }
+.exic .tip b { display: block; margin-bottom: 3px; color: var(--amber-hi); font-weight: bold; letter-spacing: 1px; }
+.exic:hover .tip, .exic:focus-visible .tip { opacity: 1; visibility: visible; }
+.ics .exic:nth-child(4n + 1) .tip { left: -9px; transform: none; }
+.ics .exic:nth-child(4n) .tip { left: auto; right: -9px; transform: none; }
+.exsign .foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 24px; }
+.exsign .exok { display: grid; place-items: center; width: 38px; height: 38px; border: 2.5px solid var(--ink); color: var(--ink); }
+.exsign .exok svg { width: 86%; height: 86%; }
+.exsign .wm { width: 132px; height: 36px; background: var(--ink); -webkit-mask: url(wordmark.svg) left center / contain no-repeat; mask: url(wordmark.svg) left center / contain no-repeat; }
+@media (max-width: 1180px) { .exch { grid-template-columns: 252px minmax(0, 1fr); gap: 26px; } .exsign .num { height: 190px; font-size: 208px; } }
+@media (max-width: 980px) { .exch { grid-template-columns: minmax(0, 1fr); } .exside { position: static; max-width: 300px; margin: 0 auto; } }
 /* its page */
 .expage .p1acts { margin-top: 18px; }
 .exbig { margin: 22px 0; text-align: center; }

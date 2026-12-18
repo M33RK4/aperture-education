@@ -30,7 +30,7 @@
 | ![The workspace](screenshots/workspace.png) | ![Now Playing with the record slid out](screenshots/now-playing.png) |
 | **Workspace**<br>An endless board for notes, math and pictures | **Music**<br>The whole player from Aperture Tunes |
 
-**And also:** timers and alarms • Claude, ChatGPT or Gemini in a tab • Spotify in a tab (optional) • study statistics • lyrics, equalizer and playlists • a tagger that fixes your songs' names and covers • amber, blue, pink or purple • a light mode for slower PCs
+**And also:** timers and alarms • Claude, ChatGPT or Gemini in a tab • Spotify in a tab (optional) • study statistics • lyrics, equalizer and playlists • a tagger that fixes your songs' names and covers • amber, blue, pink or purple • lighter screen effects for slower PCs
 
 ## Download
 
